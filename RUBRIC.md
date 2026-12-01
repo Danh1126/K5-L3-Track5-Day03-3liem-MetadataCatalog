@@ -4,11 +4,11 @@ Ba phần được chấm: **lab catalog và glossary theo nhóm (100 điểm)**
 
 ## Lab · Catalog hóa 20 bảng và glossary (theo nhóm · 100 điểm)
 
-6 tiêu chí, mỗi tiêu chí 3 mức: **Đạt** (đủ điểm), **Một phần** (khoảng nửa số điểm), **Chưa có** (0). Chấm trên các tệp trong `ngay-03/` và mục "Glossary & catalog" của charter trong pull request.
+6 tiêu chí, mỗi tiêu chí 3 mức: **Đạt** (đủ điểm), **Một phần** (khoảng nửa số điểm), **Chưa có** (0). Chấm trên các tệp trong `ngay-03/` và mục "Glossary & catalog" của charter trên nhánh `main` của fork nhóm, tại commit cuối cùng trước hạn.
 
 | Tiêu chí | Điểm | Đạt | Một phần | Chưa có |
 |---|---|---|---|---|
-| Điểm ưu tiên truy được | 15 | 20 bảng có đủ 4 điểm thành phần, mỗi điểm truy được về query log, báo cáo, cột dữ liệu cá nhân, mô hình; ngưỡng ghi rõ; mọi bảng chứa dữ liệu cá nhân có mặt (15) | Có bảng điểm nhưng một vài điểm không truy được, hoặc thiếu ngưỡng (8) | Chọn 20 bảng theo cảm giác, không có điểm (0) |
+| Điểm ưu tiên truy được | 15 | 20 bảng có đủ 4 điểm thành phần, mỗi điểm truy được về query log, báo cáo, cột dữ liệu cá nhân, mô hình; ngưỡng ghi rõ; mọi bảng có dữ liệu cá nhân mức 3 nằm trong 20 bảng; bảng mức 2 ngoài 20 bảng vẫn có mục trong catalog (15) | Có bảng điểm nhưng một vài điểm không truy được, hoặc thiếu ngưỡng (8) | Chọn 20 bảng theo cảm giác, không có điểm (0) |
 | Catalog | 25 | 20 mục; owner là chức danh nghiệp vụ đúng miền (không DE, không BI, không steward); nhãn đúng mức với bảng chứa dữ liệu cá nhân; trust_status dùng có lý do (bảng chuẩn `certified`, bảng bị thay `deprecated`); mô tả nói bảng dùng để làm gì, một dòng ứng với gì (25) | Đủ 20 mục nhưng 3–5 mục sai owner hoặc nhãn, hoặc mô tả chỉ nhắc lại tên bảng (13) | Dưới 15 mục, hoặc owner phần lớn là DE/BI/steward (0) |
 | Glossary | 25 | ≥15 thuật ngữ; ba cặp xung đột (doanh thu, khách hàng active, chuyến hoàn thành) đã giải quyết bằng tách tên hoặc chốt một nghĩa và cho nghĩa kia `retired`; mỗi thuật ngữ có công thức, owner nghiệp vụ, steward, cột liên kết có thật và ít nhất một ca biên (25) | Đủ số thuật ngữ nhưng còn một cặp xung đột, hoặc nhiều định nghĩa vẫn mơ hồ (13) | Còn hai cặp xung đột trở lên, hoặc định nghĩa phần lớn vòng tròn (0) |
 | KPI độ phủ và baseline | 15 | SQL chạy được, tính riêng owner / mô tả / nhãn và gộp "đủ cả ba", trên 30 bảng và trên top 20; baseline có ngày được ghi vào charter cùng mục tiêu 90 ngày và một chỉ số chất lượng đi kèm (15) | Tính đúng nhưng chỉ có số gộp, hoặc chưa ghi vào charter (8) | Không có SQL, hoặc con số không tái tạo được (0) |

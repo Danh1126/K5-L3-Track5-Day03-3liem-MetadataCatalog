@@ -44,7 +44,7 @@ Nếu thưởng cho "% bảng có mô tả", người ta sẽ điền "Bảng d�
 
 Mục "Glossary & catalog" trong `capstone/van-hanh/charter-v0.md` cần:
 
-- baseline có ngày (bốn số × hai tập);
+- baseline có ngày: số "đủ cả ba" cho top 20 và cho 30 bảng (bảng đủ bốn số × hai tập để ở mục 3 của `ngay-03/lab-catalog.md`);
 - mục tiêu 90 ngày cho **top 20**, không phải cho 3.000 bảng;
 - **ít nhất một chỉ số chất lượng** từ bảng trên, đi kèm KPI độ phủ;
 - ai đo, bao lâu đo một lần.

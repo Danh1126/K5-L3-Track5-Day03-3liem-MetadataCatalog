@@ -41,7 +41,8 @@ Help the learner understand; do not do the thinking for them.
 * Data: 30 business tables, `catalog_hien_trang` (current, incomplete catalog), `query_log` (4 weeks), `bao_cao_dieu_hanh`
   (executive reports), `mo_hinh_va_agent` (models and agents), `raci_mau_n2` (Day 2 RACI by domain),
   `mdm_ung_vien_trung` (duplicate customer candidates, extension only). Load all with `labkit.connect()`.
-* Group submission: one pull request named `Ngày 3 · Nhóm <số>` before 23:59 on the day, with the five files in
+* Group submission: no pull request to this repo (it belongs to the programme). Each group pushes to `main` of one
+  shared fork and every member submits the fork link on the LMS before 23:59 on the day, with the five files in
   `ngay-03/` plus `capstone/van-hanh/charter-v0.md` and `capstone/van-hanh/muc-truong-thanh.md`.
 * `L.check_submission('.')` checks form only. Whether owners, labels and definitions are right is graded by the
   instructor (see `RUBRIC.md`).

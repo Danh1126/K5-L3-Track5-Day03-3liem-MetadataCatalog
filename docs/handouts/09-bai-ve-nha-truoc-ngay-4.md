@@ -17,6 +17,6 @@ Ngày 3 trả lời "bảng nào, nghĩa là gì, của ai". Ngày 4 hỏi tiế
 
 ## 3. Chuẩn bị kỹ thuật (10 phút)
 
-- Kéo bản mới nhất của repo nhóm Ngày 3 (sau khi PR được xem).
+- Kéo bản mới nhất của repo nhóm Ngày 3 (nhánh `main` của fork, gồm cả chỗ sửa sau góp ý nếu có).
 - Kiểm tra máy còn chạy được `python check_setup.py`.
 - Ngày 4 điền mục "Lineage và chất lượng dữ liệu" trong `capstone/van-hanh/charter-v0.md`.

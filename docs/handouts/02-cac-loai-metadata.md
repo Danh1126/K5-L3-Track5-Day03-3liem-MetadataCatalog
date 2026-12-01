@@ -50,6 +50,6 @@ Dòng 10 và 11 hay bị xếp nhầm sang K. Miền giá trị hợp lệ và l
 | Có gắn hệ thống không? | Không; một thuật ngữ có thể ứng với nhiều cột ở nhiều bảng | Có | Có |
 | Ai viết | Owner nghiệp vụ, steward | Data Engineering | Cả hai, cộng phần tự quét |
 
-Catalog tốt **liên kết** cả ba: mục catalog của `fct_revenue_daily` chỉ tới thuật ngữ "Doanh thu thuần" trong glossary, và cột `revenue_vnd` trong data dictionary.
+Catalog tốt **liên kết** cả ba: mục catalog của `fct_revenue_daily` chỉ tới thuật ngữ "Doanh thu gộp" trong glossary (bảng này cộng giá cước chuyến completed, chưa trừ hoàn tiền), và cột `revenue_vnd` trong data dictionary.
 
 > Câu hỏi bỏ phiếu mở màn: "Có data catalog rồi thì không cần glossary." Đồng ý hay không? Giữ câu trả lời; cuối ngày bỏ phiếu lại trong reflection.

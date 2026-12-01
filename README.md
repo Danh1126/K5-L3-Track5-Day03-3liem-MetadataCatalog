@@ -19,7 +19,7 @@ Ngày 2 gán **người ký** cho từng quyết định. Ngày 3 ghi người �
 
 **Hình thức:** lab làm theo nhóm, chia cặp bên trong nhóm. Phiếu ra lớp và reflection làm cá nhân.
 
-**Dành cho ai:** không cần biết lập trình. Mọi bước làm được trên [trang lab](docs/lab/lab-ngay-3.html) mở bằng trình duyệt; trang đọc sẵn số liệu CaseCo, tự tính điểm và độ phủ. Bạn nào quen SQL làm thêm bằng [`starter.ipynb`](starter.ipynb) (DuckDB). [Xem các chặng và điểm tự kiểm](CHECKPOINTS.md).
+**Dành cho ai:** không cần biết Python. Phần lớn bài làm trên [trang lab](docs/lab/lab-ngay-3.html) mở bằng trình duyệt; trang đọc sẵn số liệu CaseCo, tự tính điểm và độ phủ. Nhóm vẫn viết vài câu `SELECT` đơn giản: hai câu độ phủ trong `ngay-03/do-phu.sql` (có khung sẵn) và ba câu kiểm định nghĩa ở peer review. [`starter.ipynb`](starter.ipynb) có câu mẫu để chép và sửa. [Xem các chặng và điểm tự kiểm](CHECKPOINTS.md).
 
 **Sau buổi học bạn làm được:**
 - xếp một trường metadata vào đúng loại kỹ thuật / nghiệp vụ / vận hành, và biết loại nào máy không tự lấy được;
@@ -60,11 +60,11 @@ flowchart LR
 
 ## Luật chơi
 
-Xem thêm [quy định khi làm bài và mở PR](RULES.md).
+Xem thêm [quy định khi làm bài](RULES.md).
 
 > [!IMPORTANT]
 > - **Owner là một chức danh nghiệp vụ.** Data Engineering là custodian, BI là người dùng, steward lo việc hằng ngày; không ai trong ba nhóm này là owner.
-> - **Bảng chứa dữ liệu cá nhân luôn vào catalog**, dù điểm thấp, và không được gắn nhãn `public` hay `internal`.
+> - **Bảng có tên, số giấy tờ, điện thoại, email, địa chỉ, GPS hoặc khuôn mặt (dữ liệu cá nhân mức 2–3) luôn vào catalog**, dù điểm thấp, và không được gắn nhãn `public` hay `internal`. Bảng chỉ có mã định danh nội bộ (mức 1) thì nhóm tự chọn nhãn và ghi lý do.
 > - **Một thuật ngữ, một định nghĩa.** Hai phòng dùng một từ với hai nghĩa thì tách thành hai thuật ngữ hoặc chốt một nghĩa và cho nghĩa kia hết hiệu lực; không để hai dòng cùng tên.
 > - **Mô tả do AI viết** mở đầu bằng `[AI, chưa duyệt]` và không tính vào KPI cho tới khi steward duyệt.
 > - **Định nghĩa đủ rõ là định nghĩa viết được thành SQL.** Chữ như "hợp lệ", "phù hợp", "v.v." không đạt.
@@ -80,7 +80,7 @@ Chi tiết: **[`RUBRIC.md`](RUBRIC.md)**. Phần tự soát trên trang lab ch�
 
 ## Nộp bài
 
-- **Nhóm:** trước **23:59 cùng ngày (giờ Việt Nam)**, trưởng nhóm mở một PR tên `Ngày 3 · Nhóm <số>`. Đặt tên fork theo mẫu `K5-L3-Track5-DAY03-TenNhom-MetadataCatalog`. Xem [bảy tệp cần nộp và cách tự kiểm](SUBMISSION.md).
+- **Nhóm:** trước **23:59 cùng ngày (giờ Việt Nam)**, nhóm đẩy bài lên nhánh `main` của fork chung (tên theo mẫu `K5-L3-Track5-DAY03-TenNhom-MetadataCatalog`) và mỗi thành viên nộp link fork trên LMS. Không mở PR vào repo đề bài. Xem [bảy tệp cần nộp và cách tự kiểm](SUBMISSION.md).
 - **Cá nhân:** phiếu ra lớp và reflection trên LMS, đề ở [handout 08](docs/handouts/08-exit-ticket-va-reflection.md).
 
 **Bài về nhà trước Ngày 4 (Lineage và chất lượng dữ liệu):** [handout 09](docs/handouts/09-bai-ve-nha-truoc-ngay-4.md).
@@ -103,7 +103,7 @@ AGENTS.md            dành cho agent đang giúp bạn
 TEAM.md              mẫu phân công và tự ghi đóng góp
 SUBMISSION.md        cách nộp và tự kiểm
 CHECKPOINTS.md       đầu ra từng chặng
-RULES.md             quy định khi làm bài và mở PR
+RULES.md             quy định khi làm bài
 starter.ipynb        notebook DuckDB (không bắt buộc)
 data/                30 bảng CaseCo + query log 4 tuần + báo cáo, mô hình, RACI Ngày 2 (giả lập)
 docs/handouts/       9 handout của buổi            docs/ho-so-ca/     2 ca thật có nguồn

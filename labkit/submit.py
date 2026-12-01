@@ -1,4 +1,4 @@
-"""Kiểm tra bài Ngày 3 của nhóm trước khi mở pull request.
+"""Kiểm tra bài Ngày 3 của nhóm trước khi đẩy lên fork và nộp link.
 
 Chỉ kiểm hình thức và các quy tắc của catalog, glossary (đủ tệp, đã điền, tên bảng và cột có thật,
 owner là chức danh nghiệp vụ, không còn thuật ngữ trùng...). Chọn bảng, viết định nghĩa đúng hay chưa
@@ -30,9 +30,13 @@ TRUST = ("certified", "in_review", "unverified", "deprecated")
 DESC_SOURCE = ("human", "ai_unreviewed", "ai_reviewed")
 TERM_STATUS = ("draft", "approved", "retired")
 
-#: Bảng có dữ liệu cá nhân; bốn bảng đầu chứa định danh nặng nên bắt buộc có trong catalog.
-PII_HEAVY = ("customers", "drivers", "loan_applications", "dms_events")
+#: Bảng có tên, giấy tờ, điện thoại, email, địa chỉ, GPS hoặc khuôn mặt (mức 2–3): bắt buộc có trong
+#: catalog và không được public/internal. Bảng chỉ có mã định danh (mức 1) do nhóm tự chọn nhãn, ghi lý do.
+PII_HEAVY = ("customers", "drivers", "loan_applications", "dms_events", "credit_score_model_out")
 PII_OTHER = ("stg_customers",)
+
+#: do-phu.sql chỉ được đọc dữ liệu: mỗi câu mở đầu bằng một trong các từ khoá này.
+READ_ONLY_START = ("select", "with", "from", "values", "table", "describe", "summarize", "(")
 
 #: Cụm từ không kiểm tra được trong định nghĩa; gặp thì cảnh báo, không đánh trượt.
 VAGUE = ("phù hợp", "hợp lệ", "thông thường", "tương ứng", "v.v", "liên quan", "khi cần")
@@ -82,6 +86,8 @@ def _check_priority(path: Path, warn: list[str]) -> tuple[bool, list[str]]:
     if len(rows) < 20:
         print(f"  [LỖI] bang-diem-uu-tien.csv: cần ít nhất 20 dòng, đang có {len(rows)}")
         ok = False
+    elif len(rows) < len(BUSINESS_TABLES):
+        warn.append(f"bang-diem-uu-tien.csv có {len(rows)} dòng: nộp đủ {len(BUSINESS_TABLES)} bảng để coach kiểm được ranh giới top 20")
     counts = _query_counts()
     names: list[str] = []
     for i, r in enumerate(rows, 1):
@@ -194,7 +200,8 @@ def _check_catalog(path: Path, top20: list[str], glossary_terms: set[str], warn:
             ok = False
     for name in PII_OTHER:
         if name not in seen:
-            warn.append(f"catalog.yaml chưa có '{name}': bảng này cũng chứa tên, số điện thoại khách")
+            print(f"  [THIẾU] catalog.yaml chưa có '{name}': bảng này chứa tên, số điện thoại khách nên phải vào catalog")
+            ok = False
     return ok, list(seen.values())
 
 
@@ -264,18 +271,31 @@ def _check_sql(path: Path, root: Path) -> bool:
     except ImportError:
         print("  [CẢNH BÁO] chưa cài duckdb nên không chạy thử do-phu.sql")
         return True
+    stmts = [s.strip() for s in body.split(";") if s.strip()]
+    for i, stmt in enumerate(stmts):
+        if not stmt.lower().startswith(READ_ONLY_START):
+            print(f"  [LỖI] do-phu.sql câu {i + 1}: chỉ viết câu đọc dữ liệu (SELECT hoặc WITH), gặp '{stmt.split()[0]}'")
+            return False
+    import threading  # noqa: PLC0415
+
     con = connect(verbose=False)
     cwd = os.getcwd()
     os.chdir(root)
+    timer = threading.Timer(20, con.interrupt)
+    timer.start()
     try:
-        for i, stmt in enumerate(s for s in body.split(";") if s.strip()):
+        for i, stmt in enumerate(stmts):
             try:
-                con.sql(stmt).fetchall()
+                if len(con.sql(stmt).limit(1001).fetchall()) > 1000:
+                    print(f"  [LỖI] do-phu.sql câu {i + 1} trả quá 1000 dòng: chỉ cần trả các con số độ phủ")
+                    ok = False
             except Exception as e:  # noqa: BLE001 - báo lỗi SQL cho sinh viên
                 print(f"  [LỖI] do-phu.sql câu {i + 1} chạy lỗi: {str(e).splitlines()[0]}")
                 ok = False
     finally:
+        timer.cancel()
         os.chdir(cwd)
+        con.close()
     return ok
 
 
@@ -340,7 +360,7 @@ def _check_maturity(path: Path, root: Path) -> bool:
 
 
 def check_submission(root: str | Path = ".") -> bool:
-    """Kiểm tra bài Ngày 3 trước khi mở pull request.
+    """Kiểm tra bài Ngày 3 trước khi đẩy lên fork và nộp link.
 
     Args:
         root: gốc repo của nhóm.

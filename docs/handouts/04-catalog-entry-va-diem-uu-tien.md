@@ -48,7 +48,7 @@ Xếp hạng: tổng giảm dần; hòa thì truy vấn giảm dần; vẫn hòa
 | `confidential` | Lộ ra hại kinh doanh hoặc có mã định danh người | Doanh thu chi tiết, bảng có customer_id |
 | `restricted` | Dữ liệu cá nhân, đặc biệt nhạy cảm | CCCD, GPS, điểm tín dụng |
 
-Quy tắc của lab: bảng có cột dữ liệu cá nhân **không được** `public` hay `internal`. Nhãn ở Ngày 3 là **sơ bộ**; Ngày 6 sẽ đối chiếu với luật bảo vệ dữ liệu cá nhân.
+Quy tắc của lab: bảng có tên, số giấy tờ, điện thoại, email, địa chỉ, GPS hoặc khuôn mặt (mức 2–3) **phải vào catalog** và **không được** `public` hay `internal`. Bảng chỉ có mã định danh nội bộ (mức 1, ví dụ `customer_id`) thì nhóm tự chọn nhãn và ghi lý do vào mô tả. Nhãn ở Ngày 3 là **sơ bộ**; Ngày 6 sẽ đối chiếu với luật bảo vệ dữ liệu cá nhân.
 
 ## 5. Trạng thái tin cậy
 
