@@ -1,52 +1,62 @@
 # Rubric · Track 5 · Ngày 3
 
-Ba phần được chấm: **lab catalog và glossary theo nhóm (100 điểm)**, **reflection cá nhân (100 điểm)** và **phiếu ra lớp cá nhân (0/1/2 mỗi câu)**. Phần tự soát trên [trang lab](docs/lab/lab-ngay-3.html) chỉ để nhóm tự kiểm; điểm chính thức theo trang này.
+Bốn phần được chấm: **Lab 3 theo nhóm (10 điểm)**, **phiếu ra lớp cá nhân (trên giấy)**, **bài nhóm trước Ngày 4 (kiểm tra tự động)** và **bài viết cá nhân trước Ngày 4**. Ba file kiểm tra nhanh `ngay-03/ca-*.md` không chấm điểm. Phần tự chấm trên [trang lab](docs/lab/lab-ngay-3.html) để nhóm tự kiểm; điểm chính thức theo trang này.
 
-## Lab · Catalog hóa 20 bảng và glossary (theo nhóm · 100 điểm)
+## Ba lỗi bị trừ ở mọi bài
 
-6 tiêu chí, mỗi tiêu chí 3 mức: **Đạt** (đủ điểm), **Một phần** (khoảng nửa số điểm), **Chưa có** (0). Chấm trên các tệp trong `ngay-03/` và mục "Glossary & catalog" của charter trên nhánh `main` của fork nhóm, tại commit cuối cùng trước hạn.
+1. **Owner là Data Engineering, một phòng ban hay "IT".** Owner là một chức danh nghiệp vụ chịu trách nhiệm về ý nghĩa và cách dùng con số.
+2. **Định nghĩa không có khoảng thời gian.** "Chuyến hoàn thành" phải nói tính theo mốc nào (lúc đặt, lúc trả khách, lúc thanh toán) và trong khoảng nào.
+3. **Ngưỡng chất lượng trong hợp đồng không phải con số.** "Đảm bảo đầy đủ", "kịp thời" không kiểm tra được.
 
-| Tiêu chí | Điểm | Đạt | Một phần | Chưa có |
-|---|---|---|---|---|
-| Điểm ưu tiên truy được | 15 | 20 bảng có đủ 4 điểm thành phần, mỗi điểm truy được về query log, báo cáo, cột dữ liệu cá nhân, mô hình; ngưỡng ghi rõ; mọi bảng có dữ liệu cá nhân mức 3 nằm trong 20 bảng; bảng mức 2 ngoài 20 bảng vẫn có mục trong catalog (15) | Có bảng điểm nhưng một vài điểm không truy được, hoặc thiếu ngưỡng (8) | Chọn 20 bảng theo cảm giác, không có điểm (0) |
-| Catalog | 25 | 20 mục; owner là chức danh nghiệp vụ đúng miền (không DE, không BI, không steward); nhãn đúng mức với bảng chứa dữ liệu cá nhân; trust_status dùng có lý do (bảng chuẩn `certified`, bảng bị thay `deprecated`); mô tả nói bảng dùng để làm gì, một dòng ứng với gì (25) | Đủ 20 mục nhưng 3–5 mục sai owner hoặc nhãn, hoặc mô tả chỉ nhắc lại tên bảng (13) | Dưới 15 mục, hoặc owner phần lớn là DE/BI/steward (0) |
-| Glossary | 25 | ≥15 thuật ngữ; ba cặp xung đột (doanh thu, khách hàng active, chuyến hoàn thành) đã giải quyết bằng tách tên hoặc chốt một nghĩa và cho nghĩa kia `retired`; mỗi thuật ngữ có công thức, owner nghiệp vụ, steward, cột liên kết có thật và ít nhất một ca biên (25) | Đủ số thuật ngữ nhưng còn một cặp xung đột, hoặc nhiều định nghĩa vẫn mơ hồ (13) | Còn hai cặp xung đột trở lên, hoặc định nghĩa phần lớn vòng tròn (0) |
-| KPI độ phủ và baseline | 15 | SQL chạy được, tính riêng owner / mô tả / nhãn và gộp "đủ cả ba", trên 30 bảng và trên top 20; baseline có ngày được ghi vào charter cùng mục tiêu 90 ngày và một chỉ số chất lượng đi kèm (15) | Tính đúng nhưng chỉ có số gộp, hoặc chưa ghi vào charter (8) | Không có SQL, hoặc con số không tái tạo được (0) |
-| Peer review | 10 | 3 định nghĩa có SQL do cặp kia viết, kết quả hai bên được so, định nghĩa không khớp đã được sửa và ghi sửa gì (10) | Có SQL nhưng không so kết quả hoặc không sửa (5) | Không làm (0) |
-| Ba bảng cần bàn | 10 | Quyết định cho `rev_final_v2`, `dim_date`, `revenue_new_DO_NOT_USE` dựa trên số liệu (truy vấn, báo cáo, nội dung nghiệp vụ) và nhất quán với catalog (10) | Có quyết định nhưng thiếu số liệu, hoặc mâu thuẫn với catalog (5) | Bỏ trống (0) |
-| **Tổng** | **100** | | | |
+## Lab 3 · Catalog và lineage cho CaseCo (nhóm · 10 điểm)
 
-Mức tham khảo: **85–100** vững · **70–84** đạt · **50–69** cần củng cố · **dưới 50** chưa đạt.
+5 tiêu chí, mỗi tiêu chí 0/1/2. Chấm trên sáu file của Lab 3 trên nhánh `main` của fork nhóm. **Dưới 6 điểm:** nhóm sửa trên fork trước buổi sau.
+
+| Tiêu chí | 2 điểm | 1 điểm | 0 điểm |
+|---|---|---|---|
+| Thuật ngữ đủ ba thành phần | Cả hai thuật ngữ ("Chuyến hoàn thành", "Doanh thu theo kênh") có sự kiện, khoảng thời gian và hệ thống nguồn | Một thuật ngữ đủ, hoặc cả hai thiếu một thành phần | Định nghĩa chung chung, không có thành phần nào kiểm được |
+| Người duyệt đúng tầng | Thuật ngữ dùng chung nhiều khối do **một chức danh** ở đúng tầng ký, không ghi "hội đồng" | Có người duyệt nhưng sai tầng (quá thấp so với phạm vi dùng) | Không có người duyệt, hoặc ghi "hội đồng", "ban lãnh đạo" |
+| Catalog có owner nghiệp vụ | Ít nhất 8 dòng có owner là chức danh nghiệp vụ; owner, steward, custodian tách đúng | 5–7 dòng đúng | Dưới 5 dòng, hoặc owner phần lớn là Data Engineering / IT |
+| Lineage và lỗi | Có đủ các cạnh thật, không có cạnh sai; chỉ ra mức giảm nào là lỗi dữ liệu, mức nào là dao động thật, kèm bằng chứng truy được | Lineage gần đủ hoặc có một cạnh sai; nói được có lỗi nhưng bằng chứng chưa đủ | Không có lineage, hoặc coi cả hai mức giảm là cùng một loại |
+| Hợp đồng kiểm tra được | Có đơn vị tiền, ngưỡng chất lượng là con số, số ngày báo trước khi đổi cấu trúc | Có hai trong ba | Có một hoặc không có |
+
+Quan sát viên ghi điểm vào mục "Phiếu chấm của quan sát viên" trong `ngay-03/lab-catalog.md`; giảng viên rà lại khi chấm.
 
 > [!NOTE]
-> Kiểm tra tự động (`L.check_submission('.')`) chỉ soát hình thức: tệp có đủ, tên bảng và cột có thật, owner không phải custodian, nhãn bảng cá nhân không quá thấp, SQL chạy được. Qua kiểm tra không có nghĩa là owner đúng miền hay định nghĩa đủ rõ; ngược lại, bài chưa qua kiểm tra thì chưa được chấm.
+> `python3 -m labkit` chỉ soát hình thức: đủ file, không còn chỗ trống, owner không phải custodian, cột dữ liệu cá nhân ghi Có hoặc Không, lineage dùng tên bộ dữ liệu có thật. Qua kiểm tra không có nghĩa là owner đúng hay định nghĩa đủ rõ; bài chưa qua kiểm tra thì chưa được chấm.
 
-### Ví dụ tính điểm
+## Phiếu ra lớp (cá nhân · trên giấy · có chấm)
 
-Một nhóm có bảng điểm đủ 4 thành phần nhưng không ghi ngưỡng (8); catalog 20 mục, owner đều đúng, nhãn đúng, nhưng `rev_final_v2` để `certified` trong khi bảng chuẩn là `fct_revenue_daily` (vẫn Đạt vì có lý do ghi rõ ở mục 2: 25); glossary còn để hai dòng "Khách hàng active" (13); KPI đúng nhưng chưa ghi mục tiêu 90 ngày vào charter (8); peer review đủ và có sửa (10); ba bảng cần bàn có số liệu (10): **74/100**, mức đạt.
+Hai câu, 5 phút cuối buổi, nộp giấy tại lớp, không nộp qua repo. Mỗi câu 0/1/2.
 
-## Reflection cá nhân (100 điểm)
+> 1. Cơ quan quản lý hỏi con số doanh thu tháng trước của CaseCo từ đâu ra. Hai tài liệu nào trả lời được?
+> 2. "Chuyến hoàn thành là chuyến khách hài lòng." Định nghĩa này thiếu gì?
 
-Làm một mình, tối đa 300 chữ, nộp trên LMS mục "Reflection Ngày 3" trước 23:59 cùng ngày. Đề đầy đủ: [handout 08](docs/handouts/08-exit-ticket-va-reflection.md#reflection-cá-nhân).
+| Điểm | Mỗi câu |
+|---|---|
+| 2 | Trả lời đúng và nói được vì sao, dùng thuật ngữ của buổi học |
+| 1 | Đúng một phần, hoặc đúng nhưng không giải thích |
+| 0 | Sai hoặc bỏ trống |
 
-| Phần | Điểm | Đạt | Một phần | Chưa có |
-|---|---|---|---|---|
-| (1) Diễn biến | 20 | Nêu một quyết định nhóm tranh luận (owner, nhãn, bảng chuẩn hay định nghĩa) và lập luận thắng, có chi tiết cụ thể (20) | Kể chung chung (10) | Bỏ trống (0) |
-| (2) Peer review | 25 | Dẫn một định nghĩa cặp kia viết SQL ra kết quả khác, chỉ đúng chữ nào gây hiểu khác và đã sửa thành gì (25) | Nêu là có lệch nhưng không chỉ ra chữ gây lệch (13) | Không nhắc (0) |
-| (3a) Một thuật ngữ thật | 25 | Một thuật ngữ ở nơi bạn làm (hoặc CaseCo) đang được hiểu hai cách; viết định nghĩa một câu, công thức, owner là một chức danh, một ca biên (25) | Thiếu công thức hoặc ca biên (13) | Thuật ngữ mơ hồ, không có owner (0) |
-| (3b) Một chỉ số chất lượng metadata | 20 | Một chỉ số đi kèm "% có mô tả" để chống Goodhart: đo gì, ai đo, bao lâu một lần (20) | Có ý nhưng không đo được (10) | Không có (0) |
-| (4) Bỏ phiếu lại | 10 | Giữ hoặc đổi phiếu "Có data catalog rồi thì không cần glossary", dẫn một chi tiết từ lab hoặc ca Mars Climate Orbiter / Equifax (10) | Nêu lựa chọn, không dẫn chi tiết (5) | Bỏ trống (0) |
-| **Tổng** | **100** | | | |
+## Bài nhóm trước buổi Ngày 4 (kiểm tra tự động)
 
-## Phiếu ra lớp (cá nhân · 5 phút · trên LMS)
+Đẩy tiếp lên nhánh `main` của cùng fork trước buổi Ngày 4.
 
-Hai câu, mỗi câu chấm 0/1/2.
+| Việc | Kiểm tra |
+|---|---|
+| `capstone/catalog/README.md` đủ 11 dòng | Owner là chức danh nghiệp vụ; cột dữ liệu cá nhân ghi Có hoặc Không |
+| `capstone/thuat-ngu.md` ít nhất 10 thuật ngữ | Mỗi thuật ngữ có sự kiện, khoảng thời gian, hệ thống nguồn, steward, người duyệt |
+| Chạy `python3 scripts/lineage.py --ghi` và ghi ít nhất một điểm khác giữa lineage tự động và lineage vẽ tay | Ghi ở mục cuối của `lineage-doanh-thu-theo-kenh.md` hoặc mục "So với lineage vẽ tay" của `lineage-tu-dong.md`; công cụ cảnh báo bộ dữ liệu có trong lineage mà chưa có trong catalog |
 
-> 1. Golden record là gì? Cho một ví dụ ở CaseCo.
-> 2. Một data contract tối thiểu gồm những phần nào?
+## Bài viết cá nhân (LMS · trước buổi Ngày 4)
 
-| Điểm | Câu 1 | Câu 2 |
+Chọn **một con số quan trọng ở nơi bạn làm** (hoặc ở CaseCo nếu chưa đi làm). Tối đa 500 chữ, kèm một hình lineage. Làm một mình.
+
+| Phần | Trọng số | Đạt đủ |
 |---|---|---|
-| 2 | Bản ghi chủ hợp nhất cho một thực thể (ví dụ một khách hàng) sau khi khớp và chọn giá trị từ nhiều nguồn; ví dụ đúng (app, CRM, tín dụng) | Nêu đủ 5: schema, ngữ nghĩa gắn glossary, SLA chất lượng hoặc độ tươi, owner hai phía, quy tắc đổi phiên bản |
-| 1 | Đúng ý "bản chuẩn" nhưng không nói khớp/hợp nhất, hoặc thiếu ví dụ | Nêu 3–4 phần |
-| 0 | Nhầm với bản sao lưu hay bảng mới nhất, hoặc bỏ trống | Dưới 3 phần |
+| Định nghĩa | 25% | Có sự kiện, khoảng thời gian, hệ thống nguồn và cái gì **không** tính |
+| Lineage | 30% | Tối đa 6 bước, đánh dấu bước nào làm đổi con số và ai cần được báo khi bước đó đổi |
+| Owner và cam kết | 25% | Owner là một chức danh nghiệp vụ, có steward; một điều khoản cam kết kiểm tra được (đơn vị, ngưỡng là con số, hoặc số ngày báo trước) |
+| Liên hệ ca học | 20% | Dẫn ít nhất một chi tiết cụ thể từ ca PHE, Citigroup hoặc Target Canada và nói vì sao giống hoặc khác |
+
+Trước khi nộp, tự soát: đủ bốn phần; lineage ≤ 6 bước; owner không phải phòng ban hay "IT"; điều khoản có con số; tối đa 500 chữ; hình lineage đính kèm trên LMS; **không có dữ liệu cá nhân hay thông tin mật nơi làm việc** (đổi tên hệ thống, làm tròn số nếu cần).

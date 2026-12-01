@@ -1,56 +1,44 @@
-# Handout 03 · Định dạng một mục glossary
+# Handout 03 · Viết một mục thuật ngữ dùng được
 
-> Dùng ở phần 0:30–1:05. Diễn giải theo DAMA-DMBOK2 (business glossary, tr. 403–404) và luồng duyệt thuật ngữ của các công cụ catalog mã nguồn mở.
+> Dùng ở phần Thuật ngữ của Lab 3 (phút 5–15). File của nhóm: `capstone/thuat-ngu.md`.
 
-## 1. Vì sao cần định dạng
+## 1. Ba thành phần bắt buộc
 
-Một định nghĩa tốt phải qua được **phép thử SQL**: đưa cho một người khác, chỉ cho đọc định nghĩa và công thức, họ viết SQL ra **cùng con số** với bạn. Nếu không, định nghĩa chưa xong. Phần peer review của lab là phép thử này.
+Một định nghĩa dùng được nói rõ:
 
-## 2. Các trường của một mục (khớp cột trong `ngay-03/glossary.csv`)
+1. **Sự kiện**: điều gì xảy ra thì được đếm. Phải là thứ có thật trong một hệ thống, không phải một cảm nhận.
+2. **Khoảng thời gian**: đếm theo mốc nào, cửa sổ bao lâu. Ví dụ "theo thời điểm kết thúc chuyến, giờ Việt Nam, từ 00:00 thứ Hai đến 23:59 Chủ nhật".
+3. **Hệ thống nguồn**: lấy từ bảng hoặc hệ thống nào.
 
-| Trường | Bắt buộc | Viết gì |
-|---|---|---|
-| `term` | Có | Tên thuật ngữ, duy nhất trong các mục đang hiệu lực |
-| `definition` | Có | Một câu: là gì, **tính gì và không tính gì**, đơn vị |
-| `calculation_formula` | Có (với chỉ số) | Công thức dùng tên cột thật, ví dụ `sum(fare_vnd) where status='completed'` |
-| `owner_role` | Có | Chức danh nghiệp vụ chịu trách nhiệm định nghĩa |
-| `steward_role` | Có | Người giữ định nghĩa hằng ngày |
-| `status` | Có | `draft` → `in_review` → `approved`; thay thế thì `retired` |
-| `linked_columns` | Có | `bang.cot`, phân cách bằng `;`, phải có thật trong `data/` |
-| `source_report` | Nên có | Báo cáo dùng thuật ngữ (BC01…) |
-| `synonyms` | Nên có | Tên khác cùng nghĩa |
-| `not_to_confuse_with` | Nên có | Thuật ngữ gần giống mà khác nghĩa |
-| `edge_cases` | Có | Ít nhất một ca biên và cách xử lý |
-| `updated_date` | Có | YYYY-MM-DD |
+Và thêm một cột **Không tính**: những trường hợp dễ bị đếm nhầm (chuyến hủy, chuyến hoàn tiền, chuyến thử nghiệm …).
 
-## 3. Mẫu đã điền
+## 2. Các cột trong `capstone/thuat-ngu.md`
 
-| Trường | Giá trị |
-|---|---|
-| term | Doanh thu thuần |
-| definition | Tổng giá cước các chuyến hoàn thành trong kỳ, trừ khuyến mãi và hoàn tiền cho khách, chưa gồm VAT, đơn vị VND. |
-| calculation_formula | `sum(fare_vnd) - sum(promo_vnd) - sum(refund_vnd)` với `status='completed'`, theo ngày `start_time` giờ Việt Nam |
-| owner_role | CFO-OFFICE |
-| steward_role | FIN-STEWARD |
-| status | approved |
-| synonyms | Net revenue |
-| not_to_confuse_with | GMV (tổng giá trị giao dịch, chưa trừ gì) |
-| edge_cases | Chuyến qua nửa đêm tính vào ngày bắt đầu; hoàn tiền phát sinh tháng sau trừ vào tháng phát sinh hoàn tiền |
+| Cột | Ghi gì |
+| --- | --- |
+| Thuật ngữ | Tên dùng chung. Nếu một từ đang mang hai nghĩa, tách thành hai thuật ngữ |
+| Định nghĩa | Một câu đọc được, gói ba thành phần |
+| Sự kiện, Khoảng thời gian, Hệ thống nguồn | Tách riêng để kiểm tra tự động đọc được |
+| Không tính | Ngoại lệ |
+| Steward | Chức danh người giữ định nghĩa |
+| Người duyệt | Chức danh người ký. Thuật ngữ dùng chung cho nhiều khối do hội đồng dữ liệu duyệt: ghi chức danh người ký thay mặt hội đồng, không ghi "hội đồng" |
+| Phiên bản, Ngày hiệu lực | Định nghĩa đổi thì tăng phiên bản. Số liệu đã công bố theo phiên bản cũ phải ghi chú |
 
-*(Cột `promo_vnd`, `refund_vnd` chỉ là ví dụ minh họa định dạng. Trong lab, chỉ liên kết tới cột có thật.)*
+## 3. Người duyệt đúng tầng
 
-**Xung đột tên.** Khi hai báo cáo dùng một tên cho hai nghĩa, có hai cách: **tách tên** (ví dụ "Doanh thu gộp" và "Doanh thu thuần", mỗi cái một mục) hoặc **chốt một nghĩa** và cho mục kia `retired` kèm ghi chú thay bằng gì. Không giữ hai mục cùng tên đang hiệu lực.
+Nhớ bốn tầng của Ngày 2. Thuật ngữ chỉ một khối dùng: trưởng khối duyệt. Thuật ngữ nhiều khối dùng, hoặc vào báo cáo cho cơ quan quản lý: hội đồng dữ liệu duyệt. Ở Ca 1, định nghĩa tử vong mới được công bố như một phương pháp chung đã thống nhất cho cả bốn vùng của Vương quốc Anh (xem nguồn của ca): đổi một con số công bố là quyết định ở tầng cao nhất, không phải việc của người viết truy vấn.
 
-## 4. Bài tập nhanh: năm mục lỗi
+## 4. Sáu định nghĩa hỏng
 
-Mỗi mục dưới đây sai ít nhất một điều. Chỉ ra lỗi rồi viết lại.
+| # | Định nghĩa | Thiếu gì |
+| --- | --- | --- |
+| 1 | **Chuyến hoàn thành**: chuyến khách hài lòng. | Sự kiện không đo được |
+| 2 | **Chuyến hoàn thành**: chuyến có trạng thái `hoan_thanh`. | Không có khoảng thời gian; không nói theo mốc đặt hay mốc kết thúc |
+| 3 | **Doanh thu**: xem dashboard doanh thu. | Định nghĩa bằng nơi hiển thị, không phải ý nghĩa |
+| 4 | **Doanh thu tuần**: tổng tiền khách trả trong tuần. | Không nói nguồn, không nói đơn vị, không nói hoàn tiền có trừ không |
+| 5 | **Giá cước**: giá trị cột `gia_cuoc_vnd`. | Lặp lại tên cột; thiếu đơn vị đã gồm gì, chưa gồm gì (xem [Mars Climate Orbiter](../ho-so-ca/mars-climate-orbiter.md)) |
+| 6 | **Chuyến hoàn thành**: theo định nghĩa của Vận hành. | Đẩy câu hỏi sang chỗ khác; người duyệt là ai? |
 
-| # | Mục | Gợi ý tìm lỗi |
-|---:|---|---|
-| 1 | **Khách hàng active**: khách hàng còn hoạt động. | Định nghĩa vòng tròn |
-| 2 | **Tỷ lệ hủy chuyến**: số chuyến hủy chia tổng chuyến. Owner: DE-LEAD. | Owner; mẫu số gồm gì? |
-| 3 | **Doanh thu**: xem bảng `rev_final_v2`. | Định nghĩa bằng vị trí lưu, không phải ý nghĩa |
-| 4 | **Nợ xấu**: khoản vay có vấn đề, tính theo chuẩn ngành. | "Có vấn đề", "chuẩn ngành" không viết được SQL |
-| 5 | **Quãng đường chuyến**: giá trị cột `trip_distance`. | Thiếu đơn vị (xem [Mars Climate Orbiter](../ho-so-ca/mars-climate-orbiter.md)) |
+## 5. Bài tập trong lab
 
-Những từ báo hiệu định nghĩa chưa qua phép thử SQL: *hoạt động, có vấn đề, hợp lệ, chính thức, chuẩn, gần đây, thường xuyên, khoảng*.
+Ba con số 5.083, 4.894, 5.247 đến từ ba truy vấn trong `du-lieu/sql/phan-tich/`. Đọc chú thích đầu mỗi file. Viết định nghĩa cho hai thuật ngữ; thêm thuật ngữ thứ ba nếu nhóm thấy "chuyến hoàn thành" đang mang nhiều nghĩa và cần tách.

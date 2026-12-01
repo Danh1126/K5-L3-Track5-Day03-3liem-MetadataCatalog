@@ -1,22 +1,36 @@
-# Handout 09 · Chuẩn bị trước Ngày 4: Lineage và chất lượng dữ liệu
+# Handout 09 · Việc trước buổi Ngày 4
 
-> Khoảng 45 phút, làm cá nhân, không nộp. Ngày 4 sẽ dùng lại catalog và glossary của nhóm hôm nay.
+Ngày 3 trả lời "con số nghĩa là gì, từ đâu ra, của ai". Ngày 4 hỏi tiếp: **mỗi bước trên đường đi có giữ con số đúng không?** Có hai việc: một việc nhóm, một việc cá nhân.
 
-Ngày 3 trả lời "bảng nào, nghĩa là gì, của ai". Ngày 4 hỏi tiếp: **con số đó đi qua những bước nào, và mỗi bước có giữ đúng không?**
+## 1. Bài nhóm: đẩy lên fork
 
-## 1. Đọc (20 phút)
+Đẩy tiếp lên nhánh `main` của **cùng fork** đã nộp cuối buổi. Kiểm tra tự động theo [RUBRIC](../../RUBRIC.md#bài-nhóm-trước-buổi-ngày-4-kiểm-tra-tự-động).
 
-- Xem lại mục data contract trong [handout 06](06-mdm-va-data-contract.md), đặc biệt phần chất lượng và độ tươi.
-- Mở `data/` và tìm đường đi của doanh thu: `trips` → `stg_trips` → `fct_trips` → `fct_revenue_daily` → BC01. Đường của `rev_final_v2` → BC02 thì sao? Bạn có tìm được nó lấy dữ liệu từ đâu không?
+- `capstone/catalog/README.md` đủ 11 dòng: owner là chức danh nghiệp vụ, cột dữ liệu cá nhân ghi Có hoặc Không.
+- `capstone/thuat-ngu.md` ít nhất 10 thuật ngữ, mỗi thuật ngữ có sự kiện, khoảng thời gian, hệ thống nguồn, steward, người duyệt.
+- Chạy `python3 scripts/lineage.py --ghi` và ghi ít nhất một khác biệt giữa lineage tự động và lineage vẽ tay, kèm lý do ([handout 04](04-catalog-va-lineage.md)).
+- Nếu cuối buổi nhóm dưới 6 điểm Lab 3: sửa theo góp ý trên cùng fork.
 
-## 2. Ba câu hỏi để mang tới lớp (15 phút)
+Chạy `python3 -m labkit` trước khi đẩy.
 
-1. Nếu cột `trip_distance` của app đối tác đổi từ dặm sang km giữa tháng, những bảng và báo cáo nào trong catalog của nhóm bị ảnh hưởng? Bạn dựa vào đâu để biết?
-2. Chọn một thuật ngữ trong glossary của nhóm. Viết ba kiểm tra chất lượng cho bảng nguồn certified của nó (ví dụ: không âm, không trùng khóa, có dữ liệu trước 06:00).
-3. Bảng `rev_final_v2` không có lineage ghi lại. Nếu buộc phải giữ nó thêm một tháng cho HĐQT, bạn sẽ ghi gì vào catalog?
+## 2. Bài viết cá nhân: nộp trên LMS
 
-## 3. Chuẩn bị kỹ thuật (10 phút)
+Làm một mình, **tối đa 500 chữ kèm một hình lineage**, nộp trên LMS trước buổi Ngày 4. Không nộp qua repo.
 
-- Kéo bản mới nhất của repo nhóm Ngày 3 (nhánh `main` của fork, gồm cả chỗ sửa sau góp ý nếu có).
-- Kiểm tra máy còn chạy được `python check_setup.py`.
-- Ngày 4 điền mục "Lineage và chất lượng dữ liệu" trong `capstone/van-hanh/charter-v0.md`.
+Chọn **một con số quan trọng ở nơi bạn làm** (hoặc ở CaseCo nếu chưa đi làm) và viết bốn phần:
+
+| Phần | Trọng số | Viết gì |
+|---|---|---|
+| Định nghĩa | 25% | Sự kiện, khoảng thời gian, hệ thống nguồn, và cái gì **không** tính ([handout 03](03-dinh-dang-glossary.md)) |
+| Lineage | 30% | Tối đa 6 bước. Đánh dấu bước nào làm đổi con số, và ai cần được báo khi bước đó đổi |
+| Owner và cam kết | 25% | Owner là một chức danh nghiệp vụ, có steward; một điều khoản kiểm tra được: đơn vị, ngưỡng là con số, hoặc số ngày báo trước ([handout 06](06-data-contract.md)) |
+| Liên hệ ca học | 20% | Một chi tiết cụ thể từ ca PHE, Citigroup hoặc Target Canada, và vì sao giống hoặc khác |
+
+Tiêu chí đầy đủ ở [RUBRIC](../../RUBRIC.md#bài-viết-cá-nhân-lms--trước-buổi-ngày-4).
+
+### Tự soát trước khi nộp
+
+- Owner là phòng ban, "IT" hay "Data Engineering", hoặc định nghĩa không có khoảng thời gian: bị trừ ngay.
+- Lineage không quá 6 bước; điều khoản cam kết có con số.
+- Không có dữ liệu cá nhân hay thông tin mật nơi làm việc: đổi tên hệ thống, làm tròn số nếu cần.
+- Học viên cần hỗ trợ tiếp cận báo giảng viên để được sắp xếp.

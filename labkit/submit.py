@@ -1,347 +1,329 @@
-"""Kiểm tra bài Ngày 3 của nhóm trước khi đẩy lên fork và nộp link.
+"""Kiểm tra hình thức bài Lab Ngày 3 trước khi đẩy lên fork và nộp link.
 
-Chỉ kiểm hình thức và các quy tắc của catalog, glossary (đủ tệp, đã điền, tên bảng và cột có thật,
-owner là chức danh nghiệp vụ, không còn thuật ngữ trùng...). Chọn bảng, viết định nghĩa đúng hay chưa
-do giảng viên chấm theo ``RUBRIC.md``.
+    python3 -m labkit            # kiểm tra repo ở thư mục hiện tại
+    python3 -m labkit ĐƯỜNG_DẪN  # kiểm tra repo khác
+
+Chỉ kiểm tra hình thức và các quy tắc đã ghi trong từng file (owner là chức danh, người duyệt
+không ghi "hội đồng", mọi bộ dữ liệu trong lineage có dòng catalog...). Đúng sai về nội dung do
+coach chấm theo ``RUBRIC.md``. Chỉ dùng thư viện chuẩn của Python 3.9+.
 """
 from __future__ import annotations
 
-import csv
-import os
 import re
-from collections import Counter
 from pathlib import Path
 
-from labkit.data import BUSINESS_TABLES, DATA, columns
+THUAT_NGU = "capstone/thuat-ngu.md"
+CATALOG = "capstone/catalog/README.md"
+LINEAGE = "capstone/catalog/lineage-doanh-thu-theo-kenh.md"
+LINEAGE_AUTO = "capstone/catalog/lineage-tu-dong.md"
+GOLDEN = "capstone/catalog/golden-record-tai-xe.md"
+CONTRACT = "capstone/catalog/hop-dong-chuyen-di.md"
+LAB = "ngay-03/lab-catalog.md"
+CHARTER = "capstone/van-hanh/charter-v0.md"
+MATURITY = "capstone/van-hanh/muc-truong-thanh.md"
+REQUIRED = (THUAT_NGU, CATALOG, LINEAGE, LINEAGE_AUTO, GOLDEN, CONTRACT, LAB, CHARTER, MATURITY)
 
-#: Tệp bắt buộc, tính từ gốc repo của nhóm.
-REQUIRED = (
-    "ngay-03/bang-diem-uu-tien.csv",
-    "ngay-03/catalog.yaml",
-    "ngay-03/glossary.csv",
-    "ngay-03/do-phu.sql",
-    "ngay-03/lab-catalog.md",
-    "capstone/van-hanh/charter-v0.md",
-    "capstone/van-hanh/muc-truong-thanh.md",
-)
+#: Mười một bộ dữ liệu có sẵn trong catalog mẫu; nhóm được thêm dòng, không được bỏ dòng.
+DATASETS = ("su_kien_ung_dung", "chuyen_di", "thanh_toan", "stg_chuyen_di", "stg_thanh_toan",
+            "doanh_thu_theo_kenh", "dashboard_doanh_thu", "phan_bo_ngan_sach",
+            "tai_xe_ung_dung", "tai_xe_ho_so", "tai_xe_thanh_toan")
+AI_TAG = "[AI, chưa duyệt]"
+MIN_TERMS_LAB = 2
+MIN_TERMS_DAY4 = 10
+SCORE_CRITERIA = ("Thuật ngữ đủ ba thành phần", "Người duyệt đúng tầng", "Catalog có owner nghiệp vụ",
+                  "Lineage và lỗi", "Hợp đồng kiểm tra được")
 
-LABELS = ("public", "internal", "confidential", "restricted")
-TRUST = ("certified", "in_review", "unverified", "deprecated")
-DESC_SOURCE = ("human", "ai_unreviewed", "ai_reviewed")
-TERM_STATUS = ("draft", "approved", "retired")
-
-#: Bảng có tên, giấy tờ, điện thoại, email, địa chỉ, GPS hoặc khuôn mặt (mức 2–3): bắt buộc có trong
-#: catalog và không được public/internal. Bảng chỉ có mã định danh (mức 1) do nhóm tự chọn nhãn, ghi lý do.
-PII_HEAVY = ("customers", "drivers", "loan_applications", "dms_events", "credit_score_model_out")
-PII_OTHER = ("stg_customers",)
-
-#: do-phu.sql chỉ được đọc dữ liệu: mỗi câu mở đầu bằng một trong các từ khoá này.
-READ_ONLY_START = ("select", "with", "from", "values", "table", "describe", "summarize", "(")
-
-#: Cụm từ không kiểm tra được trong định nghĩa; gặp thì cảnh báo, không đánh trượt.
-VAGUE = ("phù hợp", "hợp lệ", "thông thường", "tương ứng", "v.v", "liên quan", "khi cần")
-
-SCORE_COLS = ("score_query", "score_report", "score_pii", "score_model_agent")
-BASELINE_ROWS = ("owner_role", "description", "classification_label", "đủ cả ba")
-_NUM = re.compile(r"^(0(\.\d+)?|1(\.0+)?|\.\d+)$")
+_EDGE = re.compile(r"([A-Za-z_]\w*)\s*(?:\[[^\]]*\]|\([^)]*\))?\s*-[-.]*>\s*(?:\|[^|]*\|\s*)?([A-Za-z_]\w*)")
 _PATH = re.compile(r"\]\(([^)]+)\)|\x60([^\x60]+)\x60|(?<!\S)([\w./-]+\.\w+)")
+_UNIT_START = re.compile(r"(?i)^(phòng|khối|nhóm|đội|bộ phận|ban|trung tâm|công ty|team)\b")
 
 
-def _blank(v) -> bool:
-    s = "" if v is None else str(v).strip()
-    return s == "" or s.upper() == "TODO" or s == "…"
+def _blank(v: str) -> bool:
+    return v.strip() in {"", "…", "...", "-", "—"}
 
 
-def _known_roles() -> set[str]:
-    """Chức danh nghiệp vụ có trong dữ liệu: cột accountable của RACI mẫu, chủ báo cáo và người nhận báo cáo."""
-    roles = {"CEO", "HĐQT"}
-    with open(DATA / "raci_mau_n2.csv", encoding="utf-8") as f:
-        roles |= {r["accountable"].strip() for r in csv.DictReader(f)}
-    with open(DATA / "bao_cao_dieu_hanh.csv", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            roles.add(r["owner_role"].strip())
-            roles |= {a.strip() for a in r["audience"].split(";")}
-    return roles - {""}
+def _cells(line: str) -> list[str]:
+    return [c.strip() for c in line.strip().strip("|").split("|")]
 
 
-def _query_counts() -> Counter:
-    with open(DATA / "query_log.csv", encoding="utf-8") as f:
-        return Counter(r["table_name"] for r in csv.DictReader(f))
+def _tables(text: str) -> list[tuple[list[str], list[dict[str, str]]]]:
+    """Mọi bảng Markdown trong file: (tiêu đề cột, các dòng dạng dict)."""
+    out, lines, i = [], text.splitlines(), 0
+    while i < len(lines):
+        if (lines[i].lstrip().startswith("|") and i + 1 < len(lines)
+                and re.fullmatch(r"\|?[\s:|-]+\|?", lines[i + 1].strip()) and "-" in lines[i + 1]):
+            head = _cells(lines[i])
+            rows, i = [], i + 2
+            while i < len(lines) and lines[i].lstrip().startswith("|"):
+                rows.append(dict(zip(head, _cells(lines[i]) + [""] * len(head))))
+                i += 1
+            out.append((head, rows))
+        else:
+            i += 1
+    return out
 
 
-def _not_owner(owner: str) -> str | None:
-    """Lý do một giá trị không được làm owner, hoặc None."""
-    up = owner.upper()
-    if up.startswith("DE") or "CUSTODIAN" in up or up == "BI-01":
-        return "Data Engineering/BI là custodian, không là owner"
-    if "STEWARD" in up:
-        return "steward lo chất lượng hằng ngày, không là owner"
-    return None
-
-
-def _check_priority(path: Path, warn: list[str]) -> tuple[bool, list[str]]:
-    ok = True
-    with open(path, encoding="utf-8", newline="") as f:
-        rows = [r for r in csv.DictReader(f) if any((v or "").strip() for v in r.values())]
-    if len(rows) < 20:
-        print(f"  [LỖI] bang-diem-uu-tien.csv: cần ít nhất 20 dòng, đang có {len(rows)}")
-        ok = False
-    elif len(rows) < len(BUSINESS_TABLES):
-        warn.append(f"bang-diem-uu-tien.csv có {len(rows)} dòng: nộp đủ {len(BUSINESS_TABLES)} bảng để coach kiểm được ranh giới top 20")
-    counts = _query_counts()
-    names: list[str] = []
-    for i, r in enumerate(rows, 1):
-        name = (r.get("table_name") or "").strip()
-        names.append(name)
-        if name not in BUSINESS_TABLES:
-            print(f"  [LỖI] bang-diem-uu-tien.csv dòng {i}: '{name}' không phải một trong 30 bảng nghiệp vụ")
-            ok = False
-            continue
-        try:
-            scores = [int((r.get(c) or "").strip()) for c in SCORE_COLS]
-            total = int((r.get("score_total") or "").strip())
-        except ValueError:
-            print(f"  [LỖI] bang-diem-uu-tien.csv '{name}': bốn cột điểm và score_total phải là số nguyên")
-            ok = False
-            continue
-        if any(not 0 <= s <= 3 for s in scores):
-            print(f"  [LỖI] bang-diem-uu-tien.csv '{name}': mỗi điểm thành phần nằm trong 0–3")
-            ok = False
-        if total != sum(scores):
-            print(f"  [LỖI] bang-diem-uu-tien.csv '{name}': score_total {total} khác tổng bốn điểm {sum(scores)}")
-            ok = False
-        q = (r.get("queries_4w") or "").strip()
-        if q.isdigit() and int(q) != counts.get(name, 0):
-            warn.append(f"bang-diem-uu-tien.csv '{name}': queries_4w ghi {q}, query_log đếm được {counts.get(name, 0)}")
-    dup = [n for n, c in Counter(names).items() if c > 1 and n]
-    if dup:
-        print(f"  [LỖI] bang-diem-uu-tien.csv: bảng lặp lại {', '.join(dup)}")
-        ok = False
-    return ok, names[:20]
-
-
-def _check_catalog(path: Path, top20: list[str], glossary_terms: set[str], warn: list[str]) -> tuple[bool, list[dict]]:
-    try:
-        import yaml
-    except ImportError:
-        print("  [LỖI] chưa cài pyyaml: pip install -r requirements.txt")
-        return False, []
-    try:
-        doc = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    except yaml.YAMLError as e:
-        print(f"  [LỖI] catalog.yaml không đọc được: {str(e).splitlines()[0]}")
-        return False, []
-    entries = [e for e in (doc.get("tables") or []) if isinstance(e, dict)]
-    ok = True
-    roles = _known_roles()
-    seen: dict[str, dict] = {}
-    for e in entries:
-        name = str(e.get("name") or "").strip()
-        if name == "TEN_BANG":
-            print("  [THIẾU] catalog.yaml còn mục mẫu TEN_BANG")
-            ok = False
-            continue
-        if name not in BUSINESS_TABLES:
-            print(f"  [LỖI] catalog.yaml: '{name}' không phải một trong 30 bảng nghiệp vụ")
-            ok = False
-            continue
-        if name in seen:
-            print(f"  [LỖI] catalog.yaml: '{name}' xuất hiện hai lần")
-            ok = False
-        seen[name] = e
-        fields = ("business_description", "owner", "steward", "classification_label",
-                  "description_source", "source_system", "last_updated", "trust_status")
-        missing = [k for k in fields if _blank(e.get(k))]
-        if missing:
-            print(f"  [THIẾU] catalog.yaml '{name}': chưa điền {', '.join(missing)}")
-            ok = False
-        owner = str(e.get("owner") or "").strip()
-        if owner and not _blank(owner):
-            why = _not_owner(owner)
-            if why:
-                print(f"  [LỖI] catalog.yaml '{name}': owner '{owner}': {why}")
-                ok = False
-            elif owner not in roles:
-                warn.append(f"catalog.yaml '{name}': owner '{owner}' không có trong RACI mẫu hay danh sách chủ báo cáo")
-            if owner == str(e.get("steward") or "").strip():
-                warn.append(f"catalog.yaml '{name}': owner và steward là cùng một người")
-        label = str(e.get("classification_label") or "").strip()
-        if label and not _blank(label) and label not in LABELS:
-            print(f"  [LỖI] catalog.yaml '{name}': classification_label phải là {' | '.join(LABELS)}")
-            ok = False
-        trust = str(e.get("trust_status") or "").strip()
-        if trust and not _blank(trust) and trust not in TRUST:
-            print(f"  [LỖI] catalog.yaml '{name}': trust_status phải là {' | '.join(TRUST)}")
-            ok = False
-        src = str(e.get("description_source") or "").strip()
-        if src and src not in DESC_SOURCE:
-            print(f"  [LỖI] catalog.yaml '{name}': description_source phải là {' | '.join(DESC_SOURCE)}")
-            ok = False
-        desc = str(e.get("business_description") or "")
-        if src == "ai_unreviewed" and not desc.startswith("[AI, chưa duyệt]"):
-            print(f"  [LỖI] catalog.yaml '{name}': mô tả AI chưa duyệt phải mở đầu bằng '[AI, chưa duyệt]'")
-            ok = False
-        if (name in PII_HEAVY or name in PII_OTHER) and label in ("public", "internal"):
-            print(f"  [LỖI] catalog.yaml '{name}': bảng có dữ liệu cá nhân không thể là {label}")
-            ok = False
-        if name == "revenue_new_DO_NOT_USE" and trust != "deprecated":
-            print("  [LỖI] catalog.yaml 'revenue_new_DO_NOT_USE': bảng ghi rõ không dùng nữa thì trust_status là deprecated")
-            ok = False
-        for t in e.get("glossary_terms") or []:
-            if str(t).strip() not in glossary_terms:
-                warn.append(f"catalog.yaml '{name}': thuật ngữ '{t}' không có trong glossary.csv")
-    for name in top20:
-        if name in BUSINESS_TABLES and name not in seen:
-            print(f"  [THIẾU] catalog.yaml chưa có '{name}' (nằm trong 20 bảng ưu tiên của nhóm)")
-            ok = False
-    for name in PII_HEAVY:
-        if name not in seen:
-            print(f"  [THIẾU] catalog.yaml chưa có '{name}': bảng chứa định danh cá nhân phải vào catalog")
-            ok = False
-    for name in PII_OTHER:
-        if name not in seen:
-            print(f"  [THIẾU] catalog.yaml chưa có '{name}': bảng này chứa tên, số điện thoại khách nên phải vào catalog")
-            ok = False
-    return ok, list(seen.values())
-
-
-def _check_glossary(path: Path, warn: list[str]) -> tuple[bool, set[str]]:
-    ok = True
-    cols = columns()
-    with open(path, encoding="utf-8", newline="") as f:
-        rows = [r for r in csv.DictReader(f) if (r.get("term") or "").strip()]
-    live = [r for r in rows if (r.get("status") or "").strip() != "retired"]
-    terms = Counter(r["term"].strip() for r in live)
-    for t, c in terms.items():
-        if c > 1:
-            print(f"  [LỖI] glossary.csv: '{t}' còn {c} định nghĩa chưa retired: chưa giải quyết xung đột")
-            ok = False
-    if len(terms) < 15:
-        print(f"  [LỖI] glossary.csv: cần ít nhất 15 thuật ngữ đang dùng, đang có {len(terms)}")
-        ok = False
-    for r in rows:
-        t = r["term"].strip()
-        status = (r.get("status") or "").strip()
-        if status not in TERM_STATUS:
-            print(f"  [LỖI] glossary.csv '{t}': status phải là {' | '.join(TERM_STATUS)}")
-            ok = False
-        if status == "retired":
-            continue
-        d = (r.get("definition") or "").strip()
-        if _blank(d):
-            print(f"  [THIẾU] glossary.csv '{t}': chưa có định nghĩa")
-            ok = False
-        for v in VAGUE:
-            if v in d.lower():
-                warn.append(f"glossary.csv '{t}': định nghĩa có cụm '{v}', khó viết thành SQL")
-        owner = (r.get("owner_role") or "").strip()
-        if _blank(owner):
-            print(f"  [THIẾU] glossary.csv '{t}': chưa có owner_role")
-            ok = False
-        elif _not_owner(owner):
-            print(f"  [LỖI] glossary.csv '{t}': owner_role '{owner}': {_not_owner(owner)}")
-            ok = False
-        if _blank(r.get("steward_role")):
-            print(f"  [THIẾU] glossary.csv '{t}': chưa có steward_role")
-            ok = False
-        if _blank(r.get("calculation_formula")):
-            warn.append(f"glossary.csv '{t}': chưa có calculation_formula")
-        linked = [x.strip() for x in (r.get("linked_columns") or "").split(";") if x.strip()]
-        if not linked:
-            print(f"  [THIẾU] glossary.csv '{t}': chưa gắn cột nào (linked_columns dạng bang.cot;bang.cot)")
-            ok = False
-        for ref in linked:
-            table, _, col = ref.partition(".")
-            if table not in cols or col not in cols[table]:
-                print(f"  [LỖI] glossary.csv '{t}': cột '{ref}' không có trong kho")
-                ok = False
-    return ok, set(terms)
-
-
-def _check_sql(path: Path, root: Path) -> bool:
-    text = path.read_text(encoding="utf-8")
-    body = "\n".join(ln for ln in text.splitlines() if not ln.strip().startswith("--"))
-    ok = True
-    if "TODO" in body or "SELECT" not in body.upper() or "catalog_hien_trang" not in body:
-        print("  [THIẾU] do-phu.sql: cần câu SELECT trên catalog_hien_trang, không còn TODO")
-        return False
-    try:
-        import duckdb  # noqa: F401
-        from labkit.data import connect
-    except ImportError:
-        print("  [CẢNH BÁO] chưa cài duckdb nên không chạy thử do-phu.sql")
-        return True
-    stmts = [s.strip() for s in body.split(";") if s.strip()]
-    for i, stmt in enumerate(stmts):
-        if not stmt.lower().startswith(READ_ONLY_START):
-            print(f"  [LỖI] do-phu.sql câu {i + 1}: chỉ viết câu đọc dữ liệu (SELECT hoặc WITH), gặp '{stmt.split()[0]}'")
-            return False
-    import threading  # noqa: PLC0415
-
-    con = connect(verbose=False)
-    cwd = os.getcwd()
-    os.chdir(root)
-    timer = threading.Timer(20, con.interrupt)
-    timer.start()
-    try:
-        for i, stmt in enumerate(stmts):
-            try:
-                if len(con.sql(stmt).limit(1001).fetchall()) > 1000:
-                    print(f"  [LỖI] do-phu.sql câu {i + 1} trả quá 1000 dòng: chỉ cần trả các con số độ phủ")
-                    ok = False
-            except Exception as e:  # noqa: BLE001 - báo lỗi SQL cho sinh viên
-                print(f"  [LỖI] do-phu.sql câu {i + 1} chạy lỗi: {str(e).splitlines()[0]}")
-                ok = False
-    finally:
-        timer.cancel()
-        os.chdir(cwd)
-        con.close()
-    return ok
+def _table_with(text: str, col: str) -> list[dict[str, str]]:
+    for head, rows in _tables(text):
+        if col in head:
+            return rows
+    return []
 
 
 def _section(text: str, title: str) -> str:
-    m = re.search(rf"^##\s+{re.escape(title)}.*?$(.*?)(?=^##\s|\Z)", text, re.M | re.S)
+    m = re.search(rf"^##+ {re.escape(title)}[^\n]*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
     return m.group(1) if m else ""
 
 
-def _check_report(path: Path) -> bool:
-    text = path.read_text(encoding="utf-8")
-    ok = True
-    base = _section(text, "3. Baseline")
-    found = 0
-    for line in base.splitlines():
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) >= 4 and cells[0].lower() in BASELINE_ROWS:
-            found += 1
-            for c in cells[1:4]:
-                if c != "…" and not _NUM.match(c):
-                    print(f"  [LỖI] lab-catalog.md baseline '{cells[0]}': '{c}' phải là số từ 0 đến 1")
-                    ok = False
-    if found < 4:
-        print("  [LỖI] lab-catalog.md: bảng baseline phải đủ 4 dòng owner_role, description, classification_label, đủ cả ba")
-        ok = False
-    peer = _section(text, "4. Peer review")
-    blocks = [b for b in re.findall(r"```sql(.*?)```", peer, re.S)
-              if re.sub(r"--.*", "", b).strip() not in ("", "…")]
-    if len(blocks) < 3:
-        print(f"  [THIẾU] lab-catalog.md: peer review cần 3 khối SQL do cặp kia viết, đang có {len(blocks)}")
-        ok = False
-    return ok
+def _field(text: str, label: str) -> str:
+    m = re.search(rf"^\*\*{re.escape(label)}:\*\*[ \t]*(.*)$", text, re.M)
+    return m.group(1).strip() if m else ""
 
 
-def _check_charter(path: Path) -> bool:
-    sec = _section(path.read_text(encoding="utf-8"), "Glossary & catalog")
-    if not sec.strip() or "…" in sec:
-        print("  [THIẾU] charter-v0.md: mục 'Glossary & catalog' chưa điền đủ")
+def _bullets(sec: str) -> list[str]:
+    return [ln.strip()[1:].strip() for ln in sec.splitlines()
+            if ln.strip()[:1] in ("-", "*") and not _blank(ln.strip()[1:])]
+
+
+def _mermaid_edges(text: str) -> list[tuple[str, str]]:
+    out = []
+    for block in re.findall(r"```mermaid[ \t]*\n(.*?)```", text, re.S):
+        for line in block.splitlines():
+            out += _EDGE.findall(line)
+    return out
+
+
+def owner_problem(owner: str) -> str | None:
+    """Lý do một ô owner không hợp lệ, hoặc None nếu nó là chức danh của một người."""
+    o = owner.strip()
+    low = o.lower()
+    if "hội đồng" in low and not low.startswith("chủ tịch"):
+        return "hội đồng không làm owner, ghi chức danh một người"
+    if "data engineering" in low or re.search(r"\b(it|cntt|de)\b", low):
+        return "IT và Data Engineering là custodian, không làm owner"
+    if "steward" in low or "custodian" in low:
+        return "steward hoặc custodian không làm owner"
+    if _UNIT_START.match(o):
+        return "owner là một chức danh (ví dụ 'Trưởng khối …'), không phải tên một đơn vị"
+    return None
+
+
+def _check_owner(where: str, owner: str) -> bool:
+    if _blank(owner):
+        print(f"  [THIẾU] {where}: chưa ghi owner")
+        return False
+    why = owner_problem(owner)
+    if why:
+        print(f"  [LỖI] {where}: owner '{owner}': {why}")
         return False
     return True
 
 
-def _check_maturity(path: Path, root: Path) -> bool:
+def _check_catalog(text: str, warn: list[str]) -> tuple[bool, set[str]]:
+    ok = True
+    rows = _table_with(text, "Bộ dữ liệu")
+    by_name = {r["Bộ dữ liệu"].strip("` "): r for r in rows if not _blank(r["Bộ dữ liệu"])}
+    for d in DATASETS:
+        if d not in by_name:
+            print(f"  [LỖI] catalog: thiếu dòng '{d}' (không được xoá dòng có sẵn)")
+            ok = False
+    n_owner = n_desc = n_pii = n_full = n_ai = 0
+    for name, r in by_name.items():
+        owner, desc, pii = r.get("Owner", ""), r.get("Mô tả", ""), r.get("Dữ liệu cá nhân", "").strip()
+        good_owner = _check_owner(f"catalog '{name}'", owner)
+        ok &= good_owner
+        n_owner += good_owner
+        if not _blank(owner) and r.get("Custodian", "").strip().lower() == owner.strip().lower():
+            print(f"  [LỖI] catalog '{name}': owner và custodian trùng nhau")
+            ok = False
+        good_desc = not _blank(desc) and not desc.startswith(AI_TAG)
+        if _blank(desc):
+            print(f"  [THIẾU] catalog '{name}': chưa có mô tả")
+            ok = False
+        n_ai += desc.startswith(AI_TAG)
+        n_desc += good_desc
+        if pii not in ("Có", "Không"):
+            print(f"  [LỖI] catalog '{name}': cột 'Dữ liệu cá nhân' phải ghi Có hoặc Không, đang ghi '{pii}'")
+            ok = False
+        n_pii += pii in ("Có", "Không")
+        n_full += good_owner and good_desc and pii in ("Có", "Không")
+    total = len(by_name)
+    print(f"  Độ phủ catalog: owner {n_owner}/{total} · mô tả đã duyệt {n_desc}/{total} · "
+          f"dữ liệu cá nhân {n_pii}/{total} · đủ cả ba {n_full}/{total}")
+    if n_ai:
+        warn.append(f"catalog có {n_ai} mô tả '{AI_TAG}': chưa tính là đã có mô tả cho tới khi steward duyệt")
+    return ok, set(by_name)
+
+
+def _check_terms(text: str, warn: list[str]) -> bool:
+    ok = True
+    rows = [r for r in _table_with(text, "Thuật ngữ") if not _blank(r.get("Thuật ngữ", ""))]
+    need = ("Định nghĩa", "Sự kiện", "Khoảng thời gian", "Hệ thống nguồn", "Steward", "Người duyệt")
+    for r in rows:
+        term = r["Thuật ngữ"]
+        missing = [c for c in need if _blank(r.get(c, ""))]
+        if missing:
+            print(f"  [THIẾU] thuật ngữ '{term}': chưa điền {', '.join(missing)}")
+            ok = False
+        approver = r.get("Người duyệt", "").strip().lower()
+        if "hội đồng" in approver and not approver.startswith("chủ tịch"):
+            print(f"  [LỖI] thuật ngữ '{term}': người duyệt ghi chức danh người ký, không ghi 'hội đồng'")
+            ok = False
+        if r.get("Định nghĩa", "").startswith(AI_TAG):
+            warn.append(f"thuật ngữ '{term}' còn '{AI_TAG}': chưa tính là định nghĩa đã duyệt")
+    if len(rows) < MIN_TERMS_LAB:
+        print(f"  [THIẾU] {THUAT_NGU}: cần ít nhất {MIN_TERMS_LAB} thuật ngữ (đang có {len(rows)})")
+        ok = False
+    elif len(rows) < MIN_TERMS_DAY4:
+        warn.append(f"{THUAT_NGU} có {len(rows)} thuật ngữ; trước Ngày 4 cần ít nhất {MIN_TERMS_DAY4}")
+    return ok
+
+
+def _check_nodes(where: str, edges: list[tuple[str, str]], known: set[str]) -> bool:
+    ok = True
+    for n in dict.fromkeys(n for e in edges for n in e):
+        if n not in known:
+            print(f"  [LỖI] {where}: '{n}' có trong sơ đồ nhưng chưa có dòng trong catalog")
+            ok = False
+    return ok
+
+
+def _check_lineage(text: str, known: set[str]) -> bool:
+    ok = True
+    edges = _mermaid_edges(text)
+    if len(edges) < 3:
+        print(f"  [THIẾU] {LINEAGE}: sơ đồ mermaid cần ít nhất 3 cạnh 'a --> b' (đang có {len(edges)})")
+        ok = False
+    ok &= _check_nodes(LINEAGE, edges, known)
+    steps = [r for r in _table_with(text, "Bước") if any(not _blank(v) for v in r.values())]
+    if not steps:
+        print(f"  [THIẾU] {LINEAGE}: bảng các bước chưa có dòng nào")
+        ok = False
+    elif any(_blank(v) for r in steps for v in r.values()):
+        print(f"  [THIẾU] {LINEAGE}: bảng các bước còn ô trống")
+        ok = False
+    if "(chưa" in _section(text, "Phân tích tác động"):
+        print(f"  [THIẾU] {LINEAGE}: mục 'Phân tích tác động' còn '(chưa …)'")
+        ok = False
+    if not _bullets(_section(text, "Kết quả của mảng kỹ thuật")):
+        print(f"  [THIẾU] {LINEAGE}: mục 'Kết quả của mảng kỹ thuật' chưa có gạch đầu dòng nào")
+        ok = False
+    return ok
+
+
+def _check_lineage_auto(text: str, known: set[str], hand: str = "") -> bool:
+    edges = _mermaid_edges(text)
+    ok = _check_nodes(LINEAGE_AUTO, edges, known)
+    if not edges:
+        print(f"  [LỖI] {LINEAGE_AUTO}: không có cạnh nào; chạy lại python3 scripts/lineage.py --ghi")
+        ok = False
+    # khác biệt vẽ tay / tự động: ghi ở cuối file vẽ tay hoặc trong file tự động đều được
+    if not (_bullets(_section(text, "So với lineage vẽ tay"))
+            or _bullets(_section(hand, "So với lineage tự động"))):
+        print(f"  [THIẾU] {LINEAGE}: mục 'So với lineage tự động' cần ít nhất một khác biệt "
+              f"(hoặc ghi trong mục 'So với lineage vẽ tay' của {LINEAGE_AUTO})")
+        ok = False
+    return ok
+
+
+def _check_golden(text: str) -> bool:
+    ok = _check_owner(GOLDEN, _field(text, "Owner của dữ liệu tài xế"))
+    if _blank(_field(text, "Steward")):
+        print(f"  [THIẾU] {GOLDEN}: chưa ghi steward")
+        ok = False
+    for r in _table_with(text, "Trường"):
+        cols = ("Nguồn ưu tiên 1", "Nguồn ưu tiên 2", "Khi hai nguồn mâu thuẫn")
+        missing = [c for c in cols if _blank(r.get(c, ""))]
+        if missing:
+            print(f"  [THIẾU] {GOLDEN} '{r['Trường']}': chưa điền {', '.join(missing)}")
+            ok = False
+        elif r[cols[0]].strip().lower() == r[cols[1]].strip().lower():
+            print(f"  [LỖI] {GOLDEN} '{r['Trường']}': nguồn ưu tiên 1 và 2 trùng nhau")
+            ok = False
+    if not _bullets(_section(text, "Bản ghi trùng")):
+        print(f"  [THIẾU] {GOLDEN}: mục 'Bản ghi trùng' chưa có quy tắc gộp")
+        ok = False
+    return ok
+
+
+def _check_contract(text: str) -> bool:
+    ok = _check_owner(CONTRACT, _field(text, "Bên tạo (owner)"))
+    for label in ("Phiên bản", "Ngày hiệu lực", "Báo qua", "Ai duyệt thay đổi"):
+        if _blank(_field(text, label)):
+            print(f"  [THIẾU] {CONTRACT}: chưa ghi '{label}'")
+            ok = False
+    if not re.fullmatch(r"\d+(\s*ngày)?", _field(text, "Báo trước (ngày)")):
+        print(f"  [LỖI] {CONTRACT}: 'Báo trước (ngày)' phải là một số ngày")
+        ok = False
+    for r in _table_with(text, "Trường"):
+        if _blank(r.get("Ý nghĩa", "")):
+            print(f"  [THIẾU] {CONTRACT}: trường '{r['Trường']}' chưa ghi ý nghĩa")
+            ok = False
+    rules = [r for r in _table_with(text, "Quy tắc") if not _blank(r.get("Quy tắc", ""))]
+    if not rules:
+        print(f"  [THIẾU] {CONTRACT}: mục Chất lượng cần ít nhất một quy tắc")
+        ok = False
+    for r in rules:
+        if not re.search(r"\d", r.get("Ngưỡng", "")):
+            print(f"  [LỖI] {CONTRACT}: quy tắc '{r['Quy tắc']}' cần ngưỡng là một con số kiểm tra được")
+            ok = False
+        if _blank(r.get("Đo bằng", "")):
+            print(f"  [THIẾU] {CONTRACT}: quy tắc '{r['Quy tắc']}' chưa ghi đo bằng gì")
+            ok = False
+    for r in _table_with(text, "Bên dùng"):
+        if _blank(r.get("Dùng vào việc gì", "")) or _blank(r.get("Người nhận thông báo", "")):
+            print(f"  [THIẾU] {CONTRACT}: bên dùng '{r['Bên dùng']}' còn ô trống")
+            ok = False
+    return ok
+
+
+def _check_lab(text: str, warn: list[str]) -> bool:
+    ok = True
+    for label in ("Nhóm", "Ngày"):
+        if _blank(_field(text, label)):
+            print(f"  [THIẾU] {LAB}: chưa ghi '{label}'")
+            ok = False
+    for r in _table_with(text, "Mảng"):
+        if _blank(r.get("Người làm", "")):
+            print(f"  [THIẾU] {LAB}: bảng Phân công còn mảng chưa có người làm")
+            ok = False
+            break
+    answers = re.findall(r"^\d+\.[^\n]*\n((?:[ \t]+-[^\n]*(?:\n|$))*)", _section(text, "Câu hỏi kỹ thuật"), re.M)
+    empty = [str(i + 1) for i, a in enumerate(answers) if not _bullets(a)]
+    if len(answers) < 4 or empty:
+        print(f"  [THIẾU] {LAB}: câu hỏi kỹ thuật chưa trả lời: {', '.join(empty) or 'thiếu câu hỏi'}")
+        ok = False
+    scores = {r["Tiêu chí"]: r.get("Điểm", "").strip() for r in _table_with(text, "Tiêu chí")}
+    total, filled = 0, True
+    for c in SCORE_CRITERIA:
+        s = scores.get(c, "")
+        if s not in ("0", "1", "2"):
+            print(f"  [THIẾU] {LAB}: phiếu chấm '{c}' cần điểm 0, 1 hoặc 2 (do nhóm quan sát chấm)")
+            filled = False
+        else:
+            total += int(s)
+    if filled and not re.fullmatch(rf"{total}\s*/\s*10", scores.get("Tổng", "")):
+        print(f"  [LỖI] {LAB}: dòng Tổng phải là {total}/10")
+        filled = False
+    if filled and total < 6:
+        warn.append(f"phiếu chấm quan sát viên {total}/10 (dưới 6): sửa theo ghi chú rồi nhờ chấm lại")
+    return ok and filled
+
+
+def _check_charter(text: str) -> bool:
+    sec = _section(text, "Glossary & catalog")
+    if not sec.strip() or "…" in sec:
+        print(f"  [THIẾU] {CHARTER}: mục 'Glossary & catalog' chưa điền đủ")
+        return False
+    return True
+
+
+def _check_maturity(text: str, root: Path) -> bool:
     ok, dims = True, 0
-    for line in path.read_text(encoding="utf-8").splitlines():
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if not line.strip().startswith("|") or len(cells) < 3 or cells[1] == "Điểm (1–5)" or set("".join(cells)) <= set("-: "):
+    for line in text.splitlines():
+        cells = _cells(line)
+        if (not line.strip().startswith("|") or len(cells) < 3 or cells[1] == "Điểm (1–5)"
+                or set("".join(cells)) <= set("-: ")):
             continue
         dims += 1
         dim, score, proof = cells[:3]
@@ -370,46 +352,41 @@ def check_submission(root: str | Path = ".") -> bool:
     """
     root = Path(root).resolve()
     ok, warn = True, []
-    have: dict[str, Path] = {}
+    text: dict[str, str] = {}
     for rel in REQUIRED:
         p = root / rel
         print(f"  [{'OK' if p.is_file() else 'THIẾU'}] {rel}")
         ok &= p.is_file()
         if p.is_file():
-            have[rel] = p
-    for rel, p in have.items():
-        if p.suffix != ".md":
-            continue
-        blanks = sum(ln.count("…") for ln in p.read_text(encoding="utf-8").splitlines()
-                     if not ln.lstrip().startswith(">"))
-        if blanks:
+            text[rel] = p.read_text(encoding="utf-8")
+    for rel, t in text.items():
+        blanks = sum(ln.count("…") for ln in t.splitlines() if not ln.lstrip().startswith(">"))
+        if blanks and rel != CHARTER:  # charter: chỉ mục Glossary & catalog bắt buộc ở Ngày 3
             ok = False
             print(f"  [THIẾU] {rel} còn {blanks} chỗ '…' chưa điền")
 
-    top20: list[str] = []
-    terms: set[str] = set()
-    if "ngay-03/bang-diem-uu-tien.csv" in have:
-        good, top20 = _check_priority(have["ngay-03/bang-diem-uu-tien.csv"], warn)
+    known: set[str] = set()
+    if CATALOG in text:
+        good, known = _check_catalog(text[CATALOG], warn)
         ok &= good
-    if "ngay-03/glossary.csv" in have:
-        good, terms = _check_glossary(have["ngay-03/glossary.csv"], warn)
-        ok &= good
-    if "ngay-03/catalog.yaml" in have:
-        good, _ = _check_catalog(have["ngay-03/catalog.yaml"], top20, terms, warn)
-        ok &= good
-    if "ngay-03/do-phu.sql" in have:
-        ok &= _check_sql(have["ngay-03/do-phu.sql"], root)
-    if "ngay-03/lab-catalog.md" in have:
-        ok &= _check_report(have["ngay-03/lab-catalog.md"])
-    if "capstone/van-hanh/charter-v0.md" in have:
-        ok &= _check_charter(have["capstone/van-hanh/charter-v0.md"])
-    if "capstone/van-hanh/muc-truong-thanh.md" in have:
-        ok &= _check_maturity(have["capstone/van-hanh/muc-truong-thanh.md"], root)
+    checks = [
+        (THUAT_NGU, lambda t: _check_terms(t, warn)),
+        (LINEAGE, lambda t: _check_lineage(t, known)),
+        (LINEAGE_AUTO, lambda t: _check_lineage_auto(t, known, text.get(LINEAGE, ""))),
+        (GOLDEN, _check_golden),
+        (CONTRACT, _check_contract),
+        (LAB, lambda t: _check_lab(t, warn)),
+        (CHARTER, _check_charter),
+        (MATURITY, lambda t: _check_maturity(t, root)),
+    ]
+    for rel, fn in checks:
+        if rel in text:
+            ok &= fn(text[rel])
 
     for w in warn:
         print(f"  [CẢNH BÁO] {w}")
     print("Sẵn sàng nộp" if ok else "Chưa đủ: bổ sung rồi chạy lại")
-    return ok
+    return bool(ok)
 
 
 if __name__ == "__main__":

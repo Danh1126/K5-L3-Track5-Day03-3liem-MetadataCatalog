@@ -1,9 +1,0 @@
-record_id,source_system,customer_ref,full_name,phone,email,birth_date,district,updated_at
-CRM-1001,crm_app,KH000117,Nguyễn Minh Khoa,0901234117,minh.khoa17@mail.example,1994-03-12,Quận 7,2026-11-10
-LOS-5521,he_thong_tin_dung,TD-88021,Nguyen Minh Khoa,901234117,,1994-03-12,Q7,2026-09-02
-CRM-1002,crm_app,KH000245,Trần Thị Hồng Nhung,0912000245,hong.nhung45@mail.example,1990-11-30,Gò Vấp,2026-06-01
-LOS-5522,he_thong_tin_dung,TD-88045,Trần Hồng Nhung,0912000245,nhung.tran@work.example,1990-11-30,Gò Vấp,2026-11-20
-CRM-1003,crm_app,KH000388,Lê Văn Phúc,0933000388,,1987-07-04,Thủ Đức,2026-10-05
-LOS-5523,he_thong_tin_dung,TD-88088,Lê Văn Phúc,0933000388,phuc.le88@mail.example,1987-07-04,TP Thủ Đức,2026-08-15
-CSKH-77,cskh_tickets,KH000388,Le Van Phuc,,phuc.le88@mail.example,,Thủ Đức,2026-11-25
-CRM-1004,crm_app,KH000512,Lê Văn Phúc,0977000512,phuc.lv@mail.example,2001-02-18,Bình Thạnh,2026-11-01

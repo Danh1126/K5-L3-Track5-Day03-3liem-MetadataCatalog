@@ -1,42 +1,30 @@
-# Handout 08 · Phiếu ra lớp, mức trưởng thành và reflection
+# Handout 08 · Bỏ phiếu, phiếu ra lớp và mức trưởng thành
 
-## Phiếu ra lớp (5 phút cuối lý thuyết, trên LMS)
+## 1. Bỏ phiếu (đầu buổi và cuối buổi)
 
-Trả lời ngắn, mỗi câu 2–4 dòng. Tiêu chí ở [RUBRIC](../../RUBRIC.md#phiếu-ra-lớp-cá-nhân--5-phút--trên-lms).
+> **"Lineage chỉ là sơ đồ của đội kiến trúc."**
 
-1. Golden record là gì? Cho một ví dụ ở CaseCo.
-2. Một data contract tối thiểu gồm những phần nào?
+Đồng ý hay không đồng ý? Bỏ phiếu lúc mở đầu, rồi bỏ lại lúc kết thúc, sau ba ca và Lab 3. Lần hai, nói một chi tiết làm bạn giữ hoặc đổi ý.
 
-## Cập nhật mức trưởng thành: dòng "Metadata và glossary"
+## 2. Phiếu ra lớp (5 phút cuối buổi, trên giấy)
+
+Hai câu, nộp giấy tại lớp. Tiêu chí ở [RUBRIC](../../RUBRIC.md#phiếu-ra-lớp-cá-nhân--trên-giấy--có-chấm).
+
+1. Cơ quan quản lý hỏi con số doanh thu tháng trước của CaseCo từ đâu ra. Hai tài liệu nào trả lời được?
+2. "Chuyến hoàn thành là chuyến khách hài lòng." Định nghĩa này thiếu gì?
+
+## 3. Cập nhật mức trưởng thành: dòng "Metadata và glossary"
 
 Trong `capstone/van-hanh/muc-truong-thanh.md`, chấm lại dòng này theo bằng chứng **có trong repo hôm nay**. Mọi điểm từ 2 trở lên phải có đường dẫn file.
 
 | Điểm | Mô tả | Bằng chứng tối thiểu |
 |---:|---|---|
 | 1 | Không có catalog hay glossary; ai cần thì hỏi người quen | Không cần |
-| 2 | Có danh sách bảng, nhưng owner, mô tả, nhãn rời rạc; thuật ngữ mâu thuẫn chưa ai xử lý | `data/catalog_hien_trang.csv` cùng baseline độ phủ |
-| 3 | Bảng quan trọng (theo điểm ưu tiên có lý do) có owner nghiệp vụ, mô tả, nhãn; glossary có định nghĩa và owner; đã đo baseline | `ngay-03/bang-diem-uu-tien.csv`, `catalog.yaml`, `glossary.csv`, `do-phu.sql` |
-| 4 | Thêm luồng duyệt chạy được (đề xuất → duyệt → hiệu lực), định nghĩa qua peer review, có chỉ số chất lượng đi kèm độ phủ, có nhịp rà lại | Như trên cùng `lab-catalog.md` (peer review) và charter có luồng duyệt, nhịp rà |
-| 5 | Catalog được dùng và đo việc dùng; contract tự kiểm cho bảng certified; agent đọc catalog và chỉ dùng bảng certified | Số liệu sử dụng, contract chạy tự động. **Không đạt được trong một ngày lab** |
+| 2 | Có danh sách bộ dữ liệu, nhưng owner và mô tả rời rạc; ba con số "chuyến hoàn thành" chưa ai xử lý | `capstone/catalog/README.md` mới có tên bộ dữ liệu |
+| 3 | Bộ dữ liệu trên đường đi của doanh thu có owner nghiệp vụ, mô tả đã duyệt, cột dữ liệu cá nhân; thuật ngữ có sự kiện, khoảng thời gian, steward, người duyệt; có lineage vẽ tay | `capstone/catalog/README.md`, `capstone/thuat-ngu.md`, `capstone/catalog/lineage-doanh-thu-theo-kenh.md` |
+| 4 | Thêm lineage tự động đã so với bản vẽ tay, golden record và hợp đồng dữ liệu có ngưỡng là con số; charter có luồng duyệt thuật ngữ và nhịp rà lại | Như trên cùng `lineage-tu-dong.md`, `golden-record-tai-xe.md`, `hop-dong-chuyen-di.md`, `capstone/van-hanh/charter-v0.md` |
+| 5 | Catalog được dùng và đo việc dùng; hợp đồng được kiểm tự động; agent đọc catalog và chỉ dùng bộ dữ liệu đã duyệt | Số liệu sử dụng, kiểm tra tự động. **Không đạt được trong một buổi lab** |
 
-Sau lab, hầu hết nhóm ở mức 3. Ghi 4 chỉ khi charter thật sự có luồng duyệt và nhịp rà lại, và peer review đã sửa ít nhất một định nghĩa.
+Sau lab, hầu hết nhóm ở mức 3. Ghi 4 chỉ khi các file ở dòng 4 đã có nội dung thật, không chỉ là mẫu.
 
-## Reflection cá nhân
-
-**Làm một mình · tối đa 300 chữ · nộp LMS mục "Reflection Ngày 3" trước 23:59 cùng ngày.** Chấm 100 điểm theo [RUBRIC](../../RUBRIC.md#reflection-cá-nhân-100-điểm). Khung viết *What? So what? Now what?* (Borton 1970; Rolfe, Freshwater & Jasper 2001).
-
-**(1) Diễn biến · What? (20 điểm).** Nhóm đã tranh luận về quyết định nào: owner của một bảng, nhãn, bảng doanh thu chuẩn, hay một định nghĩa? Lập luận nào thắng, dựa trên con số hay dữ liệu nào?
-
-**(2) Peer review · So what? (25 điểm).** Chọn một định nghĩa của nhóm mà cặp kia viết SQL ra kết quả khác (hoặc suýt khác). Chữ nào trong định nghĩa gây hiểu hai cách? Nhóm đã sửa thành gì?
-
-**(3) Áp dụng · Now what?**
-- **(3a) Một thuật ngữ thật (25 điểm).** Chọn một thuật ngữ ở nơi bạn làm hoặc học (nếu chưa có, dùng CaseCo) đang được hiểu hai cách. Viết: định nghĩa một câu, công thức, owner (**một chức danh**), một ca biên.
-- **(3b) Một chỉ số chất lượng metadata (20 điểm).** Đề xuất một chỉ số đi kèm "% bảng có mô tả" để chặn việc làm đẹp số liệu. Đo gì, ai đo, bao lâu một lần?
-
-**(4) Bỏ phiếu lại (10 điểm).** Đầu buổi bạn bỏ phiếu cho câu *"Có data catalog rồi thì không cần glossary."* Giờ bạn giữ hay đổi? Dẫn một chi tiết từ lab, ca [Mars Climate Orbiter](../ho-so-ca/mars-climate-orbiter.md) hoặc [Equifax](../ho-so-ca/equifax-danh-muc-tai-san.md).
-
-### Lưu ý
-
-- Owner ở (3a) là hai người, một phòng ban chung chung hay "đội data" thì phần owner được 0 điểm.
-- Không đưa thông tin mật của nơi làm việc hay dữ liệu cá nhân của bất kỳ ai vào bài. Thay số thật bằng số minh họa.
-- Học viên cần hỗ trợ tiếp cận báo giảng viên trên lớp để được sắp xếp.
+Bài viết cá nhân trước Ngày 4 ở [handout 09](09-bai-ve-nha-truoc-ngay-4.md).

@@ -1,48 +1,41 @@
-# Handout 01 · Hồ sơ CaseCo (Ngày 3)
+# Handout 01 · Hồ sơ CaseCo, Ngày 3
 
-> **Ví dụ hư cấu.** CaseCo là công ty giả lập; mọi tên, số liệu trong tờ này và trong `data/` là hư cấu.
+> Ví dụ hư cấu ở CaseCo. Mọi tên người, mã tài xế, số điện thoại và tài khoản trong `du-lieu/` là dữ liệu giả lập.
 
-Ngày 1 bạn đã vẽ bản đồ vai trò cho từng bảng. Ngày 2 bạn đã dựng hội đồng dữ liệu và bảng RACI theo miền (`data/raci_mau_n2.csv`). Ngày 3 hỏi câu tiếp theo:
+## Chuyện gì đang xảy ra
 
-> **CaseCo có 3.000 bảng. Một nhà phân tích mới mất hai tuần để tìm đúng bảng doanh thu. Vì sao?**
+Thứ Hai đầu tháng 12/2026. Dashboard doanh thu theo kênh báo **kênh đối tác giảm gần 19%** trong tuần bắt đầu 23/11. Marketing chia ngân sách tuần tới theo tỷ trọng doanh thu từng kênh (`phan_bo_ngan_sach`), nên nếu không ai lên tiếng, kênh đối tác sẽ bị cắt ngân sách vào thứ Tư.
 
-## Tình hình hôm nay
+Cùng lúc, ba khối báo ba con số "chuyến hoàn thành" cho cùng bốn tuần: Vận hành **5.083**, Tài chính **4.894**, Marketing **5.247**. Ai cũng nói số của mình đúng.
 
-- Kho dữ liệu có khoảng 3.000 bảng. Lab dùng **30 bảng nghiệp vụ** đại diện, đủ các tầng: nguồn (`trips`, `customers`…), staging (`stg_*`), mô hình báo cáo (`dim_*`, `fct_*`), bảng tự phát (`rev_final`, `rev_final_v2`, `revenue_new_DO_NOT_USE`) và danh mục (`ref_*`).
-- Có một "catalog" là bảng tính do đội Data Engineering giữ (`data/catalog_hien_trang.csv`): 30 dòng, nhiều ô trống, vài owner là DE-LEAD hay BI-01.
-- Có **13 báo cáo điều hành** (`data/bao_cao_dieu_hanh.csv`) và **4 mô hình hoặc agent** (`data/mo_hinh_va_agent.csv`) đang đọc các bảng này.
-- Có nhật ký **9.000 truy vấn trong 4 tuần** (`data/query_log.csv`).
-- Có 15 dòng glossary nháp (`ngay-03/glossary.csv`) gom từ các báo cáo. Chưa ai làm owner.
+Ngày 1 bạn đã vẽ vai trò, Ngày 2 đã dựng hội đồng dữ liệu và bốn tầng ra quyết định. Ngày 3 hỏi: **con số này nghĩa là gì, nó đi qua đâu, và ai cam kết với ai về nó?**
 
-## Ba triệu chứng
+## Dữ liệu trong repo
 
-1. **Mười bốn bảng tên có chữ "doanh thu".** BC01 trình CEO đọc `fct_revenue_daily`. BC02 trình HĐQT đọc `rev_final_v2`. Hai con số lệch nhau mỗi tuần và không ai giải thích được vì sao.
-2. **"Khách hàng active" có hai nghĩa.** Marketing (BC07) đếm người đăng nhập trong 90 ngày. Rủi ro (BC08) đếm người có giao dịch trong 30 ngày. Cả hai đều gọi là "khách hàng active" trong slide.
-3. **Agent hỏi đáp dữ liệu sắp lên.** Ban điều hành muốn một agent trả lời "doanh thu tuần trước là bao nhiêu?". Agent sẽ chọn bảng theo tên và mô tả. Người mới mất hai tuần; agent sẽ trả lời sai trong hai giây.
+| Nhóm | File | Ghi chú |
+| --- | --- | --- |
+| Nguồn: ứng dụng đặt xe | `du-lieu/raw/chuyen_di.csv`, `su_kien_ung_dung.csv` | Chuyến đi và nhật ký sự kiện (đặt, hủy, kết thúc) |
+| Nguồn: hệ thống thanh toán | `du-lieu/raw/thanh_toan.csv` | Có cột `don_vi`: hãy để ý |
+| Nguồn: tài xế | `du-lieu/raw/tai_xe_ung_dung.csv`, `tai_xe_ho_so.csv`, `tai_xe_thanh_toan.csv` | Ba hệ thống, ba phiên bản của cùng một người |
+| Pipeline | `du-lieu/sql/01_*.sql` … `05_*.sql` | Staging → doanh thu theo kênh → dashboard → phân bổ ngân sách |
+| Ba định nghĩa | `du-lieu/sql/phan-tich/dinh-nghia-{a,b,c}.sql` | Ba cách đếm "chuyến hoàn thành" |
 
-## Việc của nhóm chiều nay
+Chạy (chỉ cần Python 3.9 trở lên, không cài gì thêm):
 
-Bạn là nhóm khởi động chương trình catalog. Ngân sách chỉ đủ catalog hóa kỹ **20 bảng** trong đợt đầu. Nhóm phải:
+```bash
+python3 scripts/tao_du_lieu.py
+python3 scripts/chay_pipeline.py
+python3 scripts/lineage.py --tac-dong thanh_toan
+```
 
-1. chấm điểm ưu tiên 30 bảng và chọn 20 bảng có lý do truy được;
-2. viết 20 mục catalog có owner nghiệp vụ, nhãn, trạng thái tin cậy;
-3. viết glossary ≥15 thuật ngữ, giải quyết các xung đột;
-4. đo độ phủ metadata trước và sau, ghi baseline vào charter;
-5. cho cặp khác viết SQL từ định nghĩa của mình để kiểm xem định nghĩa có đủ rõ.
+## Ba kênh
 
-Chi tiết từng bước: [trang lab](../lab/lab-ngay-3.html).
+- `ung_dung`: khách đặt thẳng trên ứng dụng CaseCo.
+- `doi_tac`: khách đặt qua ứng dụng của đối tác (mã `HK01`, `HK02` …); đối tác gửi dữ liệu thanh toán theo định dạng của họ.
+- `doanh_nghiep`: khách hàng doanh nghiệp trả theo hợp đồng.
 
-## Vai trò dùng hôm nay (từ RACI Ngày 2)
+## Câu hỏi để mở đầu
 
-| Miền | Owner (accountable) | Steward |
-|---|---|---|
-| Vận hành | COO | OPS-STEWARD |
-| Khách hàng | CDO | CRM-STEWARD |
-| Tài chính | CFO-OFFICE | FIN-STEWARD |
-| Tín dụng | CRO | CREDIT-STEWARD |
-| Chăm sóc khách hàng | CSKH-LEAD | CSKH-STEWARD |
-| An toàn | COO | SAFETY-STEWARD |
-| Dùng chung | COO | OPS-STEWARD |
-| Pipeline và nền tảng dữ liệu | CDO | DE-STEWARD |
-
-DE-LEAD, BI-01, FPA-LEAD, các analyst là người **dùng hoặc giữ kỹ thuật** (custodian, consumer). Họ có thể là người được hỏi ý kiến, không phải owner.
+1. Một con số giảm 19%: bạn cần biết những gì trước khi tin nó?
+2. Nếu ba khối cùng đúng theo cách đếm của mình, thì cái gì đang sai?
+3. Ai trong CaseCo có quyền nói "khoan chia ngân sách"?

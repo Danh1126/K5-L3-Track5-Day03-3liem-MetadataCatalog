@@ -3,4 +3,6 @@ __pycache__/
 .venv/
 .DS_Store
 .env
-data/*.duckdb
+# Sinh lại bằng scripts/tao_du_lieu.py và scripts/chay_pipeline.py
+du-lieu/raw/
+du-lieu/ket-qua/

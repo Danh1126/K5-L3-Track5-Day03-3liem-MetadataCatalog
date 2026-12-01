@@ -1,55 +1,31 @@
-# Handout 02 · Ba loại metadata
+# Handout 02 · Ba loại metadata và năm tài liệu của Lab 3
 
-> Dùng ở phần 0:10–0:30. Diễn giải theo DAMA-DMBOK2, chương Metadata Management (tr. 400–401).
+> Diễn giải theo DAMA-DMBOK2, chương Metadata Management. Không chép nguyên văn.
 
-**Metadata là dữ liệu mô tả dữ liệu.** Nó trả lời ba nhóm câu hỏi khác nhau, do ba nhóm người khác nhau giữ.
+## Ba loại metadata
 
-| Loại | Trả lời câu | Ví dụ | Ai thường giữ | Tự động thu được? |
-|---|---|---|---|---|
-| **Kỹ thuật** | Dữ liệu nằm đâu, hình dạng ra sao? | tên bảng, tên cột, kiểu dữ liệu, khóa chính, phân vùng, hệ thống nguồn | Data Engineering | Phần lớn có, đọc từ schema |
-| **Nghiệp vụ** | Dữ liệu nghĩa là gì, ai chịu trách nhiệm? | định nghĩa, công thức, đơn vị, owner, steward, nhãn phân loại, miền giá trị hợp lệ, lỗi đã biết | Owner và steward nghiệp vụ | **Không**, phải có người viết và duyệt |
-| **Vận hành** | Dữ liệu đang sống thế nào? | lần chạy job gần nhất, job nào ghi, số truy vấn mỗi tuần, lỗi chất lượng gần nhất, độ tươi | Nền tảng, tự ghi log | Có, từ log |
+| Loại | Trả lời câu hỏi | Ví dụ ở CaseCo |
+| --- | --- | --- |
+| Nghiệp vụ | Con số **nghĩa là gì**, ai chịu trách nhiệm | "Chuyến hoàn thành" đếm sự kiện nào, trong khoảng thời gian nào |
+| Kỹ thuật | Con số **được tính thế nào**, nằm ở đâu | `03_doanh_thu_theo_kenh.sql` cộng cột nào, từ bảng nào |
+| Vận hành | Dữ liệu **chạy ra sao** | Bước 2 chạy mỗi đêm; lần chạy gần nhất; số dòng bị loại |
 
-Điểm mấu chốt: công cụ catalog nào cũng **tự quét được metadata kỹ thuật và vận hành**. Phần khó, phần làm cho catalog có ích, là **metadata nghiệp vụ**, và đó là việc của con người.
+Ca PHE (Ca 1) là chuyện metadata nghiệp vụ: không dòng dữ liệu nào sai, nhưng con số không nói rõ nó đo gì. Ca Citigroup (Ca 2) là chuyện metadata kỹ thuật: không ai thấy đường đi của dữ liệu tới báo cáo. Ca Target Canada (Ca 3) là chuyện cam kết: dữ liệu chủ nhập một lần, dùng khắp nơi, không ai giữ.
 
-## Bài tập: phân loại 15 trường về bảng `trips`
+## Năm tài liệu, mỗi cái trả lời một câu hỏi
 
-Đánh K (kỹ thuật), N (nghiệp vụ) hay V (vận hành) cho từng dòng.
+| Tài liệu | Câu hỏi | File trong repo | Handout |
+| --- | --- | --- | --- |
+| Thuật ngữ (glossary) | Từ này nghĩa là gì? | `capstone/thuat-ngu.md` | [03](03-dinh-dang-glossary.md) |
+| Catalog | Có dữ liệu gì, ở đâu, của ai? | `capstone/catalog/README.md` | [04](04-catalog-va-lineage.md) |
+| Lineage | Dữ liệu đi qua những bước nào? | `capstone/catalog/lineage-*.md` | [04](04-catalog-va-lineage.md) |
+| Golden record | Bản nào của một thực thể là bản đúng? | `capstone/catalog/golden-record-tai-xe.md` | [05](05-golden-record-tai-xe.md) |
+| Data contract | Bên tạo cam kết gì với bên dùng? | `capstone/catalog/hop-dong-chuyen-di.md` | [06](06-data-contract.md) |
 
-| # | Trường | K / N / V |
-|---:|---|---|
-| 1 | Tên cột `fare_vnd` | |
-| 2 | Kiểu dữ liệu của `start_time` là TIMESTAMP | |
-| 3 | `trip_id` là khóa chính | |
-| 4 | Bảng phân vùng theo ngày `start_time` | |
-| 5 | "Một dòng là một chuyến đặt, kể cả chuyến bị hủy" | |
-| 6 | "Doanh thu chỉ tính chuyến `status = completed`" | |
-| 7 | Owner là COO | |
-| 8 | Steward là OPS-STEWARD | |
-| 9 | Nhãn sơ bộ: confidential | |
-| 10 | `status` chỉ nhận completed, cancelled, no_show | |
-| 11 | "`trip_distance` của app đối tác tính bằng dặm trước 2026-03" (lỗi đã biết) | |
-| 12 | Job `load_trips` chạy lần cuối 02:15 hôm nay | |
-| 13 | Job nào ghi vào bảng | |
-| 14 | 120 truy vấn mỗi tuần | |
-| 15 | Lỗi chất lượng gần nhất: 3 dòng `fare_vnd` âm, ngày 28/11 | |
+## Phân biệt ba vai trò hay bị nhầm
 
-<details><summary>Đáp án để tự so sau khi thảo luận</summary>
+- **Owner**: một chức danh nghiệp vụ, chịu trách nhiệm về ý nghĩa và việc dùng dữ liệu. Ví dụ: Giám đốc Tài chính, Trưởng phòng Vận hành.
+- **Steward**: người giữ định nghĩa và catalog hằng ngày, theo dõi chất lượng, báo owner khi có vấn đề.
+- **Custodian**: người vận hành hệ thống chứa dữ liệu. Ở CaseCo đó là Data Engineering và IT. Custodian **không** làm owner.
 
-K: 1, 2, 3, 4 · N: 5, 6, 7, 8, 9, 10, 11 · V: 12, 13, 14, 15.
-
-Dòng 10 và 11 hay bị xếp nhầm sang K. Miền giá trị hợp lệ và lỗi đã biết là **ý nghĩa** của dữ liệu; một hệ thống không tự biết `status` đáng lẽ chỉ có ba giá trị.
-
-</details>
-
-## Glossary, data dictionary, catalog khác nhau thế nào
-
-| | Business glossary | Data dictionary | Data catalog |
-|---|---|---|---|
-| Đơn vị mô tả | Một **khái niệm** nghiệp vụ ("Doanh thu thuần") | Một **cột** trong một bảng | Một **tài sản** (bảng, báo cáo, mô hình, API) |
-| Có gắn hệ thống không? | Không; một thuật ngữ có thể ứng với nhiều cột ở nhiều bảng | Có | Có |
-| Ai viết | Owner nghiệp vụ, steward | Data Engineering | Cả hai, cộng phần tự quét |
-
-Catalog tốt **liên kết** cả ba: mục catalog của `fct_revenue_daily` chỉ tới thuật ngữ "Doanh thu gộp" trong glossary (bảng này cộng giá cước chuyến completed, chưa trừ hoàn tiền), và cột `revenue_vnd` trong data dictionary.
-
-> Câu hỏi bỏ phiếu mở màn: "Có data catalog rồi thì không cần glossary." Đồng ý hay không? Giữ câu trả lời; cuối ngày bỏ phiếu lại trong reflection.
+> Ba lỗi bị trừ điểm ở mọi bài nộp: owner là Data Engineering, một phòng ban hoặc "IT"; định nghĩa không có khoảng thời gian; ngưỡng trong hợp đồng không phải là một con số.

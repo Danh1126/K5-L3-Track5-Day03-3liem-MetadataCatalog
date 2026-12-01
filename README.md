@@ -3,115 +3,125 @@
 </p>
 
 <p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-2e548a?style=flat-square">
-  <img alt="Buổi" src="https://img.shields.io/badge/bu%E1%BB%95i-4%20gi%E1%BB%9D-1a3355?style=flat-square">
+  <img alt="Python" src="https://img.shields.io/badge/python-3.9%2B-2e548a?style=flat-square">
+  <img alt="Buổi" src="https://img.shields.io/badge/bu%E1%BB%95i-3%20gi%E1%BB%9D-1a3355?style=flat-square">
   <img alt="Dữ liệu" src="https://img.shields.io/badge/data-CaseCo%20gi%E1%BA%A3%20l%E1%BA%ADp-2f8f5b?style=flat-square">
   <img alt="Track" src="https://img.shields.io/badge/AI20K-Track%205%20%C2%B7%20Day%203-667085?style=flat-square">
 </p>
 
-<h3 align="center">3.000 bảng mà không ai ghi bảng nào đúng<br>thì <em>người mới mất hai tuần, agent trả lời sai ngay lập tức</em>.</h3>
+<h3 align="center">Con số này từ đâu ra? Nó nghĩa là gì, đi qua những bước nào,<br><em>và ai cam kết với ai về nó?</em></h3>
 
 ---
 
-> **Ví dụ hư cấu.** CaseCo (công ty vận hành app đặt xe, có mảng cho vay tài xế) và mọi số liệu trong [`data/`](data/) là giả lập. Hai ca trong [`docs/ho-so-ca/`](docs/ho-so-ca/) là sự kiện có thật, có ghi nguồn.
+> **Ví dụ hư cấu.** CaseCo (công ty vận hành app đặt xe) và mọi số liệu trong [`du-lieu/`](du-lieu/) là giả lập. Ba ca trong [`docs/ho-so-ca/`](docs/ho-so-ca/) (Public Health England, Citigroup, Target Canada) là sự kiện có thật, có ghi nguồn.
 
-Ngày 2 gán **người ký** cho từng quyết định. Ngày 3 ghi người đó vào **từng bảng và từng thuật ngữ**. Câu hỏi dẫn dắt: *CaseCo có 3.000 bảng. Nhà phân tích mới mất 2 tuần để tìm đúng bảng doanh thu. Vì sao?* Buổi 4 giờ: 2 giờ học (ba loại metadata, glossary, catalog, KPI độ phủ, MDM và data contract, AI viết mô tả), 2 giờ lab nhóm catalog hóa 20 bảng CaseCo và viết glossary 15 thuật ngữ.
+Ngày 2 gán **người ký** cho từng quyết định. Ngày 3 ghi người đó vào **từng thuật ngữ, từng bộ dữ liệu và từng bước của đường đi dữ liệu**. Buổi 3 giờ: ba ca học kiểu thảo luận nhóm (mỗi ca 30 phút), rồi Lab 3 (50 phút) nhóm làm catalog, lineage, golden record và hợp đồng dữ liệu cho pipeline doanh thu của CaseCo, và tìm ra một mức giảm doanh thu là lỗi dữ liệu chứ không phải thị trường.
 
-**Hình thức:** lab làm theo nhóm, chia cặp bên trong nhóm. Phiếu ra lớp và reflection làm cá nhân.
+**Hình thức:** ba ca và lab làm theo nhóm. Lab chia hai mảng: **nghiệp vụ** (thuật ngữ, catalog, golden record, hợp đồng) và **kỹ thuật** (chạy pipeline, lineage tự động, tìm lỗi). Phiếu ra lớp và bài viết cá nhân làm một mình.
 
-**Dành cho ai:** không cần biết Python. Phần lớn bài làm trên [trang lab](docs/lab/lab-ngay-3.html) mở bằng trình duyệt; trang đọc sẵn số liệu CaseCo, tự tính điểm và độ phủ. Nhóm vẫn viết vài câu `SELECT` đơn giản: hai câu độ phủ trong `ngay-03/do-phu.sql` (có khung sẵn) và ba câu kiểm định nghĩa ở peer review. [`starter.ipynb`](starter.ipynb) có câu mẫu để chép và sửa. [Xem các chặng và điểm tự kiểm](CHECKPOINTS.md).
+**Dành cho ai:** mảng nghiệp vụ không cần lập trình, làm trên [trang lab](docs/lab/lab-ngay-3.html) mở bằng trình duyệt. Mảng kỹ thuật chạy hai lệnh Python có sẵn và đọc SQL; chỉ cần Python 3.9 trở lên, **không cần cài thư viện**. [Xem các chặng và điểm tự kiểm](CHECKPOINTS.md).
 
 **Sau buổi học bạn làm được:**
-- xếp một trường metadata vào đúng loại kỹ thuật / nghiệp vụ / vận hành, và biết loại nào máy không tự lấy được;
-- chọn bảng trọng yếu bằng điểm ưu tiên truy được về số liệu, thay vì catalog hóa hết;
-- viết mục catalog có **owner là một chức danh nghiệp vụ**, nhãn phân loại và trạng thái tin cậy;
-- viết mục glossary đủ rõ để **người khác viết được SQL** từ nó, và giải quyết hai định nghĩa mâu thuẫn;
-- đo KPI độ phủ metadata theo từng trường và gộp, ghi baseline có ngày vào charter.
+- viết một thuật ngữ đủ **sự kiện, khoảng thời gian, hệ thống nguồn** và cái gì không tính, và chọn người duyệt ở đúng tầng;
+- viết dòng catalog có **owner là một chức danh nghiệp vụ**, tách owner, steward, custodian;
+- vẽ lineage tay, so với lineage do công cụ đọc từ SQL, và chỉ ra **bước nào làm đổi con số**, ai cần được báo;
+- phân biệt một mức giảm là **lỗi dữ liệu** hay **dao động thật**, bằng bằng chứng truy được;
+- viết quy tắc golden record cho một thực thể ở ba hệ thống, và một hợp đồng dữ liệu **kiểm tra được**.
 
-## Luồng của buổi học
+## Trước buổi học
+
+1. Đọc ba ca trong [`docs/ho-so-ca/`](docs/ho-so-ca/) (khoảng 35 phút) và trả lời câu hỏi chuẩn bị của từng ca, mỗi câu 3–5 dòng. Không chấm điểm. **Đừng tìm đọc kết cục trên mạng**: phần kết công bố trên lớp, sau khi các nhóm tranh luận.
+2. Fork repo theo [hướng dẫn nộp bài](SUBMISSION.md), clone fork của nhóm về máy rồi chạy thử một lần:
+
+```bash
+python3 check_setup.py
+```
+
+Lệnh kiểm Python, sinh dữ liệu giả lập và chạy pipeline; in `Sẵn sàng` là được. Mang máy tính lên lớp.
+
+## Lịch buổi học (3 giờ)
 
 ```mermaid
 flowchart LR
-    O["0:00 Mở đầu<br/>14 bảng doanh thu"] --> M["Ba loại<br/>metadata"]
-    M --> G["Glossary<br/>sửa 5 mục lỗi"]
-    G --> C["Catalog<br/>tìm, hiểu, tin"]
-    C --> K["KPI độ phủ<br/>MDM, contract"]
-    K --> A["Tranh luận<br/>AI viết mô tả"]
-    A --> L["2:00 Lab<br/>chấm điểm 20 bảng"]
-    L --> E["Catalog<br/>+ glossary"]
-    E --> P["Độ phủ<br/>+ peer review"]
+    O["0:00 Mở đầu<br/>bình chọn 1"] --> C1["Ca 1 · PHE<br/>thuật ngữ"]
+    C1 --> C2["Ca 2 · Citigroup<br/>lineage"]
+    C2 --> C3["Ca 3 · Target Canada<br/>dữ liệu chủ, hợp đồng"]
+    C3 --> L["1:50 Lab 3<br/>catalog + lineage"]
+    L --> P["2:40 Capstone<br/>danh mục CaseCo"]
+    P --> E["2:50 Chốt<br/>bình chọn 2"]
 ```
 
-| Giờ | Phần | Tài liệu |
+| Giờ | Phần | Nhóm làm ra |
 |---|---|---|
-| 0:00–0:10 | Mở đầu: 14 bảng "doanh thu", bỏ phiếu "Có data catalog rồi thì không cần glossary" | [Hồ sơ CaseCo Ngày 3](docs/handouts/01-ho-so-caseco-ngay-3.md) |
-| 0:10–0:30 | Ba loại metadata: phân loại 15 trường của `trips_daily` | [handout 02](docs/handouts/02-cac-loai-metadata.md) |
-| 0:30–0:50 | Business glossary: một thuật ngữ, một định nghĩa, một owner | [handout 03 mục 1–3](docs/handouts/03-dinh-dang-glossary.md) |
-| 0:50–1:05 | Bài tập nhanh: viết lại 5 mục glossary lỗi; ca Mars Climate Orbiter | [handout 03 mục 4](docs/handouts/03-dinh-dang-glossary.md#4-bài-tập-nhanh-năm-mục-lỗi), [hồ sơ ca](docs/ho-so-ca/mars-climate-orbiter.md) |
-| 1:05–1:10 | Nghỉ | |
-| 1:10–1:30 | Data catalog: chọn bảng chuẩn giữa các bảng "doanh thu"; ca Equifax | [handout 04 mục 1](docs/handouts/04-catalog-entry-va-diem-uu-tien.md), [hồ sơ ca](docs/ho-so-ca/equifax-danh-muc-tai-san.md) |
-| 1:30–1:50 | KPI độ phủ và điểm ưu tiên; MDM và data contract | [handout 05](docs/handouts/05-kpi-do-phu-va-goodhart.md), [handout 06](docs/handouts/06-mdm-va-data-contract.md) |
-| 1:50–2:00 | Tranh luận: LLM có nên tự viết mô tả? Chốt lý thuyết, phiếu ra lớp | [handout 07](docs/handouts/07-quy-tac-mo-ta-ai.md), [`RUBRIC.md`](RUBRIC.md#phiếu-ra-lớp-cá-nhân--5-phút--trên-lms) |
-| 2:00–2:20 | Lab · Chấm điểm ưu tiên, chọn 20 bảng | [trang lab](docs/lab/lab-ngay-3.html), [handout 04 mục 3](docs/handouts/04-catalog-entry-va-diem-uu-tien.md#3-điểm-ưu-tiên) |
-| 2:20–3:00 | Lab · Viết 20 mục catalog | [`ngay-03/catalog.yaml`](ngay-03/catalog.yaml) |
-| 3:00–3:30 | Lab · Glossary 15 thuật ngữ, liên kết với cột | [`ngay-03/glossary.csv`](ngay-03/glossary.csv) |
-| 3:30–3:45 | Lab · KPI độ phủ bằng SQL, ghi baseline vào charter v0 | [`ngay-03/do-phu.sql`](ngay-03/do-phu.sql), [charter](capstone/van-hanh/charter-v0.md) |
-| 3:45–4:00 | Lab · Peer review: cặp kia viết SQL từ 3 định nghĩa của bạn | [`ngay-03/lab-catalog.md`](ngay-03/lab-catalog.md) |
+| 0:00–0:10 | Mở đầu, bình chọn lần 1 | Tỷ lệ đồng ý |
+| 0:10–0:40 | Ca 1 · Public Health England · Một con số, hai định nghĩa ([hồ sơ](docs/ho-so-ca/phe-dinh-nghia-tu-vong.md)) | Kiểm tra nhanh [`ngay-03/ca-1-thuat-ngu.md`](ngay-03/ca-1-thuat-ngu.md) |
+| 0:40–1:10 | Ca 2 · Citigroup · Không ai thấy đường đi của dữ liệu ([hồ sơ](docs/ho-so-ca/citigroup-lineage.md)) | Kiểm tra nhanh [`ngay-03/ca-2-lineage.md`](ngay-03/ca-2-lineage.md) |
+| 1:10–1:20 | Nghỉ | |
+| 1:20–1:50 | Ca 3 · Target Canada · Dữ liệu chủ và hợp đồng ([hồ sơ](docs/ho-so-ca/target-canada-du-lieu-chu.md)) | Kiểm tra nhanh [`ngay-03/ca-3-du-lieu-chu.md`](ngay-03/ca-3-du-lieu-chu.md) |
+| 1:50–2:40 | Lab 3 · Catalog và lineage cho CaseCo ([trang lab](docs/lab/lab-ngay-3.html)) | Sáu file Markdown, xem [SUBMISSION](SUBMISSION.md) |
+| 2:40–2:50 | Capstone · danh mục dữ liệu CaseCo | Bắt đầu [`capstone/catalog/README.md`](capstone/catalog/README.md) |
+| 2:50–3:00 | Chốt bài, bình chọn lần 2 | Phiếu ra lớp (giấy) |
+
+Mỗi ca 30 phút: giảng viên kể 5 phút, nhóm thảo luận 10 phút, hai nhóm trình bày 5 phút, giảng viên tổng kết 10 phút. Vai trong nhóm (dẫn, ghi, trình bày, phản biện) **đổi sau mỗi ca**; ghi vai vào [TEAM.md](TEAM.md).
+
+## Lab 3 · hai mảng song song
+
+| Mảng nghiệp vụ (trên trang lab) | Mảng kỹ thuật (trong terminal) |
+|---|---|
+| Hai thuật ngữ: "Chuyến hoàn thành", "Doanh thu theo kênh" | `python3 scripts/chay_pipeline.py`: dashboard doanh thu theo tuần, phân bổ ngân sách |
+| Catalog 11 bộ dữ liệu: owner, steward, custodian, dữ liệu cá nhân, CDE | `python3 scripts/lineage.py --tac-dong thanh_toan`: bảng nào phía sau bị ảnh hưởng |
+| Lineage vẽ tay, đánh dấu bước làm đổi số | `python3 scripts/lineage.py --ghi`: sinh `lineage-tu-dong.md` để so với bản vẽ tay |
+| Golden record tài xế, hợp đồng dữ liệu `chuyen_di` | Đọc `du-lieu/sql/`, tìm vì sao một kênh giảm khoảng 18% |
+
+Hai mảng gặp nhau ở câu hỏi: *mức giảm nào là lỗi dữ liệu, mức nào là thị trường thật, và ai phải được báo?*
 
 ## Luật chơi
 
 Xem thêm [quy định khi làm bài](RULES.md).
 
 > [!IMPORTANT]
-> - **Owner là một chức danh nghiệp vụ.** Data Engineering là custodian, BI là người dùng, steward lo việc hằng ngày; không ai trong ba nhóm này là owner.
-> - **Bảng có tên, số giấy tờ, điện thoại, email, địa chỉ, GPS hoặc khuôn mặt (dữ liệu cá nhân mức 2–3) luôn vào catalog**, dù điểm thấp, và không được gắn nhãn `public` hay `internal`. Bảng chỉ có mã định danh nội bộ (mức 1) thì nhóm tự chọn nhãn và ghi lý do.
-> - **Một thuật ngữ, một định nghĩa.** Hai phòng dùng một từ với hai nghĩa thì tách thành hai thuật ngữ hoặc chốt một nghĩa và cho nghĩa kia hết hiệu lực; không để hai dòng cùng tên.
-> - **Mô tả do AI viết** mở đầu bằng `[AI, chưa duyệt]` và không tính vào KPI cho tới khi steward duyệt.
-> - **Định nghĩa đủ rõ là định nghĩa viết được thành SQL.** Chữ như "hợp lệ", "phù hợp", "v.v." không đạt.
-> - Được dùng agent để hỏi và hiểu. Agent không chọn bảng, không chọn owner, không viết glossary thay nhóm.
+> - **Owner là một chức danh nghiệp vụ.** Data Engineering và IT là custodian, steward lo việc hằng ngày; không ai trong ba nhóm này là owner. Ghi một phòng ban hay "IT" làm owner bị trừ điểm ở mọi bài.
+> - **Định nghĩa phải có khoảng thời gian.** "Chuyến hoàn thành" mà không nói tính theo mốc nào, trong bao lâu thì chưa phải định nghĩa.
+> - **Hợp đồng phải kiểm tra được:** có đơn vị tiền, ngưỡng chất lượng là con số, số ngày báo trước. "Đảm bảo chất lượng" không đạt.
+> - **Thuật ngữ dùng chung nhiều khối** do một chức danh ở đúng tầng ký, không ghi "hội đồng".
+> - **Mô tả do AI viết** mở đầu bằng `[AI, chưa duyệt]` và chưa tính là có mô tả cho tới khi có người duyệt.
+> - Được dùng agent để hỏi và hiểu. Agent không chọn owner, không viết định nghĩa, không chỉ ra lỗi thay nhóm.
 
 ## Chấm điểm
 
-- **Lab theo nhóm, 100 điểm:** điểm ưu tiên truy được 15 · catalog (owner, nhãn, trạng thái) 25 · glossary (xung đột, kiểm được) 25 · KPI độ phủ và baseline trong charter 15 · peer review 10 · ba bảng cần bàn 10.
-- **Reflection cá nhân, 100 điểm:** nộp LMS trước 23:59.
-- **Phiếu ra lớp:** 2 câu, mỗi câu 0/1/2.
+- **Lab 3 (nhóm, 10 điểm):** 5 tiêu chí, mỗi tiêu chí 0/1/2. Dưới 6 điểm thì sửa trên fork trước buổi sau.
+- **Phiếu ra lớp (cá nhân, trên giấy):** có chấm.
+- **Trước buổi Ngày 4 (nhóm):** catalog đủ 11 dòng, ít nhất 10 thuật ngữ, lineage tự động và một khác biệt so với bản vẽ tay; kiểm tra tự động.
+- **Bài viết cá nhân (LMS):** tối đa 500 chữ và một hình lineage; định nghĩa 25% · lineage 30% · owner và cam kết 25% · liên hệ ca học 20%.
+- Ba kiểm tra nhanh `ngay-03/ca-*.md`: nộp cùng fork, **không chấm điểm**.
 
-Chi tiết: **[`RUBRIC.md`](RUBRIC.md)**. Phần tự soát trên trang lab chỉ là bản nháp.
+Chi tiết: **[`RUBRIC.md`](RUBRIC.md)**.
 
 ## Nộp bài
 
-- **Nhóm:** trước **23:59 cùng ngày (giờ Việt Nam)**, nhóm đẩy bài lên nhánh `main` của fork chung (tên theo mẫu `K5-L3-Track5-DAY03-TenNhom-MetadataCatalog`) và mỗi thành viên nộp link fork trên LMS. Không mở PR vào repo đề bài. Xem [bảy tệp cần nộp và cách tự kiểm](SUBMISSION.md).
-- **Cá nhân:** phiếu ra lớp và reflection trên LMS, đề ở [handout 08](docs/handouts/08-exit-ticket-va-reflection.md).
-
-**Bài về nhà trước Ngày 4 (Lineage và chất lượng dữ liệu):** [handout 09](docs/handouts/09-bai-ve-nha-truoc-ngay-4.md).
-
-## Cài đặt (chỉ khi dùng notebook hoặc tự kiểm)
+Nhóm làm trên **một fork chung** (tên theo mẫu `K5-L3-Track5-DAY03-TenNhom-MetadataCatalog`), đẩy lên nhánh `main` của fork, và mỗi thành viên nộp **link fork** trên LMS. Không mở pull request vào repo đề bài: repo đó là của chương trình. Trước khi đẩy, chạy:
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python check_setup.py
+python3 -m labkit
 ```
 
-Trên Windows dùng `.venv\Scripts\activate`. Trang lab không cần cài gì.
+Thấy `Sẵn sàng nộp` là đủ hình thức. Hai mốc: cuối buổi (sáu file của Lab 3) và trước buổi Ngày 4 (catalog, thuật ngữ, lineage tự động). Xem [SUBMISSION.md](SUBMISSION.md).
 
 ## Bản đồ repo
 
 ```text
 README.md            trang này                     RUBRIC.md          cách chấm điểm
-AGENTS.md            dành cho agent đang giúp bạn
-TEAM.md              mẫu phân công và tự ghi đóng góp
-SUBMISSION.md        cách nộp và tự kiểm
-CHECKPOINTS.md       đầu ra từng chặng
-RULES.md             quy định khi làm bài
-starter.ipynb        notebook DuckDB (không bắt buộc)
-data/                30 bảng CaseCo + query log 4 tuần + báo cáo, mô hình, RACI Ngày 2 (giả lập)
-docs/handouts/       9 handout của buổi            docs/ho-so-ca/     2 ca thật có nguồn
-docs/lab/            trang lab (mở bằng trình duyệt, tự lưu nháp)
-ngay-03/             bảng điểm, catalog.yaml, glossary.csv, do-phu.sql, báo cáo lab
-capstone/van-hanh/   charter v0 (mục Glossary & catalog), mức trưởng thành
-labkit/              connect, columns, check_submission
-scripts/             sinh lại dữ liệu (giảng viên)
+AGENTS.md            dành cho agent đang giúp bạn  SUBMISSION.md      cách nộp và tự kiểm
+TEAM.md              phân công, vai từng ca        CHECKPOINTS.md     đầu ra từng chặng
+RULES.md             quy định khi làm bài          check_setup.py     kiểm tra môi trường
+docs/ho-so-ca/       ba ca thật có nguồn           docs/handouts/     handout tham khảo
+docs/lab/            trang lab (mở bằng trình duyệt, tự lưu nháp, xuất Markdown)
+du-lieu/sql/         pipeline doanh thu 01–05 và ba định nghĩa "chuyến hoàn thành" (phan-tich/)
+du-lieu/raw/         dữ liệu giả lập, sinh khi chạy pipeline (không đẩy lên git)
+ngay-03/             lab-catalog.md và ba file kiểm tra nhanh
+capstone/            thuat-ngu.md, catalog/ (danh mục, lineage, golden record, hợp đồng), van-hanh/
+scripts/             chay_pipeline.py, lineage.py, tao_du_lieu.py
+labkit/              python3 -m labkit: tự kiểm bài trước khi nộp
 ```
 
 <details>
@@ -119,21 +129,20 @@ scripts/             sinh lại dữ liệu (giảng viên)
 
 | Triệu chứng | Nguyên nhân | Cách gỡ |
 |---|---|---|
-| `ModuleNotFoundError: duckdb` | chưa cài thư viện hoặc chưa bật venv | chạy lại phần Cài đặt |
-| `còn mục mẫu TEN_BANG` | chưa xóa mục TODO trong catalog.yaml | thay bằng bảng thật hoặc xóa mục |
-| `owner '...' là custodian` | ghi DE-LEAD, BI-01 hay một đội kỹ thuật làm owner | ghi chức danh nghiệp vụ ở cột `accountable` của `data/raci_mau_n2.csv` |
-| `owner '...' là steward` | nhầm steward với owner | steward vào ô `steward`, owner là người chịu trách nhiệm |
-| `chứa dữ liệu cá nhân nhưng nhãn là public` | gắn nhãn quá thấp | dùng `confidential` hoặc `restricted` |
-| `thuật ngữ '...' xuất hiện 2 lần` | còn xung đột định nghĩa | tách tên, hoặc chuyển một dòng sang `retired` |
-| `cột liên kết '...' không có` | gõ sai tên bảng hoặc cột | dùng dạng `bang.cot`, tra tên trên trang lab hoặc `labkit.columns()` |
-| `do-phu.sql: lỗi khi chạy` | SQL sai cú pháp hoặc chạy sai thư mục | chạy từ gốc repo; đường dẫn CSV viết `ngay-03/...` |
-| Trang lab mất nháp | đổi trình duyệt hoặc máy | nháp lưu trong trình duyệt; tải tệp ra repo trước khi đổi máy |
+| `python3: command not found` | Windows dùng tên `python` hoặc `py` | chạy `py check_setup.py` hoặc `python check_setup.py` |
+| `SyntaxError` khi chạy script | Python cũ hơn 3.9 | cài Python 3.9 trở lên |
+| `LỖI ở du-lieu/sql/0x_...sql` | nhóm sửa SQL bị sai cú pháp | xem dòng báo lỗi, hoặc `git checkout du-lieu/sql/` để lấy lại bản gốc |
+| `lineage-tu-dong.md` không đổi sau khi sửa SQL | chưa chạy lại | `python3 scripts/lineage.py --ghi` (phần nhóm viết ở mục "So với lineage vẽ tay" được giữ) |
+| `Cảnh báo: ... chưa có dòng trong catalog` | lineage có bộ dữ liệu mà catalog chưa có | thêm dòng vào `capstone/catalog/README.md` |
+| `owner ... là custodian` | ghi Data Engineering, IT hay một đội kỹ thuật làm owner | ghi chức danh nghiệp vụ chịu trách nhiệm |
+| `còn N chỗ '…' chưa điền` | còn chỗ trống của mẫu | điền hoặc xóa dòng mẫu |
+| Trang lab mất nháp | đổi trình duyệt hoặc máy | nháp lưu trong trình duyệt; xuất file ra repo trước khi đổi máy |
 
 </details>
 
 ## Ghi công
 
-Hai ca có thật: Mars Climate Orbiter (NASA, 1999) và Equifax (2017); nguồn ghi trong [`docs/ho-so-ca/nguon.md`](docs/ho-so-ca/nguon.md). Định nghĩa ba loại metadata, glossary và scorecard độ phủ theo DAMA-DMBOK2 (bản Revised), diễn giải ngắn, không chép nguyên văn. Cấu trúc data contract tham khảo Open Data Contract Standard (Bitol). VinUniversity · AI20K · Track 5.
+Ba ca có thật: Public Health England (2020), Citigroup (2020–2024), Target Canada (2012–2015); nguồn ghi trong [`docs/ho-so-ca/nguon.md`](docs/ho-so-ca/nguon.md). Khung metadata, glossary, dữ liệu chủ theo DAMA-DMBOK2; nguyên tắc lineage cho dữ liệu rủi ro theo BCBS 239; cấu trúc data contract tham khảo Open Data Contract Standard (Bitol). Diễn giải ngắn, không chép nguyên văn. VinUniversity · AI20K · Track 5.
 
 ## Góp ý bài lab (30 giây)
 

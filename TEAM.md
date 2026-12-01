@@ -2,20 +2,29 @@
 
 - **Tên nhóm**
 - **Lớp**
-- **Nhóm peer review cùng**
 
-## Thành viên và phân công
+## Thành viên và mảng trong Lab 3
 
-Điền một dòng cho mỗi thành viên. Gợi ý chia cặp: mỗi cặp nhận 5 bảng catalog và 4 thuật ngữ glossary; một người giữ bảng điểm và SQL độ phủ.
+Điền một dòng cho mỗi thành viên. Lab chia hai mảng: **nghiệp vụ** (thuật ngữ, catalog, golden record, hợp đồng) và **kỹ thuật** (chạy pipeline, lineage tự động, tìm lỗi). Một người làm quan sát viên giữ phiếu chấm.
 
-| STT | Tên GitHub | Họ và tên (bản riêng) | MSSV (bản riêng) | Cặp | Phần việc phụ trách (bảng, thuật ngữ) |
+| STT | Tên GitHub | Họ và tên (bản riêng) | MSSV (bản riêng) | Mảng trong lab | Phần việc phụ trách |
 |---:|---|---|---|---|---|
 | 1 | | | | | |
 | 2 | | | | | |
 
+## Vai trong ba ca
+
+Vai đổi sau mỗi ca: **dẫn** (giữ nhịp, giữ câu hỏi), **ghi** (điền file kiểm tra nhanh), **trình bày** (nói thay nhóm), **phản biện** (tìm chỗ yếu trong lập luận).
+
+| Ca | Dẫn | Ghi | Trình bày | Phản biện |
+|---|---|---|---|---|
+| Ca 1 · PHE | | | | |
+| Ca 2 · Citigroup | | | | |
+| Ca 3 · Target Canada | | | | |
+
 ## INDIVIDUAL
 
-Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình đã làm cùng một điều mình học được. Bài reflection cá nhân nộp riêng trên LMS.
+Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình đã làm cùng một điều mình học được. Bài viết cá nhân nộp riêng trên LMS.
 
 ### @ten-github
 

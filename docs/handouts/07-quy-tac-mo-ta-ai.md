@@ -1,6 +1,6 @@
-# Handout 07 · AI viết mô tả catalog: quy tắc và tranh luận
+# Handout 07 · AI viết mô tả catalog: quy tắc
 
-> Dùng ở phần tranh luận 2:00–2:10 và phần mở rộng của lab. Thông tin sản phẩm cập nhật đến 11/2026; công cụ thay đổi nhanh, kiểm tra lại trang chính thức trước khi trích.
+> Dùng khi nhóm điền cột Mô tả của catalog (Lab 3) và khi viết mục "Quy tắc mô tả do AI viết" trong charter. Thông tin sản phẩm cập nhật đến 11/2026; công cụ thay đổi nhanh, kiểm tra lại trang chính thức trước khi trích.
 
 ## 1. Bối cảnh
 
@@ -17,24 +17,20 @@ Hầu hết công cụ catalog lớn đã có tính năng AI gợi ý mô tả b
 
 ## 2. Quy tắc của lớp
 
-1. Mọi mô tả AI soạn bắt đầu bằng `[AI, chưa duyệt]` và ghi `description_source: ai_unreviewed`.
-2. Mô tả `ai_unreviewed` **không tính** vào KPI độ phủ.
-3. Steward đọc, sửa, rồi đổi sang `ai_reviewed` và bỏ tiền tố. Steward chịu trách nhiệm như thể tự viết.
-4. AI **không** chọn owner, nhãn phân loại hay `trust_status`. Đó là quyết định có trách nhiệm giải trình.
-5. Không đưa dữ liệu thật (giá trị trong cột có dữ liệu cá nhân) vào prompt; chỉ đưa tên cột, kiểu, số liệu tổng hợp.
+1. Mô tả do AI soạn mà chưa ai duyệt bắt đầu bằng `[AI, chưa duyệt]` trong cột Mô tả của `capstone/catalog/README.md`.
+2. Dòng còn tiền tố đó **không tính** là "mô tả đã duyệt" khi `python3 -m labkit` đo độ phủ "đủ cả ba" (owner, mô tả đã duyệt, dữ liệu cá nhân).
+3. Steward đọc, sửa, rồi bỏ tiền tố. Bỏ tiền tố nghĩa là steward chịu trách nhiệm như thể tự viết.
+4. AI **không** chọn owner, steward, cột dữ liệu cá nhân hay CDE. Đó là quyết định có trách nhiệm giải trình.
+5. Không đưa giá trị thật trong cột có dữ liệu cá nhân (họ tên, số điện thoại, tài khoản nhận tiền) vào prompt; chỉ đưa tên cột, kiểu, số liệu tổng hợp.
 
 ## 3. Vì sao cần quy tắc
 
-- **Mô tả trôi chảy nhưng sai** là loại lỗi khó thấy nhất. AI nhìn cột `rev_final_v2.doanh_thu_rong` sẽ viết "doanh thu ròng theo ngày" rất tự tin, dù không ai biết bảng đó trừ những gì.
+- **Mô tả trôi chảy nhưng sai** là loại lỗi khó thấy nhất. AI nhìn cột `so_tien` của `thanh_toan` sẽ viết "số tiền thanh toán, đơn vị đồng" rất tự tin, dù chưa ai kiểm tra mọi dòng có cùng một đơn vị hay không. Nếu sai, nó sai đúng ở chỗ làm hỏng dashboard.
 - **Agent đọc catalog để chọn bảng.** Mô tả sai trong catalog trở thành câu trả lời sai của agent, ở tốc độ máy.
-- **KPI bị thổi phồng.** Một lệnh AI có thể đẩy "% có mô tả" từ 40% lên 100% trong một giờ (xem [handout 05](05-kpi-do-phu-va-goodhart.md)).
+- **Chỉ số bị thổi phồng.** Một lệnh AI có thể đẩy "% bảng có mô tả" lên 100% trong một giờ. Vì vậy độ phủ chỉ tính mô tả đã duyệt, và charter cần thêm một chỉ số chất lượng đi kèm.
 
-## 4. Tranh luận (10 phút)
+## 4. Thảo luận nhanh
 
 > **"CaseCo nên cho AI viết mô tả cho cả 3.000 bảng trong tuần này."**
 
-Chia hai phe. Mỗi phe có 3 phút, rồi 4 phút phản biện tự do. Mỗi lập luận phải dẫn một chi tiết: một bảng trong `data/`, một con số độ phủ, hay một tính năng công cụ ở mục 1.
-
-Gợi ý câu hỏi cho phe ủng hộ: 3.000 bảng × 10 phút = 500 giờ người; bảng nào không ai dùng thì mô tả nháp vẫn hơn trống? Gợi ý cho phe phản đối: ai duyệt 3.000 mô tả; bảng nào AI sẽ mô tả sai một cách tự tin nhất?
-
-Kết thúc: lớp không bỏ phiếu thắng thua; mỗi nhóm ghi **một quy tắc** họ sẽ đưa vào charter (mục "Quy tắc mô tả do AI viết").
+Ủng hộ: 3.000 bảng × 10 phút là 500 giờ người; bảng không ai dùng thì mô tả nháp vẫn hơn trống. Phản đối: ai duyệt 3.000 mô tả; bảng nào AI sẽ mô tả sai một cách tự tin nhất? Mỗi nhóm ghi **một quy tắc** vào mục "Quy tắc mô tả do AI viết" của `capstone/van-hanh/charter-v0.md`.

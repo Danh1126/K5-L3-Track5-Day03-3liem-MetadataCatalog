@@ -1,95 +1,35 @@
-# Lab Ngày 3 · Catalog và glossary · Nhóm …
+# Lab 3 · Catalog và lineage cho CaseCo
 
-> Chép kết quả từ [trang lab](../docs/lab/lab-ngay-3.html) vào đây. Điền mọi chỗ "…". Các tệp đi kèm: `bang-diem-uu-tien.csv`, `catalog.yaml`, `glossary.csv`, `do-phu.sql` trong cùng thư mục.
+> Ví dụ hư cấu ở CaseCo. Ghi chép của nhóm trong giờ lab, xuất từ trang lab-ngay-3.html.
 
-- Ngày làm: …
-- Cặp peer review với nhóm: …
+**Nhóm:** 
+**Ngày:** 
 
-## 1. Ngưỡng chấm điểm nhóm dùng
+## Phân công
 
-> Mỗi bảng có 4 điểm thành phần từ 0 đến 3. Ghi ngưỡng nhóm chọn và lý do nếu khác gợi ý trong [handout 04](../docs/handouts/04-catalog-entry-va-diem-uu-tien.md).
+| Mảng | Người làm |
+| --- | --- |
+| Nghiệp vụ: thuật ngữ, catalog, golden record | |
+| Kỹ thuật: chạy pipeline, lineage tự động, tìm lỗi | |
 
-- Truy vấn mỗi tuần: …
-- Số báo cáo dùng bảng: …
-- Dữ liệu cá nhân: …
-- Mô hình hoặc agent dùng bảng: …
-- Cách phá hòa: …
+## Câu hỏi kỹ thuật
 
-## 2. Ba bảng cần bàn
+1. Kênh nào có một tuần giảm khoảng 18%? Có mấy kênh như vậy?
+   - 
+2. Nếu `thanh_toan` đổi, những bảng nào phía sau bị ảnh hưởng?
+   - 
+3. Mức giảm nào là lỗi dữ liệu, mức nào là dao động thật? Bằng chứng:
+   - 
+4. Ba định nghĩa “chuyến hoàn thành” cho ba con số nào?
+   - 
 
-> Mỗi bảng: nhóm quyết định gì (đưa vào catalog với trust_status nào, hay bỏ ra) và vì sao, dựa trên số liệu nào.
+## Phiếu chấm của quan sát viên
 
-- rev_final_v2: …
-- dim_date: …
-- revenue_new_DO_NOT_USE: …
-
-## 3. Baseline độ phủ
-
-> Số thập phân 0–1, bốn chữ số, ví dụ 0.4500. Cột "Sau lab" tính trên catalog.yaml của nhóm, chỉ đếm mô tả human hoặc ai_reviewed.
-
-| Chỉ số | 30 bảng | Top 20 | Sau lab (top 20) |
-|---|---|---|---|
-| owner_role | … | … | … |
-| description | … | … | … |
-| classification_label | … | … | … |
-| Đủ cả ba | … | … | … |
-
-- Ngày đo: …
-- Một câu: con số này nói gì và không nói gì: …
-
-## 4. Peer review
-
-> Đưa 3 định nghĩa trong glossary.csv cho cặp kia. Họ chỉ đọc định nghĩa và công thức, rồi viết SQL. Dán nguyên SQL họ viết, chạy cả hai bản, so kết quả.
-
-### Định nghĩa 1
-
-- Thuật ngữ: …
-- Kết quả của nhóm: …
-- Kết quả của cặp kia: …
-- Khớp không: …
-- Đã sửa gì trong định nghĩa: …
-
-```sql
--- SQL cặp kia viết
-…
-```
-
-### Định nghĩa 2
-
-- Thuật ngữ: …
-- Kết quả của nhóm: …
-- Kết quả của cặp kia: …
-- Khớp không: …
-- Đã sửa gì trong định nghĩa: …
-
-```sql
-…
-```
-
-### Định nghĩa 3
-
-- Thuật ngữ: …
-- Kết quả của nhóm: …
-- Kết quả của cặp kia: …
-- Khớp không: …
-- Đã sửa gì trong định nghĩa: …
-
-```sql
-…
-```
-
-## 5. Mở rộng (không bắt buộc)
-
-> Làm phần nào thì xóa dòng "Không làm" của phần đó. Không làm thì để nguyên.
-
-### AI viết mô tả
-
-Không làm.
-
-<!-- Nếu làm: bảng nào, LLM nào, mấy mô tả steward sửa, sửa những lỗi gì, vì sao không tính vào KPI trước khi duyệt. -->
-
-### Golden record (data/mdm_ung_vien_trung.csv)
-
-Không làm.
-
-<!-- Nếu làm: nhóm gộp những bản ghi nào thành một khách, luật khớp (khóa nào), luật chọn giá trị (survivorship) cho từng trường, và bản ghi nào cố ý KHÔNG gộp. -->
+| Tiêu chí | Điểm | Ghi chú |
+| --- | --- | --- |
+| Thuật ngữ đủ ba thành phần | | |
+| Người duyệt đúng tầng | | |
+| Catalog có owner nghiệp vụ | | |
+| Lineage và lỗi | | |
+| Hợp đồng kiểm tra được | | |
+| Tổng | 0/10 | |

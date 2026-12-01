@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ngày 3 · Lab: Metadata, Catalog & Glossary</title>
+<title>Ngày 3 · Lab 3: Catalog và lineage cho CaseCo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
+
 :root{
   --ink:#13233A; --ink2:#1E3352; --paper:#F6F4EE; --card:#FDFCF9; --line:#DAD5C8; --line2:#B9B2A2;
   --teal:#0F7B76; --tealsoft:#E3EFEC; --orange:#D9822B; --orangesoft:#F8E8D6; --rust:#A2541A;
@@ -202,108 +203,70 @@ footer{padding:16px 0 60px;color:var(--body);font-size:13px}
   pre.md{max-height:none}
 }
 
-/* ---- Ngày 2 ---- */
-.prop{background:#fff;border:2px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
-.prop.warn{border-color:var(--orange);background:var(--orangesoft)}
-.prop h3{font-size:18px}
-.prop p{font-size:14.5px;color:var(--body)}
-.prop.warn p{color:var(--ink)}
+
+/* ---- Ngày 3 ---- */
 .pk{font:700 12px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
-.prop.warn .pk{color:var(--rust)}
-.rcards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media (max-width:820px){.rcards{grid-template-columns:1fr}}
-details.rc{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:0}
-details.rc summary{cursor:pointer;list-style:none;padding:12px 14px;font:700 15px var(--fh);display:flex;gap:10px;align-items:center}
-details.rc summary::-webkit-details-marker{display:none}
-details.rc summary::before{content:"";width:9px;height:9px;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(-45deg);transition:transform .2s;flex:none}
-details.rc[open] summary::before{transform:rotate(45deg)}
-details.rc summary small{font:500 12.5px var(--fb);color:var(--body);margin-left:auto}
-details.rc .rcb{padding:0 14px 14px 33px;display:grid;gap:6px;font-size:14px}
-details.rc .rcb b{font:600 12.5px var(--fb);color:var(--teal);display:block}
-.agenda{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.agenda li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:start}
-.agenda .who{font:700 15px var(--fh)}
-.agenda .what{font-size:13.5px;color:var(--body)}
-.agenda .mini{display:flex;gap:8px;align-items:center;grid-row:span 2}
-.agenda .mini b{font:700 17px var(--fh);font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
-.agenda .mini b.over{color:var(--rust)}
-.agenda textarea{min-height:52px;grid-column:2}
-.agenda .head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.term{background:var(--ink);color:var(--paper);border-radius:12px;padding:14px 16px;display:grid;gap:8px}
+.term .pk{color:#9FD8D3}
+.term .hint{color:var(--soft)}
+pre.code{margin:0;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;color:#F6F4EE}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#EFEBE2;border-radius:4px;padding:1px 5px}
+.term code{background:#ffffff1a}
+.tscroll{overflow-x:auto}
+table.cat,table.gr,table.qr{border-collapse:collapse;width:100%;font-size:14px}
+table.cat{min-width:900px}
+table.gr{min-width:860px}
+.cat th,.gr th,.qr th{font:600 12px var(--fb);color:var(--body);text-align:left;padding:6px 6px;border-bottom:1.5px solid var(--line);vertical-align:bottom}
+.cat td,.gr td,.qr td{border-bottom:1px solid var(--line);padding:6px 6px;vertical-align:middle}
+.cat td:first-child{font:600 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap}
+.cat input,.cat select,.gr select,.gr input,.qr input{width:100%;padding:6px 8px;font-size:13.5px}
+.cat select.bad{border-color:var(--rust);background:var(--orangesoft)}
+.gr td.src{font-size:13.5px;color:var(--body);white-space:nowrap}
+.gr td.gold{font-weight:600;background:var(--tealsoft);border-radius:6px;white-space:nowrap}
+.gr .upd{display:block;font-size:12px;color:var(--body)}
+.tcard{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:12px}
+.tcard h3{font-size:18px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tcard h3 small{font:500 13px var(--fb);color:var(--body)}
+.tcard .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tcard .four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:820px){.tcard .three,.tcard .four{grid-template-columns:1fr}}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pills label{display:flex;gap:6px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:5px 11px;font-size:13.5px;cursor:pointer}
 .pills label:has(input:checked){border-color:var(--teal);background:var(--tealsoft)}
 .pills input{accent-color:var(--teal);margin:0}
-.tscroll{overflow-x:auto}
-table.raci{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
-.raci th{font:600 12px var(--fb);color:var(--body);text-align:center;padding:6px 4px;border-bottom:1.5px solid var(--line);vertical-align:bottom}
-.raci th:first-child{text-align:left}
-.raci td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:center;vertical-align:middle}
-.raci td:first-child{text-align:left;padding-right:10px}
-.raci td.st{min-width:118px;text-align:left}
-.raci select{width:52px;padding:5px 4px;font:700 14px var(--fh);text-align:center}
-.raci select.vA{background:var(--teal);color:#fff;border-color:var(--teal)}
-.raci input[type=text]{padding:6px 8px;font-size:14px}
-.badge{display:inline-block;font:600 12px var(--fb);border-radius:20px;padding:3px 9px}
-.badge.ok{background:var(--tealsoft);color:var(--teal)}
-.badge.no{background:var(--orangesoft);color:#8A4A10}
-.badge.mt{background:#EFEBE2;color:var(--body)}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--body)}
-.legend b{font:800 14px var(--fh);color:var(--teal);margin-right:4px}
+.edges{display:grid;gap:6px}
+.edges label{display:flex;gap:8px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;font:500 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;cursor:pointer}
+.edges label:has(input:checked){border-color:var(--teal);background:var(--tealsoft)}
+.edges input{accent-color:var(--teal);margin:0}
+.graph{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;overflow-x:auto}
+.graph svg{display:block;min-width:860px;width:100%;height:auto}
+.impact{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:12px}
+.impout{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;align-items:center}
+.impout span{font:600 12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--orangesoft);color:#7a3d0c;border-radius:6px;padding:4px 8px}
+.impout em{font-size:13.5px;color:var(--body);font-style:normal}
 .exp{display:grid;gap:8px}
 .exp h3{font-size:16px}
 .exp .path{font:600 13px var(--fb);color:var(--teal)}
-.minibtn{font:600 12.5px var(--fb)}
+@media print{.graph svg{min-width:0}}
 
-/* Ngày 3 */
-.sc{width:100%;border-collapse:collapse;font-size:13.5px}
-.sc th{text-align:left;font:600 12px var(--fb);color:var(--body);padding:6px 6px 8px 0;border-bottom:1.5px solid var(--line);white-space:nowrap;position:sticky;top:0;background:var(--card)}
-.sc td{padding:7px 6px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.sc td.n{font:600 13.5px var(--fh);white-space:nowrap}
-.sc td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-.sc select{width:54px;padding:4px 3px;font:700 14px var(--fh);text-align:center}
-.sc input[type=text]{padding:5px 7px;font-size:13px;min-width:110px}
-.sc .cols{font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--body);max-width:260px}
-.sc .cur{font-size:12px;color:var(--body);max-width:200px}
-.sc tr.top td{background:var(--tealsoft)}
-.sc tr.top td.n::after{content:' top 20';font:600 10.5px var(--fb);color:var(--teal);margin-left:6px}
-.rk{display:inline-block;min-width:26px;text-align:center;font:700 13px var(--fh);border-radius:6px;background:#EFEBE2;padding:2px 4px}
-.tall{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card)}
-.ent{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:10px 0}
-.ent>summary{cursor:pointer;padding:11px 14px;font:600 15px var(--fh);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.ent>summary small{font:500 12.5px var(--fb);color:var(--body)}
-.ent .eb{padding:4px 14px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
-.ent .eb .wide{grid-column:1/-1}
-.ent .hint{font-size:12.5px;color:var(--body);background:#EFEBE2;border-radius:8px;padding:8px 10px}
-.mini-ck{font:600 12px var(--fb);padding:2px 8px;border-radius:999px}
-.mini-ck.loi{background:var(--orangesoft);color:var(--rust)}
-.mini-ck.dat{background:var(--tealsoft);color:var(--teal)}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.facts table{width:100%;border-collapse:collapse;font-size:13px}
-.facts td,.facts th{padding:5px 6px 5px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.cov{width:100%;border-collapse:collapse}
-.cov th,.cov td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);text-align:left}
-.cov input{max-width:120px}
-.cov td.auto{font:700 15px var(--fh);color:var(--teal);font-variant-numeric:tabular-nums}
-textarea.sql{font:13px/1.45 ui-monospace,Menlo,monospace;min-height:220px}
-.peer{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--card)}
-@media (max-width:760px){.ent .eb,.facts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="bar" role="banner">
   <div class="wrap">
-    <span class="brand">AI20K · Ngày 3 · Lab</span>
+    <span class="brand">AI20K · Ngày 3 · Lab 3</span>
     <nav class="steps" aria-label="Các bước">
-      <a href="#s1" data-step="diem"><span class="dot"></span>1 Chấm điểm</a>
-      <a href="#s2" data-step="catalog"><span class="dot"></span>2 Catalog</a>
-      <a href="#s3" data-step="glossary"><span class="dot"></span>3 Glossary</a>
-      <a href="#s4" data-step="dophu"><span class="dot"></span>4 Độ phủ</a>
-      <a href="#s5" data-step="peer"><span class="dot"></span>5 Bàn và peer review</a>
-      <a href="#s6" data-step="xuat"><span class="dot"></span>6 Nộp</a>
+      <a href="#s1" data-step="pc"><span class="dot"></span>1 Phân công</a>
+      <a href="#s2" data-step="tn"><span class="dot"></span>2 Thuật ngữ</a>
+      <a href="#s3" data-step="cat"><span class="dot"></span>3 Catalog</a>
+      <a href="#s4" data-step="lin"><span class="dot"></span>4 Lineage</a>
+      <a href="#s5" data-step="gr"><span class="dot"></span>5 Golden record</a>
+      <a href="#s6" data-step="hd"><span class="dot"></span>6 Hợp đồng</a>
+      <a href="#s7" data-step="nop"><span class="dot"></span>7 Nộp</a>
     </nav>
     <div class="timer" aria-live="polite">
-      <div class="phase" id="phase">Đồng hồ 120 phút</div>
-      <div class="clock" id="clock">120:00</div>
+      <div class="phase" id="phase">Đồng hồ 50 phút</div>
+      <div class="clock" id="clock">50:00</div>
       <button class="btn sm" id="tStart" type="button">Bắt đầu</button>
       <button class="btn sm" id="tReset" type="button">Đặt lại</button>
     </div>
@@ -313,99 +276,139 @@ textarea.sql{font:13px/1.45 ui-monospace,Menlo,monospace;min-height:220px}
 
 <main class="wrap">
 <header class="hero">
-  <p class="eyebrow">Ngày 3 · Lab 2 giờ · dữ liệu giả lập của CaseCo</p>
-  <h1>Metadata, catalog và glossary cho 20 bảng quan trọng nhất</h1>
-  <p class="lead">CaseCo có khoảng 3.000 bảng nhưng không ai biết bảng nào đáng tin. Hôm nay nhóm chấm điểm 30 bảng mẫu để chọn 20 bảng ưu tiên, viết catalog cho 20 bảng đó, sửa glossary đang mâu thuẫn, rồi đo độ phủ metadata trước và sau lab. Trang chỉ hiện dữ liệu thô từ <code>data/</code> và kiểm tra hình thức. Đúng sai về nội dung do nhóm lập luận và giảng viên chấm. Nháp tự lưu trên trình duyệt này.</p>
+  <p class="eyebrow">Ngày 3 · Lab chuyên sâu · 50 phút · ví dụ hư cấu ở CaseCo</p>
+  <h1>Catalog và lineage cho CaseCo</h1>
+  <p class="lead">Dashboard báo doanh thu kênh đối tác giảm gần 19% trong tuần cuối tháng 11, và Marketing sắp chia lại ngân sách theo con số đó. Nhóm viết thuật ngữ, lập catalog, vẽ lineage để tìm xem con số từ đâu ra, đặt quy tắc golden record cho tài xế, rồi viết data contract cho bảng chuyến đi. Trang tự kiểm khi bạn điền và tự lưu nháp trên trình duyệt này. Cuối giờ, chép các khối Markdown vào repo.</p>
   <div class="meta">
     <label>Nhóm số<input type="text" data-k="nhom" placeholder="ví dụ 3" style="min-width:90px"></label>
-    <label>Ngày làm<input type="text" data-k="ngay" placeholder="YYYY-MM-DD"></label>
-    <label>Peer review với nhóm<input type="text" data-k="cap" placeholder="ví dụ 5" style="min-width:90px"></label>
+    <label>Ngày<input type="text" data-k="ngay" placeholder="YYYY-MM-DD"></label>
     <button class="btn sm noprint" id="clearAll" type="button">Xóa toàn bộ nháp</button>
   </div>
   <div class="sched" aria-label="Năm chặng" style="margin-top:22px">
-    <div style="flex:20;background:var(--tealsoft)"><b>0–20′</b>Chấm điểm</div>
-    <div style="flex:40;background:var(--tealsoft)"><b>20–60′</b>Catalog</div>
-    <div style="flex:30;background:var(--tealsoft)"><b>60–90′</b>Glossary</div>
-    <div style="flex:15;background:#EFEBE2"><b>90–105′</b>Độ phủ</div>
-    <div style="flex:15;background:#EFEBE2"><b>105–120′</b>Peer review</div>
+    <div style="flex:5;background:#EFEBE2"><b>0–5′</b>Phân công</div>
+    <div style="flex:10;background:var(--tealsoft)"><b>5–15′</b>Thuật ngữ</div>
+    <div style="flex:15;background:var(--tealsoft)"><b>15–30′</b>Catalog, lineage</div>
+    <div style="flex:12;background:var(--tealsoft)"><b>30–42′</b>Golden record, hợp đồng</div>
+    <div style="flex:8;background:#EFEBE2"><b>42–50′</b>Chữa</div>
   </div>
 </header>
 
 <!-- 1 -->
 <section class="s" id="s1">
-  <div class="shead"><div class="snum">1</div><div><h2>Chấm điểm ưu tiên 30 bảng</h2><p class="sub">Mỗi bảng có 4 điểm thành phần từ 0 đến 3. Ngưỡng gợi ý ở <a href="../handouts/04-catalog-entry-va-diem-uu-tien.md">handout 04</a>. Nhóm được đổi ngưỡng nếu ghi lý do. Trang xếp hạng theo điểm của nhóm và đánh dấu 20 bảng đầu.</p><span class="tag">0–20′ · 20 phút</span></div></div>
+  <div class="shead"><div class="snum">1</div><div><h2>Phân công hai mảng</h2><p class="sub">Mảng nghiệp vụ làm mục 2, 3, 5, 6 trên trang này. Mảng kỹ thuật chạy dữ liệu giả lập trong repo và trả lời bốn câu bên dưới, rồi cả nhóm ghép ở mục 4.</p><span class="tag">0–5′ · rồi chạy song song</span></div></div>
   <div class="sbody">
     <div class="grid2">
-      <label class="field"><span>Ngưỡng truy vấn mỗi tuần cho điểm 1 / 2 / 3</span><input type="text" data-k="th.q" placeholder="20 / 60 / 150"><small>Số truy vấn mỗi tuần = queries_4w / 4.</small></label>
-      <label class="field"><span>Ngưỡng số báo cáo, số mô hình/agent cho điểm 1 / 2 / 3</span><input type="text" data-k="th.r" placeholder="1 / 2 / 4"><small>Áp cho cả hai cột báo cáo và mô hình/agent.</small></label>
-      <label class="field"><span>Ngưỡng dữ liệu cá nhân (viết bằng lời)</span><textarea data-k="th.pii" placeholder="0: … 1: … 2: … 3: …"></textarea></label>
-      <label class="field"><span>Cách phá hòa</span><textarea data-k="th.tie" placeholder="Tổng giảm dần, rồi …"></textarea><small>Trang xếp: tổng giảm dần, hòa thì truy vấn giảm dần, vẫn hòa thì tên A→Z.</small></label>
+      <label class="field"><span>Mảng nghiệp vụ: ai làm</span><input type="text" data-k="pc.nv" placeholder="@ten-github, @ten-github"></label>
+      <label class="field"><span>Mảng kỹ thuật: ai làm</span><input type="text" data-k="pc.kt" placeholder="@ten-github, @ten-github"></label>
     </div>
-    <details class="rc"><summary>Báo cáo điều hành và mô hình/agent được nhắc trong bảng<small>tra mã BC, AI</small></summary><div class="facts" id="facts"></div></details>
-    <div class="tall" style="margin-top:14px"><table class="sc" id="score"></table></div>
-    <div class="pills" id="top20" style="margin-top:12px"></div>
-    <div class="checks" id="ck-diem"></div>
+    <div class="term">
+      <p class="pk">Mảng kỹ thuật · chạy trong thư mục repo</p>
+      <pre class="code">python3 scripts/tao_du_lieu.py
+python3 scripts/chay_pipeline.py
+python3 scripts/lineage.py --tac-dong thanh_toan</pre>
+      <p class="hint">Chỉ cần Python 3.9 trở lên. Không có máy chạy được: dùng bảng số liệu giảng viên chiếu.</p>
+    </div>
+    <div class="grid2">
+      <label class="field"><span>(1) Kênh nào có một tuần giảm khoảng 18%? Có mấy kênh như vậy?</span><textarea data-k="kt.1"></textarea></label>
+      <label class="field"><span>(2) Nếu <code>thanh_toan</code> đổi, những bảng nào phía sau bị ảnh hưởng?</span><textarea data-k="kt.2"></textarea></label>
+      <label class="field"><span>(3) Mức giảm nào là lỗi dữ liệu, mức nào là dao động thật? Bằng chứng: một câu truy vấn hoặc một cột.</span><textarea data-k="kt.3" placeholder="Gợi ý: mở du-lieu/sql/03_doanh_thu_theo_kenh.sql và xem các cột của thanh_toan"></textarea></label>
+      <label class="field"><span>(4) Ba định nghĩa “chuyến hoàn thành” cho ba con số nào?</span><textarea data-k="kt.4"></textarea></label>
+    </div>
   </div>
 </section>
 
 <!-- 2 -->
 <section class="s" id="s2">
-  <div class="shead"><div class="snum">2</div><div><h2>Catalog cho 20 bảng ưu tiên</h2><p class="sub">Danh sách tự cập nhật theo top 20 ở mục 1. Chia bảng cho các cặp. Owner và steward lấy theo RACI Ngày 2 bên dưới. Nhãn là sơ bộ; Ngày 6 chốt lại. Định dạng ở <a href="../handouts/04-catalog-entry-va-diem-uu-tien.md">handout 04</a>.</p><span class="tag">20–60′ · 40 phút</span></div></div>
-  <div class="sbody">
-    <details class="rc"><summary>RACI Ngày 2 theo mảng (data/raci_mau_n2.csv)<small>owner = accountable</small></summary><div class="rcb" id="raciBox"></div></details>
-    <div class="field" style="margin-top:12px"><span>Thêm bảng ngoài top 20 vào catalog (ví dụ bảng cần đánh dấu bỏ)</span><div class="pills" id="extraPick"></div></div>
-    <div id="entries"></div>
-    <div class="checks" id="ck-catalog"></div>
-  </div>
+  <div class="shead"><div class="snum">2</div><div><h2>Thuật ngữ</h2><p class="sub">Cùng 4 tuần dữ liệu, ba khối đếm “chuyến hoàn thành” ra ba con số: Vận hành <b>5.083</b>, Tài chính <b>4.894</b>, Marketing <b>5.247</b>. Viết định nghĩa cho hai thuật ngữ, thêm thuật ngữ thứ ba nếu nhóm thấy cần tách nghĩa.</p><span class="tag">5–15′ · mảng nghiệp vụ</span></div></div>
+  <div class="sbody" id="terms"></div>
+  <div class="sbody"><div class="row noprint"><button class="btn sm" type="button" id="addTerm">Thêm thuật ngữ thứ ba</button></div></div>
 </section>
 
 <!-- 3 -->
 <section class="s" id="s3">
-  <div class="shead"><div class="snum">3</div><div><h2>Glossary</h2><p class="sub">15 dòng nháp đến từ các báo cáo điều hành, có ba thuật ngữ bị định nghĩa hai lần. Mỗi thuật ngữ đang dùng chỉ được một định nghĩa: dòng không giữ thì đổi status thành <code>retired</code>, hoặc đổi tên thuật ngữ cho rõ nghĩa. Định dạng ở <a href="../handouts/03-dinh-dang-glossary.md">handout 03</a>.</p><span class="tag">60–90′ · 30 phút</span></div></div>
+  <div class="shead"><div class="snum">3</div><div><h2>Catalog</h2><p class="sub">Tám bộ dữ liệu trên đường đi của con số doanh thu. Owner là một chức danh nghiệp vụ; Data Engineering là custodian. CDE: các cột sai thì ảnh hưởng lớn.</p><span class="tag">15–30′ · mảng nghiệp vụ</span></div></div>
   <div class="sbody">
-    <div id="glossary"></div>
-    <div class="row noprint"><button class="btn sm" id="addTerm" type="button">Thêm một thuật ngữ</button><span class="note" id="glSum"></span></div>
-    <div class="checks" id="ck-glossary"></div>
+    <div class="tscroll"><table class="cat" id="cat"></table></div>
+    <div class="checks" id="ck-cat"></div>
   </div>
 </section>
 
 <!-- 4 -->
 <section class="s" id="s4">
-  <div class="shead"><div class="snum">4</div><div><h2>KPI độ phủ metadata</h2><p class="sub">Baseline đo trên <code>catalog_hien_trang</code> bằng SQL nhóm tự viết, chạy trong <code>starter.ipynb</code>. Cột “Sau lab” trang tự tính từ catalog của nhóm, chỉ đếm mô tả <code>human</code> hoặc <code>ai_reviewed</code>. Đọc <a href="../handouts/05-kpi-do-phu-va-goodhart.md">handout 05</a> về Goodhart.</p><span class="tag">90–105′ · 15 phút</span></div></div>
+  <div class="shead"><div class="snum">4</div><div><h2>Lineage và phân tích tác động</h2><p class="sub">Chọn các cạnh có thật trên đường đi của doanh thu, đánh dấu bước có thể làm con số đổi. Sau đó cả nhóm so với lineage tự động của mảng kỹ thuật.</p><span class="tag">15–30′ · cả nhóm ghép</span></div></div>
   <div class="sbody">
-    <label class="field"><span>do-phu.sql (hai câu SELECT: toàn bộ 30 bảng và 20 bảng ưu tiên)</span><textarea class="sql" data-k="sql" spellcheck="false"></textarea></label>
-    <table class="cov" id="cov"><thead><tr><th>Chỉ số</th><th>30 bảng</th><th>Top 20</th><th>Sau lab (top 20)</th></tr></thead><tbody></tbody></table>
-    <div class="grid2" style="margin-top:12px">
-      <label class="field"><span>Ngày đo</span><input type="text" data-k="cov.ngay" placeholder="YYYY-MM-DD"></label>
-      <label class="field"><span>Một câu: con số này nói gì và không nói gì</span><textarea data-k="cov.y"></textarea></label>
+    <div class="graph" id="graph" aria-label="Sơ đồ lineage nhóm đã chọn"></div>
+    <div class="grid2">
+      <div class="field"><span>Các cạnh: nguồn → đích</span><div class="edges" id="edges"></div></div>
+      <div class="field"><span>Bước nào có thể làm con số đổi?</span><div class="pills" id="steps"></div>
+        <label class="field" style="margin-top:10px"><span>Bước đó làm gì với con số?</span><textarea data-k="lin.bd" placeholder="Ví dụ: ghép chuyến với thanh toán, cộng so_tien theo kênh và ngày…"></textarea></label>
+        <label class="row noprint" style="margin-top:6px"><input type="checkbox" data-k="lin.auto"> So với lineage tự động (nét đứt)</label>
+      </div>
     </div>
-    <div class="checks" id="ck-dophu"></div>
+    <div class="impact">
+      <p class="pk">Phân tích tác động</p>
+      <div class="grid2">
+        <label class="field"><span>Nếu bộ dữ liệu này đổi…</span><select data-k="lin.src" id="impSrc"></select></label>
+        <div class="field"><span>…thì theo lineage của nhóm, các bộ dữ liệu sau bị ảnh hưởng</span><div id="impOut" class="impout"></div></div>
+      </div>
+      <div class="field"><span>Ai phải được báo trước khi thay đổi đó có hiệu lực</span><div class="pills" id="notify"></div></div>
+    </div>
+    <div class="checks" id="ck-lin"></div>
   </div>
 </section>
 
 <!-- 5 -->
 <section class="s" id="s5">
-  <div class="shead"><div class="snum">5</div><div><h2>Ba bảng cần bàn và peer review</h2><p class="sub">Ghi quyết định của nhóm cho ba bảng, dựa trên số liệu. Sau đó đưa 3 định nghĩa cho cặp kia. Họ chỉ đọc định nghĩa và công thức rồi viết SQL; không hỏi thêm người viết.</p><span class="tag">105–120′ · 15 phút</span></div></div>
+  <div class="shead"><div class="snum">5</div><div><h2>Golden record · tài xế</h2><p class="sub">Tài xế TX0023 xuất hiện ở ba hệ thống với ba phiên bản. Chọn nguồn thắng cho từng trường và viết quy tắc khi hai nguồn mâu thuẫn. Bản ghi vàng hiện ra ở cột cuối.</p><span class="tag">30–42′ · mảng nghiệp vụ</span></div></div>
   <div class="sbody">
-    <label class="field"><span>rev_final_v2</span><textarea data-k="ban.rev_final_v2" placeholder="Đưa vào catalog với trust_status nào, hay bỏ ra? Dựa trên số liệu nào?"></textarea></label>
-    <label class="field"><span>dim_date</span><textarea data-k="ban.dim_date"></textarea></label>
-    <label class="field"><span>revenue_new_DO_NOT_USE</span><textarea data-k="ban.revenue_new_DO_NOT_USE"></textarea></label>
-    <div id="peers"></div>
-    <details class="rc"><summary>Mở rộng (không bắt buộc)<small>AI viết mô tả · golden record</small></summary><div style="padding:12px 14px">
-      <label class="field"><span>AI viết mô tả: bảng nào, LLM nào, steward sửa mấy mô tả, sửa lỗi gì</span><textarea data-k="mr.ai" placeholder="Để trống nếu không làm"></textarea></label>
-      <label class="field"><span>Golden record (data/mdm_ung_vien_trung.csv): gộp những bản ghi nào, khóa khớp, luật chọn giá trị, bản ghi cố ý không gộp</span><textarea data-k="mr.mdm" placeholder="Để trống nếu không làm"></textarea></label>
-    </div></details>
-    <div class="checks" id="ck-peer"></div>
+    <div class="tscroll"><table class="gr" id="gr"></table></div>
+    <div class="grid2">
+      <label class="field"><span>Owner của dữ liệu tài xế</span><select data-k="gr.owner" class="ppl"></select></label>
+      <label class="field"><span>Steward</span><select data-k="gr.steward" class="ppl"></select></label>
+    </div>
+    <label class="field"><span>Bản ghi trùng: 5 mã tài xế kết thúc bằng <code>-B</code> (đăng ký hai lần). Quy tắc gộp của nhóm</span><textarea data-k="gr.trung" placeholder="Gộp khi nào, giữ mã nào, ai duyệt"></textarea></label>
+    <div class="checks" id="ck-gr"></div>
   </div>
 </section>
 
 <!-- 6 -->
 <section class="s" id="s6">
-  <div class="shead"><div class="snum">6</div><div><h2>Nộp vào repo</h2><p class="sub">Tải năm tệp, lưu đè vào thư mục <code>ngay-03/</code>. Điền thêm mục “Glossary &amp; catalog” trong <a href="../../capstone/van-hanh/charter-v0.md">charter</a> và dòng metadata trong <a href="../../capstone/van-hanh/muc-truong-thanh.md">bảng mức trưởng thành</a>, rồi chạy lệnh tự kiểm trong <a href="../../SUBMISSION.md">hướng dẫn nộp bài</a>.</p><span class="tag">Trước 23:59 cùng ngày</span></div></div>
+  <div class="shead"><div class="snum">6</div><div><h2>Data contract · bảng dữ liệu chuyến đi</h2><p class="sub">Hợp đồng giữa bên tạo bảng <code>chuyen_di</code> và các bên dùng. Mục tiêu: lần sau ai đó đổi đơn vị tiền, bên dùng được báo trước chứ không phát hiện qua dashboard. Sau giờ học, nhóm có thể dùng cùng mẫu cho bộ dữ liệu nơi lỗi tuần cuối tháng 11 bắt đầu.</p><span class="tag">30–42′ · cả nhóm</span></div></div>
+  <div class="sbody">
+    <div class="grid3">
+      <label class="field"><span>Bên tạo (owner)</span><select data-k="hd.owner" class="ppl"></select></label>
+      <label class="field"><span>Phiên bản</span><input type="text" data-k="hd.pb" placeholder="1.0"></label>
+      <label class="field"><span>Ngày hiệu lực</span><input type="text" data-k="hd.ngay" placeholder="YYYY-MM-DD"></label>
+    </div>
+    <label class="field"><span>Ý nghĩa của <code>gia_cuoc_vnd</code>: đơn vị, đã gồm gì, chưa gồm gì</span><input type="text" data-k="hd.gia" placeholder="Giá cước khách phải trả, tính bằng đồng, số nguyên, …"></label>
+    <div class="field"><span>Quy tắc chất lượng · ngưỡng phải là một con số</span>
+      <div class="tscroll"><table class="qr" id="qr"></table></div>
+    </div>
+    <div class="grid3">
+      <label class="field"><span>Báo trước bao nhiêu ngày khi đổi schema hoặc đơn vị</span><input type="text" data-k="hd.bt" placeholder="14" inputmode="numeric"></label>
+      <label class="field"><span>Báo qua kênh nào</span><input type="text" data-k="hd.kenh" placeholder="Issue có nhãn hop-dong, email nhóm…"></label>
+      <label class="field"><span>Ai duyệt thay đổi hợp đồng</span><select data-k="hd.duyet" class="ppl"></select></label>
+    </div>
+    <div class="field"><span>Bên dùng và người nhận thông báo</span><div class="tscroll"><table class="qr" id="ben"></table></div></div>
+    <div class="checks" id="ck-hd"></div>
+  </div>
+</section>
+
+<!-- rubric -->
+<section class="s" id="s6b">
+  <div class="shead"><div class="snum">✓</div><div><h2>Phiếu chấm của quan sát viên</h2><p class="sub">Mỗi tiêu chí 0, 1 hoặc 2 điểm. Giảng viên chữa ở 8 phút cuối.</p><span class="tag">42–50′ · chữa</span></div></div>
+  <div class="sbody">
+    <div class="tscroll"><table class="cat" id="rubric"><thead><tr><th>Tiêu chí</th><th>Đạt khi</th><th>Điểm</th><th>Ghi chú</th></tr></thead><tbody></tbody></table></div>
+    <p class="score">Tổng: <b id="total">0/10</b></p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="s" id="s7">
+  <div class="shead"><div class="snum">7</div><div><h2>Nộp vào fork của nhóm</h2><p class="sub">Chép sáu file dưới đây vào fork của nhóm (<code>K5-L3-Track5-DAY03-TenNhom-MetadataCatalog</code>), chạy <code>python3 scripts/lineage.py --ghi</code> và <code>python3 -m labkit</code> để tự kiểm, rồi commit, push và nộp link fork theo <code>SUBMISSION.md</code>. Không mở pull request vào repo gốc. Bộ chấm của giảng viên chạy lại phần lớn các quy tắc trên trang này trên fork.</p><span class="tag">Sau giờ lab</span></div></div>
   <div class="sbody" id="exports"></div>
 </section>
 </main>
-<footer class="wrap">AI20K Track 5 · Ngày 3 · CaseCo và mọi dữ liệu là giả lập. Nháp lưu trong trình duyệt này; tải tệp trước khi đổi máy.</footer>
 
 <script>
 (function(){
@@ -413,327 +416,470 @@ textarea.sql{font:13px/1.45 ui-monospace,Menlo,monospace;min-height:220px}
 const KEY='ai20k-ngay3-lab-v1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const DATA={"KNOWN": ["ACC-01", "BI-01", "CDO", "CEO", "CFO-OFFICE", "CMO", "COO", "CRO", "CSKH-LEAD", "FPA-LEAD", "HĐQT", "MKT-ANALYST", "OPS-ANALYST", "RISK-ANALYST"], "SQLT": "-- do-phu.sql · Nhóm …\n-- KPI độ phủ metadata. Chạy trong DuckDB: python -c \"import labkit; con = labkit.connect(); print(con.sql(open('ngay-03/do-phu.sql').read()))\"\n-- hoặc dán từng câu vào starter.ipynb.\n--\n-- Định nghĩa \"có\" cho một trường: không NULL và không chỉ toàn khoảng trắng.\n-- Ô \"đủ cả ba\" = owner_role, description và classification_label cùng có.\n-- Viết hai câu: (1) trên toàn bộ catalog_hien_trang; (2) chỉ trên 20 bảng ưu tiên của nhóm.\n\n-- (1) Độ phủ hiện trạng, toàn catalog\n-- TODO: SELECT ... FROM catalog_hien_trang;\n\n-- (2) Độ phủ hiện trạng, 20 bảng ưu tiên\n-- Gợi ý: đọc ngay-03/bang-diem-uu-tien.csv bằng read_csv_auto rồi JOIN theo table_name.\n-- TODO: SELECT ... FROM catalog_hien_trang JOIN read_csv_auto('ngay-03/bang-diem-uu-tien.csv') ...;\n", "T": [{"n": "customers", "q": 546, "rep": [], "sys": ["AI01", "AI03"], "cols": ["customer_id", "full_name", "cccd_no", "cccd_image_path", "phone", "email", "home_address", "district", "gender", "birth_date", "gps_trace", "credit_score"], "cur": ["", "", "restricted"]}, {"n": "drivers", "q": 297, "rep": [], "sys": [], "cols": ["driver_id", "full_name", "phone", "cccd_no", "city", "join_date", "status", "partner_app", "rating"], "cur": ["", "", "confidential"]}, {"n": "vehicles", "q": 123, "rep": [], "sys": [], "cols": ["vehicle_id", "plate_no", "model", "battery_kwh", "purchase_date", "driver_id", "status"], "cur": ["", "", ""]}, {"n": "trips", "q": 834, "rep": ["BC07", "BC08", "BC09"], "sys": ["AI02"], "cols": ["trip_id", "customer_id", "driver_id", "vehicle_id", "partner_app", "app_version", "status", "start_time", "end_time", "trip_distance", "fare_vnd", "pickup_district"], "cur": ["COO", "Mỗi dòng là một chuyến đặt qua app CaseCo hoặc app đối tác, gồm quãng đường và giá cước.", ""]}, {"n": "payments", "q": 488, "rep": ["BC08", "BC09"], "sys": [], "cols": ["payment_id", "trip_id", "customer_id", "amount_vnd", "method", "status", "paid_at"], "cur": ["CFO-OFFICE", "Giao dịch thanh toán cho chuyến đi theo cổng thanh toán.", ""]}, {"n": "invoices", "q": 268, "rep": ["BC09", "BC12"], "sys": [], "cols": ["invoice_id", "payment_id", "customer_id", "issue_date", "amount_vnd", "vat_vnd", "status"], "cur": ["CFO-OFFICE", "Hoá đơn điện tử phát hành cho khách hàng.", "internal"]}, {"n": "cskh_tickets", "q": 318, "rep": ["BC06", "BC11"], "sys": ["AI03"], "cols": ["ticket_id", "customer_id", "channel", "category", "created_at", "resolved_at", "status", "csat"], "cur": ["CSKH-LEAD", "", ""]}, {"n": "loan_applications", "q": 339, "rep": [], "sys": ["AI01"], "cols": ["application_id", "customer_id", "product", "requested_vnd", "income_vnd_month", "credit_score", "applied_at", "status"], "cur": ["", "Hồ sơ xin vay kèm điểm tín dụng tại thời điểm nộp.", ""]}, {"n": "loans", "q": 343, "rep": ["BC04"], "sys": ["AI04"], "cols": ["loan_id", "application_id", "customer_id", "principal_vnd", "rate_pct", "term_months", "disbursed_at", "status"], "cur": ["", "Khoản vay đã giải ngân và trạng thái dư nợ.", ""]}, {"n": "repayments", "q": 300, "rep": ["BC04", "BC05"], "sys": ["AI01", "AI04"], "cols": ["repayment_id", "loan_id", "due_date", "paid_date", "amount_vnd", "status"], "cur": ["CRO", "", "internal"]}, {"n": "dms_events", "q": 217, "rep": ["BC10"], "sys": ["AI02"], "cols": ["event_id", "driver_id", "camera_id", "event_type", "event_ts", "confidence", "face_template_ref"], "cur": ["", "", "confidential"]}, {"n": "chatbot_sessions", "q": 189, "rep": ["BC11"], "sys": ["AI03"], "cols": ["session_id", "customer_id", "channel", "started_at", "turns", "intent", "resolved", "transcript_ref"], "cur": ["CSKH-LEAD", "Phiên hội thoại với chatbot hỗ trợ khách hàng.", ""]}, {"n": "stg_trips", "q": 190, "rep": [], "sys": [], "cols": ["trip_id", "customer_id", "driver_id", "status", "start_time", "end_time", "distance_km", "fare_vnd", "loaded_at"], "cur": ["", "Bản làm sạch bước đầu của trips, đổi tên cột, thêm thời điểm nạp.", ""]}, {"n": "stg_payments", "q": 122, "rep": ["BC09"], "sys": [], "cols": ["payment_id", "trip_id", "customer_id", "amount_vnd", "method", "status", "paid_at", "loaded_at"], "cur": ["DE-LEAD", "", "confidential"]}, {"n": "stg_customers", "q": 141, "rep": [], "sys": [], "cols": ["customer_id", "full_name", "phone", "district", "gender", "birth_date", "loaded_at"], "cur": ["", "", "confidential"]}, {"n": "dim_customer", "q": 516, "rep": ["BC06", "BC07", "BC08"], "sys": [], "cols": ["customer_id", "city", "district", "gender", "birth_year", "segment", "first_trip_date"], "cur": ["BI-01", "Chiều khách hàng cho báo cáo, không giữ định danh trực tiếp.", "internal"]}, {"n": "dim_driver", "q": 336, "rep": ["BC03", "BC10"], "sys": [], "cols": ["driver_id", "city", "join_date", "status", "partner_app", "rating"], "cur": ["", "", ""]}, {"n": "dim_vehicle", "q": 144, "rep": ["BC03"], "sys": [], "cols": ["vehicle_id", "model", "battery_kwh", "status"], "cur": ["BI-01", "Chiều xe cho báo cáo vận hành.", ""]}, {"n": "dim_date", "q": 328, "rep": ["BC01", "BC02"], "sys": [], "cols": ["date_key", "year", "month", "day_of_week", "is_holiday"], "cur": ["BI-01", "", "public"]}, {"n": "dim_branch", "q": 128, "rep": ["BC01", "BC13"], "sys": [], "cols": ["branch_id", "branch_name", "city"], "cur": ["BI-01", "Chiều chi nhánh.", ""]}, {"n": "fct_trips", "q": 513, "rep": ["BC03"], "sys": [], "cols": ["trip_id", "trip_date", "driver_id", "distance_km", "fare_vnd"], "cur": ["", "", ""]}, {"n": "fct_revenue_daily", "q": 794, "rep": ["BC01", "BC13"], "sys": [], "cols": ["booking_date", "city", "revenue_vnd", "trip_count"], "cur": ["FPA-LEAD", "Doanh thu theo ngày và thành phố, nguồn cho báo cáo điều hành.", ""]}, {"n": "fct_loan_performance", "q": 334, "rep": ["BC04", "BC05"], "sys": [], "cols": ["month", "product", "disbursed_vnd", "loan_count", "npl_ratio"], "cur": ["CRO", "", ""]}, {"n": "credit_score_model_out", "q": 214, "rep": ["BC05"], "sys": ["AI01"], "cols": ["customer_id", "score", "model_version", "scored_at"], "cur": ["RISK-MODEL-OWNER", "Điểm tín dụng do mô hình tính cho từng khách hàng.", ""]}, {"n": "driver_features", "q": 193, "rep": [], "sys": ["AI01", "AI02"], "cols": ["driver_id", "trips_90d", "avg_trip_km", "cancel_rate"], "cur": ["RISK-MODEL-OWNER", "", ""]}, {"n": "rev_final", "q": 108, "rep": [], "sys": [], "cols": ["ngay", "tp", "doanh_thu"], "cur": ["FPA-LEAD", "", ""]}, {"n": "rev_final_v2", "q": 396, "rep": ["BC02"], "sys": [], "cols": ["ngay", "tp", "doanh_thu_rong"], "cur": ["FPA-LEAD", "", ""]}, {"n": "revenue_new_DO_NOT_USE", "q": 52, "rep": [], "sys": [], "cols": ["d", "city", "rev", "n"], "cur": ["", "", ""]}, {"n": "ref_branches", "q": 127, "rep": ["BC13"], "sys": [], "cols": ["branch_id", "branch_name", "city", "opened_year"], "cur": ["", "", "public"]}, {"n": "ref_partners", "q": 102, "rep": ["BC03"], "sys": [], "cols": ["partner_app", "partner_type", "contract_year"], "cur": ["COO", "", ""]}], "REP": {"BC01": "Doanh thu ngày toàn công ty", "BC02": "Doanh thu tuần trình HĐQT", "BC03": "Dashboard vận hành chuyến đi", "BC04": "Danh mục cho vay", "BC05": "Nợ xấu (NPL) và điểm tín dụng", "BC06": "Hài lòng khách hàng", "BC07": "Khách hàng active (Marketing)", "BC08": "Khách hàng active (Rủi ro)", "BC09": "Đối soát thanh toán", "BC10": "An toàn tài xế (DMS)", "BC11": "Hiệu quả chatbot", "BC12": "Thuế và hoá đơn", "BC13": "Hiệu quả chi nhánh"}, "SYS": {"AI01": "Mô hình chấm điểm tín dụng (model)", "AI02": "Mô hình đặc trưng rủi ro tài xế (model)", "AI03": "Chatbot hỗ trợ khách hàng (agent)", "AI04": "Agent nhắc nợ (agent)"}, "RACI": [["Vận hành", "COO", "OPS-STEWARD"], ["Khách hàng", "CDO", "CRM-STEWARD"], ["Tài chính", "CFO-OFFICE", "FIN-STEWARD"], ["Tín dụng", "CRO", "CREDIT-STEWARD"], ["Chăm sóc khách hàng", "CSKH-LEAD", "CSKH-STEWARD"], ["An toàn", "COO", "SAFETY-STEWARD"], ["Dùng chung", "COO", "OPS-STEWARD"], ["Pipeline và nền tảng dữ liệu", "CDO", "DE-STEWARD"]], "ROLES": ["ACC-01", "BI-01", "CDO", "CEO", "CFO-OFFICE", "CMO", "COO", "CREDIT-STEWARD", "CRM-STEWARD", "CRO", "CSKH-LEAD", "CSKH-STEWARD", "DE-LEAD", "DE-STEWARD", "DPO", "FIN-STEWARD", "FPA-LEAD", "HĐQT", "MKT-ANALYST", "OPS-ANALYST", "OPS-STEWARD", "RISK-ANALYST", "RISK-MODEL-OWNER", "SAFETY-STEWARD"], "STEWARDS": ["CREDIT-STEWARD", "CRM-STEWARD", "CSKH-STEWARD", "DE-STEWARD", "FIN-STEWARD", "OPS-STEWARD", "SAFETY-STEWARD"], "GL": [{"term": "Doanh thu", "definition": "Tổng giá cước của các chuyến hoàn thành trong kỳ, tính trước hoàn tiền và trước phần chia cho đối tác.", "calculation_formula": "", "owner_role": "", "steward_role": "", "status": "draft", "linked_columns": "", "source_report": "BC01", "synonyms": "", "not_to_confuse_with": "", "edge_cases": "", "updated_date": "2026-11-15"}, {"term": "Doanh thu", "definition": "Tổng giá cước chuyến hoàn thành trừ hoàn tiền cho khách; chưa trừ chia sẻ đối tác.", "calculation_formula": "", "owner_role": "", "steward_role": "", "status": "draft", "linked_columns": "", "source_report": "BC02", "synonyms": "", "not_to_confuse_with": "", "edge_cases": "", "updated_date": "2026-11-15"}, {"term": "Khách hàng active", "definition": "Khách hàng có ít nhất một lần đăng nhập app trong 90 ngày gần nhất.", "calculation_formula": "", "owner_role": "", "steward_role": "", "status": "draft", "linked_columns": "", "source_report": "BC07", "synonyms": "", "not_to_confuse_with": "", "edge_cases": "", "updated_date": "2026-11-15"}, {"term": "Khách hàng active", "definition": "Khách hàng có ít nhất một giao dịch phát sinh doanh thu trong 30 ngày gần nhất.", "calculation_formula": "", "owner_role": "", "steward_role": "", "status": "draft", "linked_columns": "", "source_report": "BC08", "synonyms": "", "not_to_confuse_with": "", "edge_cases": "", "updated_date": "2026-11-15"}, {"term": "Chuyến hoàn thành", "definition": "Chuyến có trạng thái completed trong hệ thống điều phối.", "calculation_formula": "", "owner_role": "", "steward_role": "", "status": "draft", "linked_columns": "", "source_report": "BC03", "synonyms": "", "not_to_confuse_with": "", "edge_cases": "", "updated_date": "2026-11-15"}, {"term": "Chuyến hoàn thành", "definition": "Chuyến có trạng thái completed và đã có thanh toán settled.", "calculation_formula": "", "owner_role": "", "steward_role": "", "status": "draft", "linked_columns": "", "source_report": "BC09", "synonyms": "", "not_to_confuse_with": "", "edge_cases": "", "updated_date": "2026-11-15"}, {"term": "Tỷ lệ huỷ chuyến", "definition": "Số chuyến cancelled chia tổng chuyến đặt trong cùng kỳ.", "calculation_formula": "", "owner_role": "", "steward_role": "", "status": "draft", "linked_columns": "", "source_report": "BC03", "synonyms": "", "not_to_confuse_with": "", "edge_cases": "", "updated_date": "2026-11-15"}, {"term": "Nợ xấu (NPL)", "definition": "Dư nợ của khoản vay quá hạn từ 30 ngày trở lên chia tổng dư nợ.", "calculation_formula": "", "owner_role": "", "steward_role": "", "status": "draft", "linked_columns": "", "source_report": "BC05", "synonyms": "", "not_to_confuse_with": "", "edge_cases": "", "updated_date": "2026-11-15"}, {"term": "Điểm tín dụng", "definition": "Điểm do mô hình chấm cho khách hàng, thang 300 đến 850.", "calculation_formula": "", "owner_role": "", "steward_role": "", "status": "draft", "linked_columns": "", "source_report": "BC05", "synonyms": "", "not_to_confuse_with": "", "edge_cases": "", "updated_date": "2026-11-15"}, {"term": "Hồ sơ vay được duyệt", "definition": "Hồ sơ xin vay có trạng thái approved tại thời điểm giải ngân.", "calculation_formula": "", "owner_role": "", "steward_role": "", "status": "draft", "linked_columns": "", "source_report": "BC04", "synonyms": "", "not_to_confuse_with": "", "edge_cases": "", "updated_date": "2026-11-15"}, {"term": "CSAT", "definition": "Điểm hài lòng 1 đến 5 do khách chấm sau khi phiếu hỗ trợ đóng.", "calculation_formula": "", "owner_role": "", "steward_role": "", "status": "draft", "linked_columns": "", "source_report": "BC06", "synonyms": "", "not_to_confuse_with": "", "edge_cases": "", "updated_date": "2026-11-15"}, {"term": "Phiên chatbot được giải quyết", "definition": "Phiên chatbot khách không chuyển sang nhân viên.", "calculation_formula": "", "owner_role": "", "steward_role": "", "status": "draft", "linked_columns": "", "source_report": "BC11", "synonyms": "", "not_to_confuse_with": "", "edge_cases": "", "updated_date": "2026-11-15"}, {"term": "Sự kiện DMS", "definition": "Cảnh báo do camera giám sát tài xế phát ra, gồm buồn ngủ, dùng điện thoại, mất tập trung.", "calculation_formula": "", "owner_role": "", "steward_role": "", "status": "draft", "linked_columns": "", "source_report": "BC10", "synonyms": "", "not_to_confuse_with": "", "edge_cases": "", "updated_date": "2026-11-15"}, {"term": "Giá cước", "definition": "Số tiền khách phải trả cho một chuyến, trước khuyến mãi.", "calculation_formula": "", "owner_role": "", "steward_role": "", "status": "draft", "linked_columns": "", "source_report": "BC03", "synonyms": "", "not_to_confuse_with": "", "edge_cases": "", "updated_date": "2026-11-15"}, {"term": "Hoá đơn điều chỉnh", "definition": "Hoá đơn điện tử thay thế hoặc điều chỉnh hoá đơn đã phát hành.", "calculation_formula": "", "owner_role": "", "steward_role": "", "status": "draft", "linked_columns": "", "source_report": "BC12", "synonyms": "", "not_to_confuse_with": "", "edge_cases": "", "updated_date": "2026-11-15"}], "GLF": ["term", "definition", "calculation_formula", "owner_role", "steward_role", "status", "linked_columns", "source_report", "synonyms", "not_to_confuse_with", "edge_cases", "updated_date"]};
-const T=DATA.T, TB=Object.fromEntries(T.map(t=>[t.n,t]));
-const LABELS=['public','internal','confidential','restricted'];
-const TRUST=['certified','in_review','unverified','deprecated'];
-const DSRC=['human','ai_unreviewed','ai_reviewed'];
-const TSTAT=['draft','approved','retired'];
-const VAGUE=['phù hợp','hợp lệ','thông thường','tương ứng','v.v','liên quan','khi cần'];
-const KNOWN=new Set(DATA.KNOWN);
-const SC=[['q','score_query','Truy vấn'],['r','score_report','Báo cáo'],['p','score_pii','Dữ liệu cá nhân'],['m','score_model_agent','Mô hình/agent']];
-const PHASES=[['Chấm điểm',20],['Catalog',40],['Glossary',30],['Độ phủ',15],['Peer review',15]];
-const COV=[['owner','owner_role'],['desc','description'],['label','classification_label'],['all','Đủ cả ba']];
+const cell=s=>String(s==null?'':s).replace(/\|/g,'/').replace(/\s*\n\s*/g,' ').trim();
+
+/* ---------------- dữ liệu cố định ---------------- */
+const PEOPLE=[
+ ['tgd','Tổng giám đốc'],['cthd','Chủ tịch hội đồng dữ liệu'],['tkvh','Trưởng khối Vận hành'],['tktc','Trưởng khối Tài chính'],
+ ['mkt','Trưởng Marketing'],['tnpt','Trưởng nhóm Phân tích kinh doanh'],['tud','Trưởng đội ứng dụng đặt xe'],['tqltx','Trưởng nhóm Quản lý tài xế'],
+ ['de','Trưởng Data Engineering'],['dpo','DPO (nhân sự bảo vệ dữ liệu cá nhân)'],
+ ['stcd','Steward dữ liệu chuyến đi'],['stdt','Steward dữ liệu doanh thu'],['sttx','Steward dữ liệu tài xế'],
+ ['hd','Hội đồng dữ liệu (cả hội đồng)']
+];
+const PNAME=Object.fromEntries(PEOPLE);
+const pplOpts=PEOPLE.map(([id,n])=>`<option value="${id}">${esc(n)}</option>`).join('');
+const DS=[
+ ['su_kien_ung_dung','Nhật ký sự kiện ứng dụng: đặt, nhận, đón, kết thúc, hủy'],
+ ['chuyen_di','Bảng dữ liệu chuyến đi, mỗi chuyến một dòng'],
+ ['thanh_toan','Thanh toán từ hệ thống thanh toán'],
+ ['stg_chuyen_di','Chuyến đã kết thúc, sau khi lọc'],
+ ['stg_thanh_toan','Thanh toán thành công, sau khi lọc'],
+ ['doanh_thu_theo_kenh','Doanh thu mỗi ngày mỗi kênh'],
+ ['dashboard_doanh_thu','Dashboard doanh thu theo tuần'],
+ ['phan_bo_ngan_sach','Tỷ lệ ngân sách Marketing theo kênh']
+];
+const AGG=['doanh_thu_theo_kenh','dashboard_doanh_thu','phan_bo_ngan_sach'];
+const NODES={
+ su_kien_ung_dung:[20,30],chuyen_di:[20,110],thanh_toan:[20,190],tai_xe_ho_so:[20,270],
+ stg_chuyen_di:[235,110],stg_thanh_toan:[235,190],
+ doanh_thu_theo_kenh:[450,150],dashboard_doanh_thu:[665,150],phan_bo_ngan_sach:[880,150]
+};
+const EDGES=[
+ ['e6','doanh_thu_theo_kenh','dashboard_doanh_thu',1],
+ ['d1','thanh_toan','phan_bo_ngan_sach',0],
+ ['e2','chuyen_di','stg_chuyen_di',1],
+ ['e5','stg_thanh_toan','doanh_thu_theo_kenh',1],
+ ['d2','tai_xe_ho_so','stg_chuyen_di',0],
+ ['e1','su_kien_ung_dung','chuyen_di',1],
+ ['e7','dashboard_doanh_thu','phan_bo_ngan_sach',1],
+ ['d3','su_kien_ung_dung','doanh_thu_theo_kenh',0],
+ ['e3','thanh_toan','stg_thanh_toan',1],
+ ['e4','stg_chuyen_di','doanh_thu_theo_kenh',1]
+];
+const AUTO=['e2','e3','e4','e5','e6','e7'];
+const STEPN=['chuyen_di','stg_chuyen_di','stg_thanh_toan','doanh_thu_theo_kenh','dashboard_doanh_thu','phan_bo_ngan_sach'];
+const SRC=[['app','Ứng dụng tài xế'],['hs','Hồ sơ giấy tờ (nhóm Quản lý tài xế)'],['tt','Hệ thống thanh toán']];
+const SRCN=Object.fromEntries(SRC);
+const SRCS={app:'Ứng dụng',hs:'Hồ sơ',tt:'Thanh toán'};
+const GR=[
+ ['ten','Họ tên',{app:'Hoang Thi An',hs:'Hoàng Thị An',tt:'HOANG THI AN'}],
+ ['sdt','Số điện thoại liên lạc',{app:'09xx xxx 521',hs:'09xx xxx 521',tt:'09xx xxx 802'}],
+ ['bien','Biển số xe',{app:'51A-xxx.63',hs:'51A-xxx.12',tt:''}],
+ ['tk','Tài khoản nhận tiền',{app:'',hs:'',tt:'Ngân hàng C'}]
+];
+const GR_UPD={app:'12/2024',hs:'6/2025',tt:'11/2026'};
+const BEN=[['tc','Khối Tài chính'],['vh','Khối Vận hành'],['mk','Marketing'],['pt','Nhóm Phân tích kinh doanh']];
+const RUBRIC=[
+ ['Thuật ngữ đủ ba thành phần','Cả hai thuật ngữ có sự kiện, khoảng thời gian, hệ thống nguồn'],
+ ['Người duyệt đúng tầng','Thuật ngữ dùng chung nhiều khối do một chức danh ở đúng tầng ký, không phải “hội đồng”'],
+ ['Catalog có owner nghiệp vụ','8 dòng có owner là một chức danh nghiệp vụ, không phải Data Engineering'],
+ ['Lineage và lỗi','Đủ cạnh thật, không cạnh sai; chỉ ra mức giảm nào là lỗi dữ liệu, bằng bằng chứng'],
+ ['Hợp đồng kiểm tra được','Có đơn vị tiền, ngưỡng là con số, số ngày báo trước']
+];
+const PHASES=[['Phân công',5],['Thuật ngữ',10],['Catalog, lineage',15],['Golden record, hợp đồng',12],['Chữa',8]];
 
 /* ---------------- trạng thái ---------------- */
 let S={};
 try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){S={};}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function g(k,d){return S[k]==null?(d==null?'':d):S[k];}
-const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');})();
-if(!S.ngay)S.ngay=today;
-const DEF={'th.q':'20 / 60 / 150','th.r':'1 / 2 / 4',
- 'th.pii':'3: dữ liệu nhạy cảm (số CCCD, ảnh CCCD, GPS, điểm tín dụng, mẫu khuôn mặt). 2: dữ liệu cơ bản (tên, số điện thoại, email, địa chỉ, ngày sinh). 1: chỉ có mã định danh nội bộ. 0: không có.',
- 'th.tie':'Tổng giảm dần, rồi truy vấn 4 tuần giảm dần, rồi tên A→Z.',
- 'sql':DATA.SQLT,'mr.ai':'','mr.mdm':''};
-Object.entries(DEF).forEach(([k,v])=>{if(S[k]==null)S[k]=v;});
-if(!Array.isArray(S.gl))S.gl=DATA.GL.map(r=>Object.assign({},r));
-const blank=v=>{const s=String(v==null?'':v).trim();return s===''||s.toUpperCase()==='TODO'||s==='…';};
-const notOwner=o=>{const u=String(o).trim().toUpperCase();if(u.startsWith('DE')||u.includes('CUSTODIAN')||u==='BI-01')return 'Data Engineering/BI là custodian, không là owner';if(u.includes('STEWARD'))return 'steward lo chất lượng hằng ngày, không là owner';return null;};
-const ck=(lv,msg)=>({lv,msg});
-const qpw=t=>t.q/4;
-const nfmt=x=>Number.isInteger(x)?String(x):x.toFixed(2);
+if(!S.ngay){const d=new Date();S.ngay=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+if(S['t1.ten']==null)S['t1.ten']='Chuyến hoàn thành';
+if(S['t2.ten']==null)S['t2.ten']='Doanh thu theo kênh';
+if(S['lin.src']==null)S['lin.src']='thanh_toan';
+if(S['hd.pb']==null)S['hd.pb']='1.0';
+const terms=()=>S.t3on?['t1','t2','t3']:['t1','t2'];
 
-/* ---------------- mục 1: bảng điểm ---------------- */
-$('#facts').innerHTML=`<table><thead><tr><th>Mã</th><th>Báo cáo điều hành</th></tr></thead><tbody>${Object.entries(DATA.REP).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table><table><thead><tr><th>Mã</th><th>Mô hình hoặc agent</th></tr></thead><tbody>${Object.entries(DATA.SYS).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table>`;
-const sel=(k)=>`<select data-k="${k}"><option value=""></option><option>0</option><option>1</option><option>2</option><option>3</option></select>`;
-$('#score').innerHTML=`<thead><tr><th>Bảng</th><th>Truy vấn 4 tuần</th><th>/tuần</th><th>Điểm</th><th>Báo cáo dùng</th><th>Điểm</th><th>Các cột</th><th>Điểm DLCN</th><th>Mô hình/agent</th><th>Điểm</th><th>Tổng</th><th>Hạng</th><th>Ghi chú</th></tr></thead><tbody>${
- T.map(t=>`<tr id="row-${t.n}"><td class="n">${esc(t.n)}</td><td class="num">${t.q}</td><td class="num">${nfmt(qpw(t))}</td><td>${sel('sc.'+t.n+'.q')}</td><td>${t.rep.length} <small>${esc(t.rep.join(', '))}</small></td><td>${sel('sc.'+t.n+'.r')}</td><td class="cols">${esc(t.cols.join(', '))}</td><td>${sel('sc.'+t.n+'.p')}</td><td>${t.sys.length} <small>${esc(t.sys.join(', '))}</small></td><td>${sel('sc.'+t.n+'.m')}</td><td class="num" id="tot-${t.n}"></td><td id="rk-${t.n}"></td><td><input type="text" data-k="sc.${t.n}.note" placeholder="lý do nếu lệch ngưỡng"></td></tr>`).join('')}</tbody>`;
+/* ---------------- dựng giao diện ---------------- */
+function termHtml(t){
+  const fixed=t!=='t3';
+  return `<div class="tcard" id="card-${t}">
+   <h3>${fixed?esc(g(t+'.ten')):'Thuật ngữ thứ ba'}<small>${t==='t1'?'Vận hành, Tài chính, Marketing đều dùng':t==='t2'?'Ban điều hành và Marketing đọc trên dashboard':'Tách nghĩa khi một tên đang mang hai ý'}</small></h3>
+   ${fixed?'':`<label class="field"><span>Tên thuật ngữ</span><input type="text" data-k="${t}.ten" placeholder="Ví dụ: Chuyến có doanh thu"></label>`}
+   <label class="field"><span>Định nghĩa, một câu</span><input type="text" data-k="${t}.dn"></label>
+   <div class="three">
+    <label class="field"><span>Sự kiện được đếm</span><input type="text" data-k="${t}.sk" placeholder="Điều gì xảy ra thì tính"></label>
+    <label class="field"><span>Khoảng thời gian</span><input type="text" data-k="${t}.kt" placeholder="Theo mốc nào, trong bao lâu"></label>
+    <label class="field"><span>Hệ thống nguồn</span><input type="text" data-k="${t}.ng" list="dslist" placeholder="Bộ dữ liệu nào"></label>
+   </div>
+   <label class="field"><span>Không tính</span><input type="text" data-k="${t}.kh" placeholder="Những trường hợp bị loại"></label>
+   <div class="four">
+    <label class="field"><span>Steward</span><select data-k="${t}.st"><option value="">Chọn…</option>${pplOpts}</select></label>
+    <label class="field"><span>Người duyệt</span><select data-k="${t}.du"><option value="">Chọn…</option>${pplOpts}</select></label>
+    <label class="field"><span>Phiên bản</span><input type="text" data-k="${t}.pb" placeholder="1.0"></label>
+    <label class="field"><span>Ngày hiệu lực</span><input type="text" data-k="${t}.nh" placeholder="YYYY-MM-DD"></label>
+   </div>
+   <div class="checks" id="ck-${t}"></div>
+  </div>`;
+}
+function drawTerms(){$('#terms').innerHTML=terms().map(termHtml).join('')+`<datalist id="dslist">${DS.map(d=>`<option value="${d[0]}">`).join('')}</datalist>`;$('#addTerm').textContent=S.t3on?'Bỏ thuật ngữ thứ ba':'Thêm thuật ngữ thứ ba';}
+drawTerms();
 
-function sc(t,c){const v=g('sc.'+t+'.'+c);return v===''?null:+v;}
-function scored(t){return SC.every(([c])=>sc(t,c)!==null);}
-function total(t){return SC.reduce((a,[c])=>a+(sc(t,c)||0),0);}
-function ranking(){return T.filter(t=>scored(t.n)).sort((a,b)=>total(b.n)-total(a.n)||b.q-a.q||(a.n<b.n?-1:a.n>b.n?1:0));}
-function top20(){return ranking().slice(0,20).map(t=>t.n);}
-function thr(k){const n=String(g(k)).split(/[^\d.]+/).filter(Boolean).map(Number);return n.length===3&&n.every(x=>!isNaN(x))&&n[0]<=n[1]&&n[1]<=n[2]?n:null;}
-const byThr=(x,th)=>th.filter(v=>x>=v).length;
+$('#cat').innerHTML=`<thead><tr><th>Bộ dữ liệu</th><th style="width:22%">Mô tả</th><th>Owner</th><th>Steward</th><th>Custodian</th><th>Dữ liệu cá nhân</th><th style="width:14%">CDE</th></tr></thead><tbody>`+
+ DS.map(([id,mt])=>`<tr><td>${id}</td><td><input type="text" data-k="cat.${id}.mt" placeholder="${esc(mt)}"></td>
+  <td><select data-k="cat.${id}.ow"><option value=""></option>${pplOpts}</select></td>
+  <td><select data-k="cat.${id}.st"><option value=""></option>${pplOpts}</select></td>
+  <td><select data-k="cat.${id}.cu"><option value=""></option>${pplOpts}</select></td>
+  <td><select data-k="cat.${id}.pd"><option value=""></option><option>Có</option><option>Không</option></select></td>
+  <td><input type="text" data-k="cat.${id}.cde" placeholder="cột trọng yếu"></td></tr>`).join('')+'</tbody>';
 
-function chkDiem(){
-  const out=[],n=T.filter(t=>scored(t.n)).length;
-  if(n<30)out.push(ck(n<20?'loi':'canh',`Đã chấm đủ 4 điểm cho ${n}/30 bảng. Cần ít nhất 20 bảng; chấm cả 30 để xếp hạng công bằng.`));
-  const tq=thr('th.q'),tr=thr('th.r');
-  if(!tq)out.push(ck('loi','Ngưỡng truy vấn cần đúng ba số tăng dần, ví dụ 20 / 60 / 150.'));
-  if(!tr)out.push(ck('loi','Ngưỡng số báo cáo, mô hình cần đúng ba số tăng dần, ví dụ 1 / 2 / 4.'));
-  if(blank(g('th.pii')))out.push(ck('loi','Chưa ghi ngưỡng dữ liệu cá nhân.'));
-  if(blank(g('th.tie')))out.push(ck('loi','Chưa ghi cách phá hòa.'));
-  T.forEach(t=>{const note=!blank(g('sc.'+t.n+'.note'));
-    if(tq&&sc(t.n,'q')!==null&&sc(t.n,'q')!==byThr(qpw(t),tq)&&!note)out.push(ck('canh',`${t.n}: điểm truy vấn ${sc(t.n,'q')} không khớp ngưỡng nhóm đặt (${nfmt(qpw(t))} truy vấn/tuần). Sửa điểm hoặc ghi lý do.`));
-    if(tr&&sc(t.n,'r')!==null&&sc(t.n,'r')!==byThr(t.rep.length,tr)&&!note)out.push(ck('canh',`${t.n}: điểm báo cáo ${sc(t.n,'r')} không khớp ngưỡng nhóm đặt (${t.rep.length} báo cáo). Sửa điểm hoặc ghi lý do.`));
-    if(tr&&sc(t.n,'m')!==null&&sc(t.n,'m')!==byThr(t.sys.length,tr)&&!note)out.push(ck('canh',`${t.n}: điểm mô hình/agent ${sc(t.n,'m')} không khớp ngưỡng nhóm đặt (${t.sys.length} hệ thống). Sửa điểm hoặc ghi lý do.`));
+$('#edges').innerHTML=EDGES.map(([id,a,b])=>`<label><input type="checkbox" data-k="lin.${id}">${a} → ${b}</label>`).join('');
+$('#steps').innerHTML=STEPN.map(n=>`<label><input type="checkbox" data-k="lin.chg.${n}">${n}</label>`).join('');
+$('#impSrc').innerHTML=Object.keys(NODES).map(n=>`<option value="${n}">${n}</option>`).join('');
+$('#notify').innerHTML=PEOPLE.filter(([id])=>id!=='hd').map(([id,n])=>`<label><input type="checkbox" data-k="lin.bao.${id}">${esc(n)}</label>`).join('');
+
+$('#gr').innerHTML=`<thead><tr><th>Trường</th>${SRC.map(([s,n])=>`<th>${esc(n)}<span class="upd">cập nhật ${GR_UPD[s]}</span></th>`).join('')}<th>Ưu tiên 1</th><th>Ưu tiên 2</th><th style="width:20%">Khi hai nguồn mâu thuẫn</th><th>Bản ghi vàng</th></tr></thead><tbody>`+
+ GR.map(([f,n,v])=>`<tr><td><b>${esc(n)}</b></td>${SRC.map(([s])=>`<td class="src">${v[s]?esc(v[s]):'(không có)'}</td>`).join('')}
+  <td><select data-k="gr.${f}.p1"><option value=""></option>${SRC.map(([s])=>`<option value="${s}">${SRCS[s]}</option>`).join('')}</select></td>
+  <td><select data-k="gr.${f}.p2"><option value=""></option>${SRC.map(([s])=>`<option value="${s}">${SRCS[s]}</option>`).join('')}</select></td>
+  <td><input type="text" data-k="gr.${f}.rule" placeholder="Quy tắc"></td><td class="gold" id="gold-${f}"></td></tr>`).join('')+'</tbody>';
+
+$('#qr').innerHTML=`<thead><tr><th>Quy tắc</th><th>Ngưỡng</th><th>Đo bằng</th></tr></thead><tbody>`+
+ [0,1,2].map(i=>`<tr><td><input type="text" data-k="hd.q${i}.r" placeholder="${['gia_cuoc_vnd không âm','Chuyến hoàn thành có gia_cuoc_vnd','kenh thuộc danh sách cho phép'][i]}"></td><td><input type="text" data-k="hd.q${i}.n" placeholder="${['100%','≥ 99,5%','100%'][i]}"></td><td><input type="text" data-k="hd.q${i}.d" placeholder="Truy vấn đếm mỗi ngày"></td></tr>`).join('')+'</tbody>';
+$('#ben').innerHTML=`<thead><tr><th>Bên dùng</th><th>Dùng vào việc gì</th><th>Người nhận thông báo</th></tr></thead><tbody>`+
+ BEN.map(([b,n])=>`<tr><td><b>${esc(n)}</b></td><td><input type="text" data-k="hd.ben.${b}.v"></td><td><select data-k="hd.ben.${b}.n"><option value=""></option>${pplOpts}</select></td></tr>`).join('')+'</tbody>';
+$$('select.ppl').forEach(s=>s.innerHTML='<option value="">Chọn…</option>'+pplOpts);
+$('#rubric tbody').innerHTML=RUBRIC.map((r,i)=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td><select data-k="rb.${i}"><option value="">–</option><option>0</option><option>1</option><option>2</option></select></td><td><input type="text" data-k="rb.${i}.note"></td></tr>`).join('');
+
+/* ---------------- gắn dữ liệu ---------------- */
+function bind(root){
+  (root||document).querySelectorAll('[data-k]').forEach(el=>{
+    const k=el.dataset.k;
+    if(el.type==='checkbox')el.checked=!!S[k];
+    else if(el.type==='radio')el.checked=(S[k]===el.value);
+    else el.value=g(k);
   });
-  if(!out.some(c=>c.lv==='loi'))out.push(ck('dat',`Đã có bảng xếp hạng ${n} bảng. Điểm dữ liệu cá nhân do nhóm tự đọc cột; trang không kiểm tra.`));
+}
+bind();
+document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||!el.dataset.k)return;
+  S[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;save();refresh();});
+document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||!el.dataset.k)return;
+  S[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;save();refresh();});
+$('#addTerm').addEventListener('click',()=>{S.t3on=!S.t3on;save();drawTerms();bind($('#terms'));refresh();});
+
+/* ---------------- kiểm tra ---------------- */
+const L=(lv,msg)=>({lv,msg});
+const has=s=>String(s||'').trim().length>0;
+const TIME=/\d|ngày|tuần|tháng|quý|năm|giờ|phút|kỳ|thời điểm|trong|theo/i;
+function render(id,list){const el=$(id);if(el)el.innerHTML=list.map(c=>`<div class="ck ${c.lv}"><b>${c.lv==='loi'?'LỖI':c.lv==='canh'?'LƯU Ý':'ĐẠT'}</b><span>${esc(c.msg)}</span></div>`).join('');}
+function personCheck(v,vai){
+  if(v==='hd')return L('loi',`${vai}: cả hội đồng là một cuộc họp, không ký được. Chọn chức danh người ký thay mặt (chủ tịch hội đồng).`);
+  if(v==='de'&&vai!=='Custodian')return L('loi',`${vai}: Data Engineering là custodian, không làm ${vai.toLowerCase()} cho dữ liệu nghiệp vụ.`);
+  return null;
+}
+function chkTerm(t){
+  const out=[];const ten=g(t+'.ten')||'Thuật ngữ';
+  if(!has(g(t+'.dn')))return [L('canh',`“${ten}” chưa có định nghĩa.`)];
+  [['sk','sự kiện'],['kt','khoảng thời gian'],['ng','hệ thống nguồn']].forEach(([k,n])=>{if(!has(g(t+'.'+k)))out.push(L('loi',`“${ten}” thiếu ${n}. Định nghĩa dùng được phải nói rõ sự kiện, khoảng thời gian, hệ thống nguồn.`));});
+  if(has(g(t+'.kt'))&&!TIME.test(g(t+'.kt')))out.push(L('canh',`Khoảng thời gian của “${ten}” chưa có mốc hay độ dài cụ thể.`));
+  if(!g(t+'.st'))out.push(L('loi',`“${ten}” chưa có steward.`));else{const p=personCheck(g(t+'.st'),'Steward');if(p)out.push(p);}
+  const du=g(t+'.du');
+  if(!du)out.push(L('loi',`“${ten}” chưa có người duyệt.`));
+  else{const p=personCheck(du,'Người duyệt');if(p)out.push(p);
+    else if(t==='t1'&&['tkvh','tktc','mkt'].includes(du))out.push(L('canh',`“${ten}” dùng chung ba khối, tức là chạm nhiều owner. Theo Ngày 2, quyết định này lên tầng nào, ai ký?`));}
+  if(!has(g(t+'.pb')))out.push(L('canh',`“${ten}” chưa có phiên bản. Đổi định nghĩa mà không đổi phiên bản là bài học của Public Health England.`));
+  if(!out.some(x=>x.lv==='loi'))out.unshift(L('dat',`“${ten}” đủ sự kiện, khoảng thời gian, nguồn, steward và người duyệt.`));
+  return out;
+}
+function chkCat(){
+  const out=[];let thieu=0,pd=0;
+  DS.forEach(([id])=>{const ow=g(`cat.${id}.ow`);if(!ow)thieu++;else{const p=personCheck(ow,'Owner');if(p)out.push(L(p.lv,`${id} · ${p.msg}`));}
+    if(g(`cat.${id}.pd`))pd++;});
+  if(g('cat.chuyen_di.pd')==='Không')out.push(L('canh','chuyen_di có hanh_khach_id và tai_xe_id. Mã gắn với một người vẫn là dữ liệu cá nhân gián tiếp.'));
+  AGG.forEach(id=>{if(g(`cat.${id}.pd`)==='Có')out.push(L('canh',`${id} chỉ chứa số tổng theo kênh. Sau khi tổng hợp, còn dữ liệu cá nhân không?`));});
+  if(thieu)out.push(L('canh',`Còn ${thieu}/8 bộ dữ liệu chưa có owner.`));
+  if(pd<8)out.push(L('canh',`Còn ${8-pd}/8 bộ dữ liệu chưa ghi có hay không có dữ liệu cá nhân.`));
+  if(!thieu&&!out.some(x=>x.lv==='loi'))out.unshift(L('dat','8/8 bộ dữ liệu có owner là một chức danh.'));
+  return out;
+}
+function selEdges(){return EDGES.filter(([id])=>S['lin.'+id]);}
+function downstream(src){const ed=selEdges();const seen=[];const st=[src];while(st.length){const x=st.pop();ed.filter(e=>e[1]===x).forEach(e=>{if(!seen.includes(e[2])){seen.push(e[2]);st.push(e[2]);}});}return seen;}
+function chkLin(){
+  const out=[];const ed=selEdges();const good=ed.filter(e=>e[3]).length;const bad=ed.filter(e=>!e[3]);
+  bad.forEach(e=>out.push(L('loi',`${e[1]} → ${e[2]}: không có bước xử lý nào đọc ${e[1]} để tạo ${e[2]}. Mở thư mục du-lieu/sql/ để kiểm.`)));
+  if(good<7)out.push(L('canh',`Đã chọn ${good}/7 cạnh có thật.`));
+  if(S['lin.auto']&&!S['lin.e1'])out.push(L('canh','Lineage tự động chỉ đọc file SQL. Ứng dụng ghi bảng chuyến đi từ sự kiện: bước đó có trong SQL không? Lineage nghiệp vụ có cần nó không?'));
+  if(!S['lin.chg.doanh_thu_theo_kenh']&&ed.length)out.push(L('canh','doanh_thu_theo_kenh ghép hai nguồn và cộng tiền. Bước đó có làm con số đổi được không?'));
+  if(g('lin.src')==='thanh_toan'){
+    const ow=g('cat.doanh_thu_theo_kenh.ow');
+    if(ow&&!S['lin.bao.'+ow])out.push(L('canh',`Owner của doanh_thu_theo_kenh (${PNAME[ow]}) chưa có trong danh sách được báo.`));
+    if(downstream('thanh_toan').includes('phan_bo_ngan_sach')&&!S['lin.bao.mkt'])out.push(L('canh','phan_bo_ngan_sach nằm phía sau thanh_toan và Marketing dùng nó để chia ngân sách. Marketing có cần được báo không?'));
+  }
+  if(good===7&&!bad.length)out.unshift(L('dat','Đủ 7 cạnh có thật, không có cạnh sai.'));
+  return out;
+}
+function goldVal(f){const row=GR.find(r=>r[0]===f);const p1=g(`gr.${f}.p1`),p2=g(`gr.${f}.p2`);
+  if(p1&&row[2][p1])return [row[2][p1],p1];if(p2&&row[2][p2])return [row[2][p2],p2];return ['',''];}
+function chkGr(){
+  const out=[];
+  GR.forEach(([f,n,v])=>{const p1=g(`gr.${f}.p1`);
+    if(!p1){out.push(L('canh',`${n}: chưa chọn nguồn ưu tiên 1.`));return;}
+    if(!v[p1])out.push(L('loi',`${n}: ${SRCN[p1]} không có trường này.`));
+    const vals=new Set(Object.values(v).filter(Boolean));if(vals.size>1&&!has(g(`gr.${f}.rule`)))out.push(L('canh',`${n}: các nguồn đang khác nhau. Viết quy tắc khi mâu thuẫn.`));
+  });
+  if(g('gr.ten.p1')&&g('gr.ten.p1')!=='hs')out.push(L('canh','Họ tên: nguồn ưu tiên 1 đang là bản không dấu hoặc in hoa. Nguồn nào đã đối chiếu với giấy tờ?'));
+  if(g('gr.bien.p1')==='app')out.push(L('canh','Biển số: ứng dụng cập nhật 12/2024, hồ sơ giấy tờ cập nhật 6/2025. Nguồn nào đáng tin hơn?'));
+  const ow=g('gr.owner');if(!ow)out.push(L('canh','Chưa chọn owner của dữ liệu tài xế.'));else{const p=personCheck(ow,'Owner');if(p)out.push(p);}
+  if(!has(g('gr.trung')))out.push(L('canh','Chưa có quy tắc gộp 5 bản ghi trùng.'));
+  if(!out.length)out.push(L('dat','Mỗi trường có nguồn thắng và quy tắc; có owner và quy tắc gộp bản ghi trùng.'));
+  return out;
+}
+function chkHd(){
+  const out=[];const ow=g('hd.owner');
+  if(!ow)out.push(L('canh','Chưa chọn bên tạo (owner).'));else{const p=personCheck(ow,'Owner');if(p)out.push(p);}
+  if(ow&&!has(g('hd.pb')))out.push(L('loi','Hợp đồng có owner nhưng chưa có phiên bản.'));
+  const gia=g('hd.gia');
+  if(!has(gia))out.push(L('loi','Chưa ghi ý nghĩa của gia_cuoc_vnd. Một trường tiền không ghi đơn vị là chỗ lỗi đơn vị tiền của CaseCo bắt đầu.'));
+  else if(!/đồng|vnd|việt nam/i.test(gia))out.push(L('canh','Ý nghĩa của gia_cuoc_vnd chưa nói đơn vị tiền.'));
+  const qs=[0,1,2].filter(i=>has(g(`hd.q${i}.r`)));
+  if(!qs.length)out.push(L('loi','Chưa có quy tắc chất lượng nào.'));
+  qs.forEach(i=>{if(!/\d/.test(g(`hd.q${i}.n`)))out.push(L('loi',`Quy tắc “${g(`hd.q${i}.r`)}” chưa có ngưỡng là một con số.`));});
+  const bt=String(g('hd.bt')).trim();
+  if(!bt)out.push(L('loi','Chưa ghi báo trước bao nhiêu ngày khi thay đổi.'));else if(!/^\d+$/.test(bt)||+bt<1)out.push(L('loi',`“Báo trước” phải là một số ngày, ví dụ 14. Đang ghi “${bt}”.`));
+  const du=g('hd.duyet');if(du){const p=personCheck(du,'Người duyệt');if(p)out.push(p);}
+  const nb=BEN.filter(([b])=>g(`hd.ben.${b}.n`)).length;if(nb<2)out.push(L('canh',`Mới có ${nb} bên dùng có người nhận thông báo.`));
+  if(!out.some(x=>x.lv==='loi')&&ow)out.unshift(L('dat','Hợp đồng có owner, phiên bản, đơn vị tiền, ngưỡng và số ngày báo trước.'));
   return out;
 }
 
-/* ---------------- mục 2: catalog ---------------- */
-$('#raciBox').innerHTML=DATA.RACI.map(r=>`<div><b>${esc(r[0])}</b>Owner (accountable): ${esc(r[1])} · Steward: ${esc(r[2])}</div>`).join('')+`<div class="hint">Tra bảng thuộc mảng nào qua báo cáo, cột và mục đích của bảng. Danh sách chức danh hay gặp: ${esc(DATA.KNOWN.join(', '))}.</div>`;
-$('#extraPick').innerHTML=T.map(t=>`<label><input type="checkbox" data-k="x.${t.n}">${esc(t.n)}</label>`).join('');
-document.body.insertAdjacentHTML('beforeend',`<datalist id="dl-roles">${DATA.ROLES.map(r=>`<option value="${esc(r)}">`).join('')}</datalist><datalist id="dl-stw">${DATA.STEWARDS.map(r=>`<option value="${esc(r)}">`).join('')}</datalist><datalist id="dl-cols">${T.flatMap(t=>t.cols.map(c=>`<option value="${esc(t.n+'.'+c)}">`)).join('')}</datalist>`);
-function catSet(){const top=top20();return top.concat(T.map(t=>t.n).filter(n=>S['x.'+n]&&!top.includes(n)));}
-const opts=(arr)=>`<option value=""></option>`+arr.map(v=>`<option>${v}</option>`).join('');
-function entryHtml(n,i,isTop){const t=TB[n],c=t.cur;
-  return `<details class="ent" data-ent="${n}"><summary>${isTop?`<span class="rk">${i+1}</span>`:'<span class="rk">+</span>'}${esc(n)}<small>${esc(t.cols.length)} cột · ${t.q} truy vấn/4 tuần</small><span class="mini-ck" id="mc-${n}"></span></summary><div class="eb">
-  <div class="hint wide"><b>Catalog hiện trạng:</b> owner ${esc(c[0]||'(trống)')} · nhãn ${esc(c[2]||'(trống)')} · mô tả: ${esc(c[1]||'(trống)')}<br><b>Cột:</b> ${esc(t.cols.join(', '))}<br><b>Báo cáo:</b> ${esc(t.rep.map(r=>r+' '+DATA.REP[r]).join('; ')||'không')} · <b>Mô hình/agent:</b> ${esc(t.sys.map(s=>DATA.SYS[s]).join('; ')||'không')}</div>
-  <label class="field wide"><span>business_description</span><textarea data-k="c.${n}.desc" placeholder="Bảng này chứa gì, một dòng là gì, dùng để trả lời câu hỏi nghiệp vụ nào"></textarea></label>
-  <label class="field"><span>owner (chức danh nghiệp vụ)</span><input type="text" list="dl-roles" data-k="c.${n}.owner"></label>
-  <label class="field"><span>steward</span><input type="text" list="dl-stw" data-k="c.${n}.steward"></label>
-  <label class="field"><span>classification_label</span><select data-k="c.${n}.label">${opts(LABELS)}</select></label>
-  <label class="field"><span>trust_status</span><select data-k="c.${n}.trust">${opts(TRUST)}</select></label>
-  <label class="field"><span>description_source</span><select data-k="c.${n}.dsrc">${opts(DSRC)}</select></label>
-  <label class="field"><span>source_system</span><input type="text" data-k="c.${n}.src" placeholder="hệ thống sinh ra dữ liệu"></label>
-  <label class="field"><span>last_updated</span><input type="text" data-k="c.${n}.upd" placeholder="YYYY-MM-DD"></label>
-  <label class="field"><span>glossary_terms (cách nhau bằng dấu ;)</span><input type="text" data-k="c.${n}.terms"></label>
-  </div></details>`;}
-let entKey='';
-function buildEntries(){const set=catSet(),top=top20(),k=set.join('|');if(k===entKey)return;entKey=k;
-  const open=new Set($$('#entries details[open]').map(d=>d.dataset.ent));
-  set.forEach(n=>{if(S['c.'+n+'.dsrc']==null)S['c.'+n+'.dsrc']='human';if(S['c.'+n+'.upd']==null)S['c.'+n+'.upd']=today;});
-  $('#entries').innerHTML=set.length?set.map((n)=>entryHtml(n,top.indexOf(n),top.includes(n))).join(''):'<p class="note">Chấm điểm ở mục 1 trước; 20 bảng đầu sẽ hiện ở đây.</p>';
-  $$('#entries details').forEach(d=>{if(open.has(d.dataset.ent))d.open=true;});
-  bind($('#entries'));}
-function liveTerms(){return new Set(S.gl.filter(r=>String(r.term||'').trim()&&String(r.status||'').trim()!=='retired').map(r=>String(r.term).trim()));}
-function ent(n){const f=k=>String(g('c.'+n+'.'+k)).trim();return {desc:f('desc'),owner:f('owner'),steward:f('steward'),label:f('label'),trust:f('trust'),dsrc:f('dsrc'),src:f('src'),upd:f('upd'),terms:f('terms').split(';').map(x=>x.trim()).filter(Boolean)};}
-function chkEntry(n,live){const e=ent(n),o=[];
-  const miss=[['desc','business_description'],['owner','owner'],['steward','steward'],['label','classification_label'],['dsrc','description_source'],['src','source_system'],['upd','last_updated'],['trust','trust_status']].filter(([k])=>blank(e[k])).map(x=>x[1]);
-  if(miss.length)o.push(ck('loi',`${n}: chưa điền ${miss.join(', ')}.`));
-  if(e.owner&&notOwner(e.owner))o.push(ck('loi',`${n}: owner '${e.owner}': ${notOwner(e.owner)}.`));
-  else if(e.owner&&!KNOWN.has(e.owner))o.push(ck('canh',`${n}: owner '${e.owner}' không có trong RACI mẫu hay danh sách chủ báo cáo.`));
-  if(e.owner&&e.owner===e.steward)o.push(ck('canh',`${n}: owner và steward là cùng một người.`));
-  if(e.dsrc==='ai_unreviewed'&&!e.desc.startsWith('[AI, chưa duyệt]'))o.push(ck('loi',`${n}: mô tả AI chưa duyệt phải mở đầu bằng "[AI, chưa duyệt]".`));
-  if((sc(n,'p')||0)>=2&&(e.label==='public'||e.label==='internal'))o.push(ck('loi',`${n}: nhóm chấm bảng này có dữ liệu cá nhân mức ${sc(n,'p')} nên không thể để nhãn ${e.label}.`));
-  if(n==='revenue_new_DO_NOT_USE'&&e.trust&&e.trust!=='deprecated')o.push(ck('loi','revenue_new_DO_NOT_USE: bảng ghi rõ không dùng nữa thì trust_status là deprecated.'));
-  e.terms.forEach(t=>{if(!live.has(t))o.push(ck('canh',`${n}: thuật ngữ '${t}' chưa có trong glossary đang dùng.`));});
-  return o;}
-function chkCatalog(){const set=catSet(),live=liveTerms(),out=[];
-  if(set.length<20)out.push(ck('loi',`Catalog đang có ${set.length} bảng; cần đủ 20 bảng ưu tiên.`));
-  let bad=0;set.forEach(n=>{const o=chkEntry(n,live);const nl=o.filter(c=>c.lv==='loi').length;if(nl)bad++;
-    const m=$('#mc-'+n);if(m){m.className='mini-ck '+(nl?'loi':'dat');m.textContent=nl?nl+' lỗi':'đủ';}out.push(...o);});
-  T.filter(t=>(sc(t.n,'p')||0)>=2&&!set.includes(t.n)).forEach(t=>out.push(ck('loi',`${t.n}: nhóm chấm điểm dữ liệu cá nhân ${sc(t.n,'p')}; bảng chứa định danh cá nhân phải vào catalog (tích ở ô “Thêm bảng”).`)));
-  if(!set.includes('revenue_new_DO_NOT_USE'))out.push(ck('canh','Nhóm chưa đưa revenue_new_DO_NOT_USE vào catalog. Nếu muốn đánh dấu bỏ bảng, tích nó ở ô “Thêm bảng”.'));
-  const rev=set.filter(n=>/rev/i.test(n)),cert=rev.filter(n=>ent(n).trust==='certified');
-  if(rev.length&&cert.length===0)out.push(ck('canh','Chưa có bảng doanh thu nào certified: người dùng chưa biết dùng bảng nào.'));
-  if(cert.length>1)out.push(ck('canh',`Có ${cert.length} bảng doanh thu cùng certified (${cert.join(', ')}): hai con số chính thức cho một chỉ số.`));
-  if(!out.some(c=>c.lv==='loi'))out.push(ck('dat',`${set.length} mục catalog đủ trường bắt buộc. Owner và nhãn đúng hay không do giảng viên chấm.`));
-  return {out,bad};}
+/* ---------------- sơ đồ ---------------- */
+function drawGraph(){
+  const ed=selEdges();const auto=!!S['lin.auto'];const src=g('lin.src');const imp=downstream(src);
+  const W=170,H=46;
+  let s=`<svg viewBox="0 0 1070 352" role="img" aria-label="Lineage: ${ed.map(e=>e[1]+' tới '+e[2]).join(', ')||'chưa chọn cạnh'}"><defs>
+   <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0F7B76"/></marker>
+   <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#8A8273"/></marker></defs>`;
+  const line=(a,b,cls)=>{const [x1,y1]=NODES[a],[x2,y2]=NODES[b];
+    const sty=cls==='auto'?'stroke="#8A8273" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ag)"':'stroke="#0F7B76" stroke-width="2.5" marker-end="url(#ah)"';
+    if(x1===x2){const cx=x1+W/2;const down=y2>y1;const sy=down?y1+H:y1,ty=down?y2-2:y2+H+2;return `<path d="M${cx},${sy} L${cx},${ty}" fill="none" ${sty}/>`;}
+    const sx=x1+W,sy=y1+H/2,tx=x2,ty=y2+H/2;const mx=(sx+tx)/2;
+    return `<path d="M${sx},${sy} C${mx},${sy} ${mx},${ty} ${tx-2},${ty}" fill="none" ${sty}/>`;};
+  if(auto)EDGES.filter(e=>AUTO.includes(e[0])).forEach(e=>{s+=line(e[1],e[2],'auto');});
+  ed.forEach(e=>{s+=line(e[1],e[2],'sel');});
+  Object.entries(NODES).forEach(([n,[x,y]])=>{
+    const isSrc=n===src,isImp=imp.includes(n),chg=!!S['lin.chg.'+n];
+    const fill=isSrc?'#13233A':isImp?'#F8E8D6':'#FDFCF9';const stroke=chg?'#D9822B':isImp?'#D9822B':'#B9B2A2';const tc=isSrc?'#F6F4EE':'#13233A';
+    s+=`<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="${chg?3:1.5}"/><text x="${x+W/2}" y="${y+H/2+5}" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="${tc}">${n}</text>`;
+  });
+  s+=`<text x="20" y="344" font-family="Inter,Arial,sans-serif" font-size="12.5" fill="#46505E">Nền đậm: bộ dữ liệu đổi · nền cam: bị ảnh hưởng · viền cam đậm: bước có thể làm con số đổi${auto?' · nét đứt: lineage tự động từ SQL':''}</text></svg>`;
+  $('#graph').innerHTML=s;
+  const o=$('#impOut');o.innerHTML=imp.length?imp.map(n=>`<span>${n}</span>`).join(''):'<em>Chưa có bộ dữ liệu nào phía sau theo các cạnh đã chọn.</em>';
+}
 
-/* ---------------- mục 3: glossary ---------------- */
-const GLAB={term:'term',definition:'definition',calculation_formula:'calculation_formula',owner_role:'owner_role',steward_role:'steward_role',status:'status',linked_columns:'linked_columns (bang.cot;bang.cot)',source_report:'source_report',synonyms:'synonyms',not_to_confuse_with:'not_to_confuse_with',edge_cases:'edge_cases',updated_date:'updated_date'};
-function glHtml(){return S.gl.map((r,i)=>{const added=i>=DATA.GL.length;
-  const f=(k,wide,ta)=>{const a=k==='owner_role'?' list="dl-roles"':k==='steward_role'?' list="dl-stw"':k==='linked_columns'?' list="dl-cols"':'';
-    return `<label class="field${wide?' wide':''}"><span>${GLAB[k]}</span>${k==='status'?`<select data-g="${i}.${k}">${TSTAT.map(v=>`<option>${v}</option>`).join('')}</select>`:ta?`<textarea data-g="${i}.${k}"></textarea>`:`<input type="text" data-g="${i}.${k}"${a}>`}</label>`;};
-  return `<details class="ent" data-gi="${i}"><summary><span class="rk">${i+1}</span><span id="gt-${i}">${esc(r.term||'(chưa đặt tên)')}</span><small id="gs-${i}">${esc(r.status)} · ${esc(r.source_report||'')}</small><span class="mini-ck" id="gc-${i}"></span>${added?`<button class="btn sm noprint" type="button" data-del="${i}" style="margin-left:auto">Xóa dòng</button>`:''}</summary><div class="eb">
-  ${f('term')}${f('status')}${f('definition',1,1)}${f('calculation_formula',1,1)}${f('owner_role')}${f('steward_role')}${f('linked_columns',1)}${f('edge_cases',1,1)}${f('source_report')}${f('updated_date')}${f('synonyms')}${f('not_to_confuse_with')}</div></details>`;}).join('');}
-function buildGl(){const open=new Set($$('#glossary details[open]').map(d=>d.dataset.gi));$('#glossary').innerHTML=glHtml();$$('#glossary details').forEach(d=>{if(open.has(d.dataset.gi))d.open=true;});
-  $$('#glossary [data-g]').forEach(el=>{const [i,k]=el.dataset.g.split(/\.(.+)/);el.value=S.gl[+i][k]==null?'':S.gl[+i][k];});}
-const COLS=Object.fromEntries(T.map(t=>[t.n,new Set(t.cols)]));
-function chkGl(){const out=[],rows=S.gl.map((r,i)=>[r,i]).filter(([r])=>String(r.term||'').trim());
-  const live=rows.filter(([r])=>String(r.status||'').trim()!=='retired'),cnt={};
-  live.forEach(([r])=>{const t=String(r.term).trim();cnt[t]=(cnt[t]||0)+1;});
-  Object.entries(cnt).filter(([,c])=>c>1).forEach(([t,c])=>out.push(ck('loi',`'${t}' còn ${c} định nghĩa chưa retired: chưa giải quyết xung đột.`)));
-  const nl=Object.keys(cnt).length;if(nl<15)out.push(ck('loi',`Cần ít nhất 15 thuật ngữ đang dùng, đang có ${nl}.`));
-  const per={};
-  rows.forEach(([r,i])=>{const t=String(r.term).trim(),o=[];const st=String(r.status||'').trim();
-    if(!TSTAT.includes(st))o.push(ck('loi',`'${t}': status phải là draft | approved | retired.`));
-    if(st!=='retired'){const d=String(r.definition||'').trim();
-      if(blank(d))o.push(ck('loi',`'${t}': chưa có định nghĩa.`));
-      VAGUE.forEach(v=>{if(d.toLowerCase().includes(v))o.push(ck('canh',`'${t}': định nghĩa có cụm “${v}”, khó viết thành SQL.`));});
-      const ow=String(r.owner_role||'').trim();
-      if(blank(ow))o.push(ck('loi',`'${t}': chưa có owner_role.`));else if(notOwner(ow))o.push(ck('loi',`'${t}': owner_role '${ow}': ${notOwner(ow)}.`));
-      if(blank(r.steward_role))o.push(ck('loi',`'${t}': chưa có steward_role.`));
-      if(blank(r.calculation_formula))o.push(ck('canh',`'${t}': chưa có calculation_formula.`));
-      if(blank(r.edge_cases))o.push(ck('canh',`'${t}': chưa ghi ca biên.`));
-      const lk=String(r.linked_columns||'').split(';').map(x=>x.trim()).filter(Boolean);
-      if(!lk.length)o.push(ck('loi',`'${t}': chưa gắn cột nào (linked_columns dạng bang.cot;bang.cot).`));
-      lk.forEach(ref=>{const [tb,...c]=ref.split('.');if(!COLS[tb]||!COLS[tb].has(c.join('.')))o.push(ck('loi',`'${t}': cột '${ref}' không có trong kho.`));});}
-    per[i]=o;out.push(...o);});
-  S.gl.forEach((r,i)=>{const m=$('#gc-'+i);if(!m)return;const n=(per[i]||[]).filter(c=>c.lv==='loi').length;m.className='mini-ck '+(n?'loi':(String(r.status).trim()==='retired'?'':'dat'));m.textContent=String(r.status).trim()==='retired'?'retired':n?n+' lỗi':'đủ';});
-  $('#glSum').textContent=`${nl} thuật ngữ đang dùng · ${S.gl.length} dòng.`;
-  if(!out.some(c=>c.lv==='loi'))out.push(ck('dat',`${nl} thuật ngữ đang dùng, mỗi thuật ngữ một định nghĩa. Định nghĩa có viết được thành SQL hay không: kiểm ở peer review.`));
-  return out;}
+/* ---------------- Markdown ---------------- */
+const P=id=>id?PNAME[id]:'';
+function mdThuatNgu(){
+  const rows=terms().filter(t=>has(g(t+'.ten'))).map(t=>`| ${cell(g(t+'.ten'))} | ${cell(g(t+'.dn'))} | ${cell(g(t+'.sk'))} | ${cell(g(t+'.kt'))} | ${cell(g(t+'.ng'))} | ${cell(g(t+'.kh'))} | ${cell(P(g(t+'.st')))} | ${cell(P(g(t+'.du')))} | ${cell(g(t+'.pb'))} | ${cell(g(t+'.nh'))} |`);
+  return `# Thuật ngữ nghiệp vụ
 
-/* ---------------- mục 4: độ phủ ---------------- */
-$('#cov tbody').innerHTML=COV.map(([k,l])=>`<tr><td>${esc(l)}</td><td><input type="text" data-k="cov.${k}.all" placeholder="0.0000"></td><td><input type="text" data-k="cov.${k}.top" placeholder="0.0000"></td><td class="auto" id="after-${k}"></td></tr>`).join('');
-const NUM=/^(0(\.\d+)?|1(\.0+)?|\.\d+)$/;
-function after(){const top=top20(),n=top.length||1;const c={owner:0,desc:0,label:0,all:0};
-  top.forEach(t=>{const e=ent(t);const o=!blank(e.owner),d=!blank(e.desc)&&(e.dsrc==='human'||e.dsrc==='ai_reviewed'),l=!blank(e.label);c.owner+=o;c.desc+=d;c.label+=l;c.all+=(o&&d&&l);});
-  return Object.fromEntries(Object.entries(c).map(([k,v])=>[k,(top.length?v/n:0).toFixed(4)]));}
-function chkCov(){const out=[];
-  const code=String(g('sql')).split('\n').filter(l=>!l.trim().startsWith('--')).join('\n');
-  if(!/select/i.test(code)||!/catalog_hien_trang/i.test(code))out.push(ck('loi','do-phu.sql cần ít nhất một câu SELECT đọc từ catalog_hien_trang (ngoài dòng chú thích).'));
-  if(/TODO/.test(code))out.push(ck('loi','do-phu.sql còn chữ TODO ngoài dòng chú thích.'));
-  if((code.match(/select/gi)||[]).length<2)out.push(ck('canh','do-phu.sql nên có hai câu: toàn bộ 30 bảng và 20 bảng ưu tiên.'));
-  COV.forEach(([k,l])=>['all','top'].forEach(s=>{const v=String(g(`cov.${k}.${s}`)).trim();
-    if(v==='')out.push(ck('loi',`Chưa điền ${l} cho ${s==='all'?'30 bảng':'top 20'}.`));else if(!NUM.test(v))out.push(ck('loi',`${l} (${s==='all'?'30 bảng':'top 20'}): '${v}' phải là số thập phân 0–1, ví dụ 0.4500.`));}));
-  if(blank(g('cov.ngay')))out.push(ck('loi','Chưa ghi ngày đo.'));
-  if(blank(g('cov.y')))out.push(ck('loi','Chưa viết câu “con số này nói gì và không nói gì”.'));
-  if(!out.some(c=>c.lv==='loi'))out.push(ck('dat','Có baseline có ngày và cột “Sau lab”. Số đúng hay không do SQL của nhóm quyết định; giảng viên chạy lại.'));
-  return out;}
+> Ví dụ hư cấu ở CaseCo. Owner của file này: steward dữ liệu. Bắt đầu dùng từ Ngày 3.
 
-/* ---------------- mục 5: bàn và peer review ---------------- */
-$('#peers').innerHTML=[1,2,3].map(i=>`<div class="peer"><h3 style="margin:0 0 8px;font:600 15px var(--fh)">Định nghĩa ${i}</h3><div class="grid2">
- <label class="field"><span>Thuật ngữ</span><select data-k="p${i}.term" data-terms></select></label>
- <label class="field"><span>Khớp không</span><select data-k="p${i}.match"><option value=""></option><option>Khớp</option><option>Không khớp</option></select></label>
- <label class="field"><span>Kết quả của nhóm</span><input type="text" data-k="p${i}.ours"></label>
- <label class="field"><span>Kết quả của cặp kia</span><input type="text" data-k="p${i}.theirs"></label></div>
- <label class="field"><span>Đã sửa gì trong định nghĩa</span><input type="text" data-k="p${i}.fix" placeholder="Không sửa, hoặc ghi rõ đã sửa câu nào"></label>
- <label class="field"><span>SQL cặp kia viết (dán nguyên)</span><textarea class="sql" style="min-height:120px" data-k="p${i}.sql" spellcheck="false"></textarea></label></div>`).join('');
-function fillTerms(){const live=[...liveTerms()].sort();$$('[data-terms]').forEach(s=>{const v=g(s.dataset.k);const want=[''].concat(live);if(v&&!want.includes(v))want.push(v);
-  const h=want.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');if(s.dataset.h!==h){s.innerHTML=h;s.dataset.h=h;}s.value=v;});}
-function chkPeer(){const out=[];
-  ['rev_final_v2','dim_date','revenue_new_DO_NOT_USE'].forEach(t=>{if(blank(g('ban.'+t)))out.push(ck('loi',`Chưa ghi quyết định cho ${t}.`));});
-  [1,2,3].forEach(i=>{const m=[];if(blank(g(`p${i}.term`)))m.push('thuật ngữ');if(blank(g(`p${i}.ours`)))m.push('kết quả của nhóm');if(blank(g(`p${i}.theirs`)))m.push('kết quả của cặp kia');if(blank(g(`p${i}.match`)))m.push('khớp không');if(blank(g(`p${i}.sql`)))m.push('SQL');
-    if(m.length)out.push(ck('loi',`Định nghĩa ${i}: chưa có ${m.join(', ')}.`));});
-  const ts=[1,2,3].map(i=>g(`p${i}.term`)).filter(Boolean);if(new Set(ts).size<ts.length)out.push(ck('canh','Ba khối peer review đang dùng trùng thuật ngữ.'));
-  if(!out.some(c=>c.lv==='loi'))out.push(ck('dat','Đủ ba quyết định và ba khối peer review.'));
-  return out;}
+Một định nghĩa dùng được phải nói rõ **sự kiện**, **khoảng thời gian** và **hệ thống nguồn**. Thuật ngữ dùng chung cho nhiều khối do hội đồng dữ liệu duyệt: ghi chức danh người ký, không ghi “hội đồng”.
 
-/* ---------------- xuất tệp ---------------- */
-const v1=x=>{const s=String(x==null?'':x).replace(/\s*\n+\s*/g,' ').trim();return s===''?'…':s;};
-const csvq=x=>{const s=String(x==null?'':x);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
-const yq=x=>JSON.stringify(String(x==null?'':x));
-const nhom=()=>String(g('nhom')).trim()||'…';
-function csvPrio(){const h='rank,table_name,queries_4w,queries_per_week,score_query,reports,score_report,score_pii,systems,score_model_agent,score_total,ghi_chu';
-  const rows=ranking().map((t,i)=>[i+1,t.n,t.q,nfmt(qpw(t)),sc(t.n,'q'),t.rep.length,sc(t.n,'r'),sc(t.n,'p'),t.sys.length,sc(t.n,'m'),total(t.n),g('sc.'+t.n+'.note')].map(csvq).join(','));return h+'\n'+(rows.length?rows.join('\n')+'\n':'');}
-function yamlCat(){let y=`# catalog.yaml · Nhóm ${nhom()}\n# Xuất từ trang lab Ngày 3. Sửa trực tiếp được; giữ đúng thụt lề.\n\ntables:\n`;
-  catSet().forEach(n=>{const e=ent(n);y+=`  - name: ${n}\n    business_description: ${yq(e.desc)}\n    owner: ${yq(e.owner)}\n    steward: ${yq(e.steward)}\n    classification_label: ${yq(e.label)}\n    glossary_terms: ${JSON.stringify(e.terms)}\n    description_source: ${yq(e.dsrc)}\n    source_system: ${yq(e.src)}\n    last_updated: ${yq(e.upd)}\n    trust_status: ${yq(e.trust)}\n\n`;});
-  return y;}
-function csvGl(){return DATA.GLF.join(',')+'\n'+S.gl.filter(r=>String(r.term||'').trim()).map(r=>DATA.GLF.map(k=>csvq(r[k])).join(',')).join('\n')+'\n';}
-function sqlOut(){return String(g('sql')).replace('Nhóm …','Nhóm '+nhom()).replace(/\s*$/,'\n');}
-function mdLab(){const a=after();const peer=i=>`### Định nghĩa ${i}
+Kiểm tra tự động báo lỗi khi một dòng đã có định nghĩa mà thiếu sự kiện, khoảng thời gian, hệ thống nguồn, steward hoặc người duyệt.
 
-- Thuật ngữ: ${v1(g(`p${i}.term`))}
-- Kết quả của nhóm: ${v1(g(`p${i}.ours`))}
-- Kết quả của cặp kia: ${v1(g(`p${i}.theirs`))}
-- Khớp không: ${v1(g(`p${i}.match`))}
-- Đã sửa gì trong định nghĩa: ${v1(g(`p${i}.fix`))}
-
-\`\`\`sql
-${i===1?'-- SQL cặp kia viết\n':''}${String(g(`p${i}.sql`)).trim()||'…'}
-\`\`\`
+| Thuật ngữ | Định nghĩa | Sự kiện | Khoảng thời gian | Hệ thống nguồn | Không tính | Steward | Người duyệt | Phiên bản | Ngày hiệu lực |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+${rows.join('\n')}
 `;
-  const covRow=([k,l])=>`| ${l} | ${v1(g(`cov.${k}.all`))} | ${v1(g(`cov.${k}.top`))} | ${a[k]} |`;
-  const ext=(k)=>String(g(k)).trim()||'Không làm.';
-  return `# Lab Ngày 3 · Catalog và glossary · Nhóm ${nhom()}
+}
+function mdCatalog(){
+  const nguon={su_kien_ung_dung:'Ứng dụng đặt xe',chuyen_di:'Ứng dụng đặt xe',thanh_toan:'Hệ thống thanh toán',stg_chuyen_di:'du-lieu/sql/01_stg_chuyen_di.sql',stg_thanh_toan:'du-lieu/sql/02_stg_thanh_toan.sql',doanh_thu_theo_kenh:'du-lieu/sql/03_doanh_thu_theo_kenh.sql',dashboard_doanh_thu:'du-lieu/sql/04_dashboard_doanh_thu.sql',phan_bo_ngan_sach:'du-lieu/sql/05_phan_bo_ngan_sach.sql'};
+  const rows=DS.map(([id])=>`| ${id} | ${cell(g(`cat.${id}.mt`))} | ${cell(P(g(`cat.${id}.ow`)))} | ${cell(P(g(`cat.${id}.st`)))} | ${cell(P(g(`cat.${id}.cu`)))} | ${g(`cat.${id}.pd`)} | ${cell(g(`cat.${id}.cde`))} | ${nguon[id]} |`);
+  ['tai_xe_ung_dung|Ứng dụng tài xế','tai_xe_ho_so|Nhóm Quản lý tài xế','tai_xe_thanh_toan|Hệ thống thanh toán'].forEach(x=>{const [id,n]=x.split('|');rows.push(`| ${id} | | ${cell(P(g('gr.owner')))} | ${cell(P(g('gr.steward')))} | | Có | | ${n} |`);});
+  return `# Catalog dữ liệu CaseCo
 
-> Chép kết quả từ [trang lab](../docs/lab/lab-ngay-3.html) vào đây. Điền mọi chỗ "…". Các tệp đi kèm: \`bang-diem-uu-tien.csv\`, \`catalog.yaml\`, \`glossary.csv\`, \`do-phu.sql\` trong cùng thư mục.
+> Ví dụ hư cấu ở CaseCo. Owner của file này: steward dữ liệu. Bắt đầu ở Lab 3 (Ngày 3), cập nhật suốt khóa.
 
-- Ngày làm: ${v1(g('ngay'))}
-- Cặp peer review với nhóm: ${v1(g('cap'))}
+Catalog trả lời: có dữ liệu gì, ở đâu, của ai, nghĩa là gì. Lineage nằm ở các file \`lineage-*.md\` cùng thư mục.
 
-## 1. Ngưỡng chấm điểm nhóm dùng
+Quy tắc, kiểm tra tự động sẽ báo lỗi nếu sai:
 
-> Mỗi bảng có 4 điểm thành phần từ 0 đến 3. Ghi ngưỡng nhóm chọn và lý do nếu khác gợi ý trong [handout 04](../docs/handouts/04-catalog-entry-va-diem-uu-tien.md).
+- Owner là **một chức danh**, không phải một đơn vị. IT và Data Engineering là custodian, không làm owner.
+- Cột “Dữ liệu cá nhân” ghi **Có** hoặc **Không**.
+- Mỗi bộ dữ liệu xuất hiện trong một sơ đồ lineage phải có một dòng ở đây.
+- Mô tả do AI viết mà chưa ai duyệt: mở đầu bằng \`[AI, chưa duyệt]\`. Dòng đó chưa được tính là đã có mô tả.
 
-- Truy vấn mỗi tuần: ${blank(g('th.q'))?'…':'điểm 1 / 2 / 3 từ '+v1(g('th.q'))+' truy vấn mỗi tuần'}
-- Số báo cáo dùng bảng: ${blank(g('th.r'))?'…':'điểm 1 / 2 / 3 từ '+v1(g('th.r'))+' báo cáo'}
-- Dữ liệu cá nhân: ${v1(g('th.pii'))}
-- Mô hình hoặc agent dùng bảng: ${blank(g('th.r'))?'…':'điểm 1 / 2 / 3 từ '+v1(g('th.r'))+' mô hình hoặc agent'}
-- Cách phá hòa: ${v1(g('th.tie'))}
+| Bộ dữ liệu | Mô tả | Owner | Steward | Custodian | Dữ liệu cá nhân | CDE | Nguồn tạo ra |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+${rows.join('\n')}
 
-## 2. Ba bảng cần bàn
+Cột CDE: ghi tên các cột là phần tử dữ liệu trọng yếu (sai thì ảnh hưởng lớn, hoặc vào báo cáo quan trọng), ví dụ \`gia_cuoc_vnd\`.
+`;
+}
+function order(){const ed=selEdges();const ns=[...new Set(ed.flatMap(e=>[e[1],e[2]]))];return ns.sort((a,b)=>NODES[a][0]-NODES[b][0]||NODES[a][1]-NODES[b][1]);}
+function mdLineage(){
+  const ed=selEdges().slice().sort((a,b)=>NODES[a[1]][0]-NODES[b[1]][0]||NODES[a[1]][1]-NODES[b[1]][1]);const bao=PEOPLE.filter(([id])=>S['lin.bao.'+id]).map(([,n])=>n).join('; ');
+  const ns=order();
+  const rows=ns.map((n,i)=>{const chg=!!S['lin.chg.'+n];return `| ${i+1} | ${n} | ${chg?cell(g('lin.bd')):''} | ${chg?'Có':'Không'} | ${chg?cell(bao):''} |`;});
+  const imp=downstream(g('lin.src'));
+  return `# Lineage · Doanh thu theo kênh
 
-> Mỗi bảng: nhóm quyết định gì (đưa vào catalog với trust_status nào, hay bỏ ra) và vì sao, dựa trên số liệu nào.
+> Ví dụ hư cấu ở CaseCo. Owner của lineage này là owner của bảng doanh thu theo kênh (ghi trong \`README.md\`). Vẽ tay ở Lab 3, rồi so với \`lineage-tu-dong.md\` do \`scripts/lineage.py --ghi\` sinh ra.
 
-- rev_final_v2: ${v1(g('ban.rev_final_v2'))}
-- dim_date: ${v1(g('ban.dim_date'))}
-- revenue_new_DO_NOT_USE: ${v1(g('ban.revenue_new_DO_NOT_USE'))}
+Mọi tên trong sơ đồ phải có một dòng trong catalog (\`README.md\`).
 
-## 3. Baseline độ phủ
+\`\`\`mermaid
+flowchart LR
+${ed.map(e=>`    ${e[1]} --> ${e[2]}`).join('\n')}
+\`\`\`
 
-> Số thập phân 0–1, bốn chữ số, ví dụ 0.4500. Cột "Sau lab" tính trên catalog.yaml của nhóm, chỉ đếm mô tả human hoặc ai_reviewed.
+| Bước | Bộ dữ liệu | Phép biến đổi | Có thể làm đổi con số? | Đổi thì ai phải được báo |
+| --- | --- | --- | --- | --- |
+${rows.join('\n')}
 
-| Chỉ số | 30 bảng | Top 20 | Sau lab (top 20) |
-|---|---|---|---|
-${COV.map(covRow).join('\n')}
+## Phân tích tác động
 
-- Ngày đo: ${v1(g('cov.ngay'))}
-- Một câu: con số này nói gì và không nói gì: ${v1(g('cov.y'))}
+Nếu \`${g('lin.src')}\` đổi, theo lineage của nhóm, các bộ dữ liệu bị ảnh hưởng: ${imp.length?imp.map(x=>'`'+x+'`').join(', '):'(chưa xác định)'}.
 
-## 4. Peer review
+Người phải được báo trước: ${bao||'(chưa chọn)'}.
 
-> Đưa 3 định nghĩa trong glossary.csv cho cặp kia. Họ chỉ đọc định nghĩa và công thức, rồi viết SQL. Dán nguyên SQL họ viết, chạy cả hai bản, so kết quả.
+## Kết quả của mảng kỹ thuật
 
-${[1,2,3].map(peer).join('\n')}
-## 5. Mở rộng (không bắt buộc)
+${cell(g('kt.3'))||'-'}
 
-> Làm phần nào thì xóa dòng "Không làm" của phần đó. Không làm thì để nguyên.
+## So với lineage tự động
 
-### AI viết mô tả
+> Sau khi chạy \`python3 scripts/lineage.py --ghi\`, ghi ít nhất một điểm khác giữa sơ đồ vẽ tay ở trên
+> và \`lineage-tu-dong.md\`, và vì sao công cụ không thấy (hoặc vì sao nhóm vẽ sai).
 
-${ext('mr.ai')}
+-
+`;
+}
+function mdGolden(){
+  const nm=id=>id?SRCN[id].split(' (')[0]:'';
+  return `# Golden record · Tài xế
 
-<!-- Nếu làm: bảng nào, LLM nào, mấy mô tả steward sửa, sửa những lỗi gì, vì sao không tính vào KPI trước khi duyệt. -->
+> Ví dụ hư cấu ở CaseCo. Ba hệ thống cùng giữ thông tin tài xế: \`tai_xe_ung_dung\`, \`tai_xe_ho_so\`, \`tai_xe_thanh_toan\`. File này ghi quy tắc chọn nguồn (survivorship) cho từng trường.
 
-### Golden record (data/mdm_ung_vien_trung.csv)
+**Owner của dữ liệu tài xế:** ${P(g('gr.owner'))}
+**Steward:** ${P(g('gr.steward'))}
 
-${ext('mr.mdm')}
+| Trường | Nguồn ưu tiên 1 | Nguồn ưu tiên 2 | Khi hai nguồn mâu thuẫn |
+| --- | --- | --- | --- |
+${GR.map(([f,n])=>`| ${n} | ${nm(g(`gr.${f}.p1`))} | ${nm(g(`gr.${f}.p2`))} | ${cell(g(`gr.${f}.rule`))} |`).join('\n')}
 
-<!-- Nếu làm: nhóm gộp những bản ghi nào thành một khách, luật khớp (khóa nào), luật chọn giá trị (survivorship) cho từng trường, và bản ghi nào cố ý KHÔNG gộp. -->
-`;}
+## Bản ghi trùng
+
+Ứng dụng tài xế có các mã kết thúc bằng \`-B\`: cùng một người đăng ký hai lần. Quy tắc gộp của nhóm:
+
+- ${cell(g('gr.trung'))}
+`;
+}
+function mdHopDong(){
+  const q=[0,1,2].filter(i=>has(g(`hd.q${i}.r`))).map(i=>`| ${cell(g(`hd.q${i}.r`))} | ${cell(g(`hd.q${i}.n`))} | ${cell(g(`hd.q${i}.d`))} |`);
+  return `# Data contract · Bảng dữ liệu chuyến đi (\`chuyen_di\`)
+
+> Ví dụ hư cấu ở CaseCo. Hợp đồng giữa bên tạo dữ liệu và các bên dùng. Thay đổi hợp đồng là một quyết định: ghi vào \`capstone/quyet-dinh/\`.
+
+**Bên tạo (owner):** ${P(g('hd.owner'))}
+**Custodian:** Data Engineering
+**Phiên bản:** ${g('hd.pb')}
+**Ngày hiệu lực:** ${g('hd.ngay')}
+
+## Schema và ý nghĩa
+
+| Trường | Kiểu | Bắt buộc | Ý nghĩa |
+| --- | --- | --- | --- |
+| chuyen_id | văn bản | Có | Mã chuyến, duy nhất |
+| hanh_khach_id | văn bản | Có | Mã hành khách |
+| tai_xe_id | văn bản | | Mã tài xế; trống nếu hủy trước khi có tài xế nhận |
+| kenh | văn bản | Có | ung_dung, doi_tac hoặc doanh_nghiep |
+| doi_tac_id | văn bản | | Mã đối tác khi kenh là doi_tac |
+| trang_thai | văn bản | Có | hoan_thanh hoặc huy |
+| dat_luc | thời điểm | Có | Lúc khách đặt, giờ Việt Nam |
+| ket_thuc_luc | thời điểm | | Lúc tài xế bấm kết thúc chuyến |
+| gia_cuoc_vnd | số nguyên | | ${cell(g('hd.gia'))} |
+
+## Chất lượng
+
+| Quy tắc | Ngưỡng | Đo bằng |
+| --- | --- | --- |
+${q.join('\n')||'| | | |'}
+
+## Thay đổi
+
+**Báo trước (ngày):** ${String(g('hd.bt')).trim()}
+**Báo qua:** ${cell(g('hd.kenh'))}
+**Ai duyệt thay đổi:** ${P(g('hd.duyet'))}
+
+## Bên dùng
+
+| Bên dùng | Dùng vào việc gì | Người nhận thông báo |
+| --- | --- | --- |
+${BEN.map(([b,n])=>`| ${n} | ${cell(g(`hd.ben.${b}.v`))} | ${cell(P(g(`hd.ben.${b}.n`)))} |`).join('\n')}
+`;
+}
+function total(){return RUBRIC.reduce((a,_,i)=>a+(+g('rb.'+i)||0),0);}
+function mdLab(){
+  return `# Lab 3 · Catalog và lineage cho CaseCo
+
+> Ví dụ hư cấu ở CaseCo. Ghi chép của nhóm trong giờ lab, xuất từ trang lab-ngay-3.html.
+
+**Nhóm:** ${g('nhom')}
+**Ngày:** ${g('ngay')}
+
+## Phân công
+
+| Mảng | Người làm |
+| --- | --- |
+| Nghiệp vụ: thuật ngữ, catalog, golden record | ${cell(g('pc.nv'))} |
+| Kỹ thuật: chạy pipeline, lineage tự động, tìm lỗi | ${cell(g('pc.kt'))} |
+
+## Câu hỏi kỹ thuật
+
+1. Kênh nào có một tuần giảm khoảng 18%? Có mấy kênh như vậy?
+   - ${cell(g('kt.1'))}
+2. Nếu \`thanh_toan\` đổi, những bảng nào phía sau bị ảnh hưởng?
+   - ${cell(g('kt.2'))}
+3. Mức giảm nào là lỗi dữ liệu, mức nào là dao động thật? Bằng chứng:
+   - ${cell(g('kt.3'))}
+4. Ba định nghĩa “chuyến hoàn thành” cho ba con số nào?
+   - ${cell(g('kt.4'))}
+
+## Phiếu chấm của quan sát viên
+
+| Tiêu chí | Điểm | Ghi chú |
+| --- | --- | --- |
+${RUBRIC.map((r,i)=>`| ${r[0]} | ${g('rb.'+i)} | ${cell(g('rb.'+i+'.note'))} |`).join('\n')}
+| Tổng | ${total()}/10 | |
+`;
+}
 const EXPORTS=[
- ['prio','ngay-03/bang-diem-uu-tien.csv',csvPrio,'Bảng điểm ưu tiên','text/csv'],
- ['cat','ngay-03/catalog.yaml',yamlCat,'Catalog','text/yaml'],
- ['gl','ngay-03/glossary.csv',csvGl,'Glossary','text/csv'],
- ['sql','ngay-03/do-phu.sql',sqlOut,'SQL độ phủ','text/plain'],
- ['lab','ngay-03/lab-catalog.md',mdLab,'Ngưỡng, ba bảng cần bàn, baseline, peer review','text/markdown']
+ ['tn',()=>'capstone/thuat-ngu.md',mdThuatNgu,'Thuật ngữ (thay cả file)'],
+ ['cat',()=>'capstone/catalog/README.md',mdCatalog,'Catalog (thay cả file)'],
+ ['lin',()=>'capstone/catalog/lineage-doanh-thu-theo-kenh.md',mdLineage,'Lineage và phân tích tác động'],
+ ['gr',()=>'capstone/catalog/golden-record-tai-xe.md',mdGolden,'Golden record tài xế'],
+ ['hd',()=>'capstone/catalog/hop-dong-chuyen-di.md',mdHopDong,'Data contract bảng chuyến đi'],
+ ['lab',()=>'ngay-03/lab-catalog.md',mdLab,'Phân công, câu hỏi kỹ thuật, phiếu chấm']
 ];
-$('#exports').innerHTML=EXPORTS.map(([id,path,,title])=>`<div class="exp"><h3>${esc(title)}</h3><span class="path">${esc(path)}</span><pre class="md" id="md-${id}"></pre><div class="row noprint"><button class="btn sm pri" type="button" data-dl="${id}">Tải ${esc(path.split('/').pop())}</button><button class="btn sm" type="button" data-copy="${id}">Chép nội dung</button><span class="note" id="msg-${id}"></span></div></div>`).join('')+`<div class="checks" id="ck-xuat"></div>`;
-
-/* ---------------- gắn dữ liệu ---------------- */
-function bind(root){(root||document).querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;
-  if(el.type==='checkbox')el.checked=!!S[k];else if(el.type==='radio')el.checked=(S[k]===el.value);else el.value=g(k);});}
-document.addEventListener('input',e=>{const el=e.target;if(!el.dataset)return;
-  if(el.dataset.g){const [i,k]=el.dataset.g.split(/\.(.+)/);S.gl[+i][k]=el.value;
-    if(k==='term')$('#gt-'+i).textContent=el.value||'(chưa đặt tên)';if(k==='status'||k==='source_report')$('#gs-'+i).textContent=S.gl[+i].status+' · '+(S.gl[+i].source_report||'');
-    save();refresh();return;}
-  if(!el.dataset.k)return;const k=el.dataset.k;
-  if(el.type==='checkbox')S[k]=el.checked;else if(el.type==='radio'){if(el.checked)S[k]=el.value;}else S[k]=el.value;
-  save();refresh();});
-document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('select'))refresh();});
+$('#exports').innerHTML=EXPORTS.map(([id,,,title])=>`<div class="exp"><h3>${esc(title)}</h3><span class="path" id="path-${id}"></span><pre class="md" id="md-${id}"></pre><div class="row noprint"><button class="btn sm pri" type="button" data-copy="${id}">Chép Markdown</button><button class="btn sm" type="button" data-dl="${id}">Tải file .md</button><span class="note" id="msg-${id}"></span></div></div>`).join('');
 
 /* ---------------- làm mới ---------------- */
-function render(id,list){$(id).innerHTML=list.map(c=>`<div class="ck ${c.lv}"><b>${c.lv==='loi'?'LỖI':c.lv==='canh'?'LƯU Ý':'ĐẠT'}</b><span>${esc(c.msg)}</span></div>`).join('');}
 function setStep(step,state){const a=$(`.steps a[data-step="${step}"]`);if(a){a.classList.toggle('ok',state==='ok');a.classList.toggle('bad',state==='bad');}}
-const hasLoi=l=>l.some(c=>c.lv==='loi');
+const st=list=>list.some(x=>x.lv==='loi')?'bad':(list.some(x=>x.lv==='dat')&&!list.some(x=>x.lv==='canh')?'ok':'');
 function refresh(){
-  const rk=ranking(),top=rk.slice(0,20).map(t=>t.n);
-  T.forEach(t=>{const r=rk.findIndex(x=>x.n===t.n);$('#tot-'+t.n).textContent=scored(t.n)?total(t.n):'';$('#rk-'+t.n).innerHTML=r>=0?`<span class="rk">${r+1}</span>`:'';$('#row-'+t.n).classList.toggle('top',top.includes(t.n));});
-  $('#top20').innerHTML=top.length?`<b style="font:600 13px var(--fb);align-self:center">Top 20 của nhóm:</b> `+top.map((n,i)=>`<span class="rk" title="hạng ${i+1}">${i+1}</span>${esc(n)}`).join(' · '):'';
-  buildEntries();fillTerms();
-  const cD=chkDiem(),cC=chkCatalog(),cG=chkGl(),cV=chkCov(),cP=chkPeer();
-  render('#ck-diem',cD);render('#ck-catalog',cC.out);render('#ck-glossary',cG);render('#ck-dophu',cV);render('#ck-peer',cP);
-  const a=after();COV.forEach(([k])=>{$('#after-'+k).textContent=a[k];});
-  setStep('diem',hasLoi(cD)?(rk.length?'bad':''):'ok');
-  setStep('catalog',hasLoi(cC.out)?(catSet().length?'bad':''):'ok');
-  setStep('glossary',hasLoi(cG)?'bad':'ok');
-  setStep('dophu',hasLoi(cV)?'':'ok');
-  setStep('peer',hasLoi(cP)?'':'ok');
-  const all=[cD,cC.out,cG,cV,cP],nb=all.filter(hasLoi).length;
-  setStep('xuat',nb?'':'ok');
-  render('#ck-xuat',[nb?ck('canh',`Còn ${nb}/5 mục có LỖI. Vẫn tải được để lưu nháp, nhưng lệnh tự kiểm sẽ báo Chưa đủ.`):ck('dat','Trang không còn LỖI. Tải năm tệp, lưu đè vào ngay-03/, điền charter và bảng mức trưởng thành, rồi chạy lệnh tự kiểm.')]);
-  EXPORTS.forEach(([id,,fn])=>{$('#md-'+id).textContent=fn();});
+  const ct=terms().map(t=>{const c=chkTerm(t);render('#ck-'+t,c);return c;});
+  const cc=chkCat(),cl=chkLin(),cg=chkGr(),ch=chkHd();
+  render('#ck-cat',cc);render('#ck-lin',cl);render('#ck-gr',cg);render('#ck-hd',ch);
+  DS.forEach(([id])=>{const s=$(`[data-k="cat.${id}.ow"]`);if(s)s.classList.toggle('bad',['de','hd'].includes(s.value));});
+  GR.forEach(([f])=>{const [v,s]=goldVal(f);$('#gold-'+f).textContent=v?`${v}`:'';});
+  drawGraph();
+  setStep('pc',has(g('pc.nv'))&&has(g('pc.kt'))?'ok':'');
+  setStep('tn',ct.some(c=>c.some(x=>x.lv==='loi'))?'bad':(ct.every(c=>c[0]&&c[0].lv==='dat')?'ok':''));
+  setStep('cat',st(cc));setStep('lin',st(cl));setStep('gr',st(cg));setStep('hd',st(ch));
+  setStep('nop',RUBRIC.every((_,i)=>g('rb.'+i)!=='')?'ok':'');
+  $('#total').textContent=total()+'/10';
+  EXPORTS.forEach(([id,path,md])=>{$('#path-'+id).textContent=path();$('#md-'+id).textContent=md();});
 }
 
 /* ---------------- nút ---------------- */
-$('#addTerm').addEventListener('click',()=>{const r={};DATA.GLF.forEach(k=>r[k]='');r.status='draft';r.updated_date=today;S.gl.push(r);save();buildGl();const d=$(`#glossary details[data-gi="${S.gl.length-1}"]`);if(d){d.open=true;d.scrollIntoView({block:'center'});}refresh();});
 document.addEventListener('click',async e=>{
-  const del=e.target.closest('[data-del]');
-  if(del){e.preventDefault();const i=+del.dataset.del;if(!confirm('Xóa dòng thuật ngữ này?'))return;S.gl.splice(i,1);save();buildGl();refresh();return;}
   const c=e.target.closest('[data-copy]'),d=e.target.closest('[data-dl]');
   if(c){const ex=EXPORTS.find(x=>x[0]===c.dataset.copy);const t=ex[2]();let ok=false;
     try{await navigator.clipboard.writeText(t);ok=true;}catch(err){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy');}catch(e2){}ta.remove();}
     $('#msg-'+ex[0]).textContent=ok?'Đã chép.':'Không chép được: bôi đen khối trên rồi chép tay.';}
-  if(d){const ex=EXPORTS.find(x=>x[0]===d.dataset.dl);const b=new Blob([ex[2]()],{type:ex[4]+';charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=ex[1].split('/').pop();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);$('#msg-'+ex[0]).textContent='Đã tải. Lưu đè vào '+ex[1]+'.';}
+  if(d){const ex=EXPORTS.find(x=>x[0]===d.dataset.dl);const b=new Blob([ex[2]()],{type:'text/markdown;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=ex[1]().split('/').pop();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
 });
 $('#clearAll').addEventListener('click',()=>{if(!confirm('Xóa toàn bộ nháp của nhóm trên trình duyệt này?'))return;S={};save();location.reload();});
 
@@ -744,14 +890,13 @@ let run=null,startAt=0,base=+g('t.el',0);
 function el(){return base+(run?(Date.now()-startAt)/1000:0);}
 function tick(){const e=Math.min(el(),TOTAL);let acc=0,ph='Hết giờ',left=0;
   for(const [n,m] of PHASES){if(e<acc+m*60){ph=n;left=acc+m*60-e;break;}acc+=m*60;}
-  $('#clock').textContent=fmt(TOTAL-e);$('#phase').textContent=e>=TOTAL?'Hết 120 phút: tải tệp và nộp bài':`${ph} · còn ${fmt(left)}`;
+  $('#clock').textContent=fmt(TOTAL-e);$('#phase').textContent=e>=TOTAL?'Hết 50 phút':`${ph} · còn ${fmt(left)}`;
   $('#tfill').style.width=(100*e/TOTAL)+'%';if(e>=TOTAL&&run){stop();}}
 function stop(){base=el();clearInterval(run);run=null;S['t.el']=base;save();$('#tStart').textContent='Tiếp tục';}
 $('#tStart').addEventListener('click',()=>{if(run){stop();}else{startAt=Date.now();run=setInterval(tick,500);$('#tStart').textContent='Tạm dừng';}tick();});
 $('#tReset').addEventListener('click',()=>{if(run){clearInterval(run);run=null;}base=0;S['t.el']=0;save();$('#tStart').textContent='Bắt đầu';tick();});
 tick();
-
-bind();buildGl();save();refresh();
+refresh();
 })();
 
 </script>

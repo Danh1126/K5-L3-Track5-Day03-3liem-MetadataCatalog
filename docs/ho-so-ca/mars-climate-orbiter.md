@@ -15,13 +15,13 @@
 
 | Câu hỏi | Ở Mars Climate Orbiter | Ở CaseCo |
 |---|---|---|
-| Định nghĩa nằm ở đâu? | Trong một tài liệu đặc tả, không đi kèm tệp dữ liệu | Trong đầu người viết báo cáo BC01 và BC02 |
-| Đơn vị / phạm vi có ghi cạnh con số không? | Không | `fare_vnd` có đơn vị trong tên cột, nhưng "doanh thu" có trừ hoàn tiền hay không thì không ghi ở đâu |
-| Ai là owner của định nghĩa? | Không rõ giữa hai đội | Chưa có (glossary.csv để trống owner_role) |
-| Có ai kiểm tra khớp định nghĩa ở ranh giới không? | Không có bước kiểm | Peer review hôm nay là bước kiểm đó |
+| Định nghĩa nằm ở đâu? | Trong một tài liệu đặc tả, không đi kèm tệp dữ liệu | Ở ba phòng: Vận hành, Tài chính, Marketing, mỗi phòng một con số "chuyến hoàn thành" |
+| Đơn vị / phạm vi có ghi cạnh con số không? | Không | `gia_cuoc_vnd` có đơn vị trong tên cột, nhưng hợp đồng `chuyen_di` chưa ghi giá cước đã gồm gì, chưa gồm gì |
+| Ai là owner của định nghĩa? | Không rõ giữa hai đội | Chưa có (`capstone/thuat-ngu.md` để trống cột người duyệt) |
+| Có ai kiểm tra khớp định nghĩa ở ranh giới không? | Không có bước kiểm | Hợp đồng dữ liệu (handout 06) là bước kiểm đó |
 
 ## Câu hỏi trên lớp
 
 1. Nếu tệp `SM_FORCES` có một dòng metadata "đơn vị: lbf·s, owner: …", sự cố có tránh được không? Đủ chưa, hay còn cần gì nữa?
 2. Viết lại mục glossary cho trường "xung lực" theo định dạng [handout 03](../handouts/03-dinh-dang-glossary.md). Trường nào trong định dạng chặn đúng lỗi này?
-3. Ở CaseCo, chỉ ra một cặp báo cáo đang làm đúng điều Mars Climate Orbiter đã làm: cùng tên, khác đơn vị hoặc khác phạm vi.
+3. Ở CaseCo, ba phòng cùng gọi một con số là "chuyến hoàn thành". Điều đó giống Mars Climate Orbiter ở điểm nào, khác ở điểm nào?
