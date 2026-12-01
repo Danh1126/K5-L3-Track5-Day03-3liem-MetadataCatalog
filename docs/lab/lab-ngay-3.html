@@ -686,7 +686,7 @@ ${rows.join('\n')}
 function mdCatalog(){
   const nguon={su_kien_ung_dung:'Ứng dụng đặt xe',chuyen_di:'Ứng dụng đặt xe',thanh_toan:'Hệ thống thanh toán',stg_chuyen_di:'du-lieu/sql/01_stg_chuyen_di.sql',stg_thanh_toan:'du-lieu/sql/02_stg_thanh_toan.sql',doanh_thu_theo_kenh:'du-lieu/sql/03_doanh_thu_theo_kenh.sql',dashboard_doanh_thu:'du-lieu/sql/04_dashboard_doanh_thu.sql',phan_bo_ngan_sach:'du-lieu/sql/05_phan_bo_ngan_sach.sql'};
   const rows=DS.map(([id])=>`| ${id} | ${cell(g(`cat.${id}.mt`))} | ${cell(P(g(`cat.${id}.ow`)))} | ${cell(P(g(`cat.${id}.st`)))} | ${cell(P(g(`cat.${id}.cu`)))} | ${g(`cat.${id}.pd`)} | ${cell(g(`cat.${id}.cde`))} | ${nguon[id]} |`);
-  ['tai_xe_ung_dung|Ứng dụng tài xế','tai_xe_ho_so|Nhóm Quản lý tài xế','tai_xe_thanh_toan|Hệ thống thanh toán'].forEach(x=>{const [id,n]=x.split('|');rows.push(`| ${id} | | ${cell(P(g('gr.owner')))} | ${cell(P(g('gr.steward')))} | | Có | | ${n} |`);});
+  [['tai_xe_ung_dung','Hồ sơ tài xế do tài xế tự khai trên ứng dụng; có bản ghi trùng mã `-B`','Ứng dụng tài xế'],['tai_xe_ho_so','Hồ sơ tài xế đã đối chiếu giấy tờ','Nhóm Quản lý tài xế'],['tai_xe_thanh_toan','Thông tin nhận tiền của tài xế trong hệ thống thanh toán','Hệ thống thanh toán']].forEach(([id,mt,n])=>{rows.push(`| ${id} | ${mt} | ${cell(P(g('gr.owner')))} | ${cell(P(g('gr.steward')))} | Data Engineering | Có | | ${n} |`);});
   return `# Catalog dữ liệu CaseCo
 
 > Ví dụ hư cấu ở CaseCo. Owner của file này: steward dữ liệu. Bắt đầu ở Lab 3 (Ngày 3), cập nhật suốt khóa.
@@ -711,7 +711,7 @@ function order(){const ed=selEdges();const ns=[...new Set(ed.flatMap(e=>[e[1],e[
 function mdLineage(){
   const ed=selEdges().slice().sort((a,b)=>NODES[a[1]][0]-NODES[b[1]][0]||NODES[a[1]][1]-NODES[b[1]][1]);const bao=PEOPLE.filter(([id])=>S['lin.bao.'+id]).map(([,n])=>n).join('; ');
   const ns=order();
-  const rows=ns.map((n,i)=>{const chg=!!S['lin.chg.'+n];return `| ${i+1} | ${n} | ${chg?cell(g('lin.bd')):''} | ${chg?'Có':'Không'} | ${chg?cell(bao):''} |`;});
+  const rows=ns.map((n,i)=>{const chg=!!S['lin.chg.'+n];return `| ${i+1} | ${n} | ${chg?cell(g('lin.bd')):'Chuyển tiếp, không làm đổi con số'} | ${chg?'Có':'Không'} | ${chg?cell(bao):'Không áp dụng'} |`;});
   const imp=downstream(g('lin.src'));
   return `# Lineage · Doanh thu theo kênh
 
@@ -736,7 +736,7 @@ Người phải được báo trước: ${bao||'(chưa chọn)'}.
 
 ## Kết quả của mảng kỹ thuật
 
-${cell(g('kt.3'))||'-'}
+- ${cell(g('kt.3'))||''}
 
 ## So với lineage tự động
 

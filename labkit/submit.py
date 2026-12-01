@@ -1,6 +1,7 @@
 """Kiểm tra hình thức bài Lab Ngày 3 trước khi đẩy lên fork và nộp link.
 
-    python3 -m labkit            # kiểm tra repo ở thư mục hiện tại
+    python3 -m labkit            # mốc cuối buổi, repo ở thư mục hiện tại
+    python3 -m labkit --ngay-4   # mốc trước buổi Ngày 4
     python3 -m labkit ĐƯỜNG_DẪN  # kiểm tra repo khác
 
 Chỉ kiểm tra hình thức và các quy tắc đã ghi trong từng file (owner là chức danh, người duyệt
@@ -21,7 +22,9 @@ CONTRACT = "capstone/catalog/hop-dong-chuyen-di.md"
 LAB = "ngay-03/lab-catalog.md"
 CHARTER = "capstone/van-hanh/charter-v0.md"
 MATURITY = "capstone/van-hanh/muc-truong-thanh.md"
-REQUIRED = (THUAT_NGU, CATALOG, LINEAGE, LINEAGE_AUTO, GOLDEN, CONTRACT, LAB, CHARTER, MATURITY)
+#: Mốc cuối buổi: sáu file trang lab xuất ra. Mốc Ngày 4 thêm lineage tự động, charter, bảng trưởng thành.
+REQUIRED_LAB = (THUAT_NGU, CATALOG, LINEAGE, GOLDEN, CONTRACT, LAB)
+REQUIRED = REQUIRED_LAB + (LINEAGE_AUTO, CHARTER, MATURITY)
 
 #: Mười một bộ dữ liệu có sẵn trong catalog mẫu; nhóm được thêm dòng, không được bỏ dòng.
 DATASETS = ("su_kien_ung_dung", "chuyen_di", "thanh_toan", "stg_chuyen_di", "stg_thanh_toan",
@@ -155,7 +158,7 @@ def _check_catalog(text: str, warn: list[str]) -> tuple[bool, set[str]]:
     return ok, set(by_name)
 
 
-def _check_terms(text: str, warn: list[str]) -> bool:
+def _check_terms(text: str, warn: list[str], ngay4: bool = False) -> bool:
     ok = True
     rows = [r for r in _table_with(text, "Thuật ngữ") if not _blank(r.get("Thuật ngữ", ""))]
     need = ("Định nghĩa", "Sự kiện", "Khoảng thời gian", "Hệ thống nguồn", "Steward", "Người duyệt")
@@ -171,8 +174,9 @@ def _check_terms(text: str, warn: list[str]) -> bool:
             ok = False
         if r.get("Định nghĩa", "").startswith(AI_TAG):
             warn.append(f"thuật ngữ '{term}' còn '{AI_TAG}': chưa tính là định nghĩa đã duyệt")
-    if len(rows) < MIN_TERMS_LAB:
-        print(f"  [THIẾU] {THUAT_NGU}: cần ít nhất {MIN_TERMS_LAB} thuật ngữ (đang có {len(rows)})")
+    need_n = MIN_TERMS_DAY4 if ngay4 else MIN_TERMS_LAB
+    if len(rows) < need_n:
+        print(f"  [THIẾU] {THUAT_NGU}: cần ít nhất {need_n} thuật ngữ (đang có {len(rows)})")
         ok = False
     elif len(rows) < MIN_TERMS_DAY4:
         warn.append(f"{THUAT_NGU} có {len(rows)} thuật ngữ; trước Ngày 4 cần ít nhất {MIN_TERMS_DAY4}")
@@ -341,11 +345,13 @@ def _check_maturity(text: str, root: Path) -> bool:
     return ok
 
 
-def check_submission(root: str | Path = ".") -> bool:
+def check_submission(root: str | Path = ".", ngay4: bool = False) -> bool:
     """Kiểm tra bài Ngày 3 trước khi đẩy lên fork và nộp link.
 
     Args:
         root: gốc repo của nhóm.
+        ngay4: kiểm theo mốc trước buổi Ngày 4 (≥10 thuật ngữ, lineage tự động và một khác biệt,
+            charter, bảng trưởng thành). Mặc định là mốc cuối buổi.
 
     Returns:
         True nếu sẵn sàng nộp.
@@ -353,7 +359,8 @@ def check_submission(root: str | Path = ".") -> bool:
     root = Path(root).resolve()
     ok, warn = True, []
     text: dict[str, str] = {}
-    for rel in REQUIRED:
+    print(f"Mốc {'trước buổi Ngày 4' if ngay4 else 'cuối buổi'}")
+    for rel in REQUIRED if ngay4 else REQUIRED_LAB:
         p = root / rel
         print(f"  [{'OK' if p.is_file() else 'THIẾU'}] {rel}")
         ok &= p.is_file()
@@ -370,7 +377,7 @@ def check_submission(root: str | Path = ".") -> bool:
         good, known = _check_catalog(text[CATALOG], warn)
         ok &= good
     checks = [
-        (THUAT_NGU, lambda t: _check_terms(t, warn)),
+        (THUAT_NGU, lambda t: _check_terms(t, warn, ngay4)),
         (LINEAGE, lambda t: _check_lineage(t, known)),
         (LINEAGE_AUTO, lambda t: _check_lineage_auto(t, known, text.get(LINEAGE, ""))),
         (GOLDEN, _check_golden),
@@ -386,10 +393,14 @@ def check_submission(root: str | Path = ".") -> bool:
     for w in warn:
         print(f"  [CẢNH BÁO] {w}")
     print("Sẵn sàng nộp" if ok else "Chưa đủ: bổ sung rồi chạy lại")
+    if ok and not ngay4:
+        print("Trước buổi Ngày 4, chạy lại với --ngay-4")
     return bool(ok)
 
 
 if __name__ == "__main__":
     import sys
 
-    sys.exit(0 if check_submission(sys.argv[1] if len(sys.argv) > 1 else ".") else 1)
+    from labkit.__main__ import main
+
+    sys.exit(main())
