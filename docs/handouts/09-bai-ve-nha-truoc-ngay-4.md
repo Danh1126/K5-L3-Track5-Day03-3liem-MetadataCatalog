@@ -9,7 +9,7 @@ Ngày 3 trả lời "con số nghĩa là gì, từ đâu ra, của ai". Ngày 4 
 - `capstone/catalog/README.md` đủ 11 dòng: owner là chức danh nghiệp vụ, cột dữ liệu cá nhân ghi Có hoặc Không.
 - `capstone/thuat-ngu.md` ít nhất 10 thuật ngữ, mỗi thuật ngữ có sự kiện, khoảng thời gian, hệ thống nguồn, steward, người duyệt.
 - Chạy `python3 scripts/lineage.py --ghi` và ghi ít nhất một khác biệt giữa lineage tự động và lineage vẽ tay, kèm lý do ([handout 04](04-catalog-va-lineage.md)).
-- Nếu cuối buổi nhóm dưới 6 điểm Lab 3: sửa theo góp ý trên cùng fork.
+- Nếu cuối buổi nhóm dưới 60 điểm Lab 3: sửa theo góp ý trên cùng fork.
 
 Chạy `python3 -m labkit` trước khi đẩy.
 

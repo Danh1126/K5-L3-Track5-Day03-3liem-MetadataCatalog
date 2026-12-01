@@ -89,7 +89,7 @@ Xem thêm [quy định khi làm bài](RULES.md).
 
 ## Chấm điểm
 
-- **Lab 3 (nhóm, 10 điểm):** 5 tiêu chí, mỗi tiêu chí 0/1/2. Dưới 6 điểm thì sửa trên fork trước buổi sau.
+- **Lab 3 (nhóm, 100 điểm):** 5 tiêu chí, mỗi tiêu chí 20 điểm (chấm 0, 10 hoặc 20). Dưới 60 điểm thì sửa trên fork trước buổi sau.
 - **Phiếu ra lớp (cá nhân, trên giấy):** có chấm.
 - **Trước buổi Ngày 4 (nhóm):** catalog đủ 11 dòng, ít nhất 10 thuật ngữ, lineage tự động và một khác biệt so với bản vẽ tay; kiểm tra tự động.
 - **Bài viết cá nhân (LMS):** tối đa 500 chữ và một hình lineage; định nghĩa 25% · lineage 30% · owner và cam kết 25% · liên hệ ca học 20%.

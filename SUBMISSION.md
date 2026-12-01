@@ -6,7 +6,7 @@ Mỗi nhóm làm bài trên **một fork chung** của [repo đề bài](https:/
 
 | Mốc | Nộp gì | Chấm |
 |---|---|---|
-| **Cuối buổi** | Sáu file của Lab 3 (bảng dưới) và ba file kiểm tra nhanh | 10 điểm theo [phiếu chấm Lab 3](RUBRIC.md#lab-3--catalog-và-lineage-cho-caseco-nhóm--10-điểm); dưới 6 thì sửa trên fork trước buổi sau |
+| **Cuối buổi** | Sáu file của Lab 3 (bảng dưới) và ba file kiểm tra nhanh | 100 điểm theo [phiếu chấm Lab 3](RUBRIC.md#lab-3--catalog-và-lineage-cho-caseco-nhóm--10-điểm); dưới 6 thì sửa trên fork trước buổi sau |
 | **Trước buổi Ngày 4** | Catalog đủ 11 dòng, ít nhất 10 thuật ngữ, `lineage-tu-dong.md` và một khác biệt so với bản vẽ tay | [Kiểm tra tự động](RUBRIC.md#bài-nhóm-trước-buổi-ngày-4-kiểm-tra-tự-động) |
 
 1. Một người trong nhóm bấm **Fork** trên GitHub rồi thêm các thành viên còn lại làm collaborator của fork (Settings → Collaborators). Đặt tên fork theo mẫu `K5-L3-Track5-DAY03-TenNhom-MetadataCatalog`, ví dụ `K5-L3-Track5-DAY03-NhomSaoMai-MetadataCatalog`. Tên nhóm viết liền, không dấu, không khoảng trắng. [Quy ước chung về repo và bài nộp](https://docs.google.com/document/d/1B8_fm3z2rF3puF3ehDucY5ZThoDqWEu2QV7tPaaq13g/edit).

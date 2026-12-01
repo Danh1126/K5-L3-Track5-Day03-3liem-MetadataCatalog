@@ -1,6 +1,6 @@
 # Rubric · Track 5 · Ngày 3
 
-Bốn phần được chấm: **Lab 3 theo nhóm (10 điểm)**, **phiếu ra lớp cá nhân (trên giấy)**, **bài nhóm trước Ngày 4 (kiểm tra tự động)** và **bài viết cá nhân trước Ngày 4**. Ba file kiểm tra nhanh `ngay-03/ca-*.md` không chấm điểm. Phần tự chấm trên [trang lab](docs/lab/lab-ngay-3.html) để nhóm tự kiểm; điểm chính thức theo trang này.
+Bốn phần được chấm: **Lab 3 theo nhóm (100 điểm)**, **phiếu ra lớp cá nhân (trên giấy)**, **bài nhóm trước Ngày 4 (kiểm tra tự động)** và **bài viết cá nhân trước Ngày 4**. Ba file kiểm tra nhanh `ngay-03/ca-*.md` không chấm điểm. Phần tự chấm trên [trang lab](docs/lab/lab-ngay-3.html) để nhóm tự kiểm; điểm chính thức theo trang này.
 
 ## Ba lỗi bị trừ ở mọi bài
 
@@ -8,11 +8,11 @@ Bốn phần được chấm: **Lab 3 theo nhóm (10 điểm)**, **phiếu ra l�
 2. **Định nghĩa không có khoảng thời gian.** "Chuyến hoàn thành" phải nói tính theo mốc nào (lúc đặt, lúc trả khách, lúc thanh toán) và trong khoảng nào.
 3. **Ngưỡng chất lượng trong hợp đồng không phải con số.** "Đảm bảo đầy đủ", "kịp thời" không kiểm tra được.
 
-## Lab 3 · Catalog và lineage cho CaseCo (nhóm · 10 điểm)
+## Lab 3 · Catalog và lineage cho CaseCo (nhóm · 100 điểm)
 
-5 tiêu chí, mỗi tiêu chí 0/1/2. Chấm trên sáu file của Lab 3 trên nhánh `main` của fork nhóm. **Dưới 6 điểm:** nhóm sửa trên fork trước buổi sau.
+5 tiêu chí, mỗi tiêu chí 20 điểm, chấm một trong ba mức 0, 10 hoặc 20. Chấm trên sáu file của Lab 3 trên nhánh `main` của fork nhóm. **Dưới 60 điểm:** nhóm sửa trên fork trước buổi sau.
 
-| Tiêu chí | 2 điểm | 1 điểm | 0 điểm |
+| Tiêu chí (20 điểm) | 20 điểm | 10 điểm | 0 điểm |
 |---|---|---|---|
 | Thuật ngữ đủ ba thành phần | Cả hai thuật ngữ ("Chuyến hoàn thành", "Doanh thu theo kênh") có sự kiện, khoảng thời gian và hệ thống nguồn | Một thuật ngữ đủ, hoặc cả hai thiếu một thành phần | Định nghĩa chung chung, không có thành phần nào kiểm được |
 | Người duyệt đúng tầng | Thuật ngữ dùng chung nhiều khối do **một chức danh** ở đúng tầng ký, không ghi "hội đồng" | Có người duyệt nhưng sai tầng (quá thấp so với phạm vi dùng) | Không có người duyệt, hoặc ghi "hội đồng", "ban lãnh đạo" |

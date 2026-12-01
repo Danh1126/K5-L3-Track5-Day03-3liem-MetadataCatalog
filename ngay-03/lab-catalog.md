@@ -32,4 +32,4 @@
 | Catalog có owner nghiệp vụ | | |
 | Lineage và lỗi | | |
 | Hợp đồng kiểm tra được | | |
-| Tổng | 0/10 | |
+| Tổng | 0/100 | |

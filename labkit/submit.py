@@ -297,16 +297,16 @@ def _check_lab(text: str, warn: list[str]) -> bool:
     total, filled = 0, True
     for c in SCORE_CRITERIA:
         s = scores.get(c, "")
-        if s not in ("0", "1", "2"):
-            print(f"  [THIẾU] {LAB}: phiếu chấm '{c}' cần điểm 0, 1 hoặc 2 (do nhóm quan sát chấm)")
+        if s not in ("0", "10", "20"):
+            print(f"  [THIẾU] {LAB}: phiếu chấm '{c}' cần điểm 0, 10 hoặc 20 (do nhóm quan sát chấm)")
             filled = False
         else:
             total += int(s)
-    if filled and not re.fullmatch(rf"{total}\s*/\s*10", scores.get("Tổng", "")):
-        print(f"  [LỖI] {LAB}: dòng Tổng phải là {total}/10")
+    if filled and not re.fullmatch(rf"{total}\s*/\s*100", scores.get("Tổng", "")):
+        print(f"  [LỖI] {LAB}: dòng Tổng phải là {total}/100")
         filled = False
-    if filled and total < 6:
-        warn.append(f"phiếu chấm quan sát viên {total}/10 (dưới 6): sửa theo ghi chú rồi nhờ chấm lại")
+    if filled and total < 60:
+        warn.append(f"phiếu chấm quan sát viên {total}/100 (dưới 60): sửa theo ghi chú rồi nhờ chấm lại")
     return ok and filled
 
 

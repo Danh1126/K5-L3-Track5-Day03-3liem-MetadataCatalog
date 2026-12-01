@@ -396,10 +396,10 @@ python3 scripts/lineage.py --tac-dong thanh_toan</pre>
 
 <!-- rubric -->
 <section class="s" id="s6b">
-  <div class="shead"><div class="snum">✓</div><div><h2>Phiếu chấm của quan sát viên</h2><p class="sub">Mỗi tiêu chí 0, 1 hoặc 2 điểm. Giảng viên chữa ở 8 phút cuối.</p><span class="tag">42–50′ · chữa</span></div></div>
+  <div class="shead"><div class="snum">✓</div><div><h2>Phiếu chấm của quan sát viên</h2><p class="sub">Mỗi tiêu chí 20 điểm, chấm 0, 10 hoặc 20; tổng 100. Giảng viên chữa ở 8 phút cuối.</p><span class="tag">42–50′ · chữa</span></div></div>
   <div class="sbody">
     <div class="tscroll"><table class="cat" id="rubric"><thead><tr><th>Tiêu chí</th><th>Đạt khi</th><th>Điểm</th><th>Ghi chú</th></tr></thead><tbody></tbody></table></div>
-    <p class="score">Tổng: <b id="total">0/10</b></p>
+    <p class="score">Tổng: <b id="total">0/100</b></p>
   </div>
 </section>
 
@@ -539,7 +539,7 @@ $('#qr').innerHTML=`<thead><tr><th>Quy tắc</th><th>Ngưỡng</th><th>Đo bằn
 $('#ben').innerHTML=`<thead><tr><th>Bên dùng</th><th>Dùng vào việc gì</th><th>Người nhận thông báo</th></tr></thead><tbody>`+
  BEN.map(([b,n])=>`<tr><td><b>${esc(n)}</b></td><td><input type="text" data-k="hd.ben.${b}.v"></td><td><select data-k="hd.ben.${b}.n"><option value=""></option>${pplOpts}</select></td></tr>`).join('')+'</tbody>';
 $$('select.ppl').forEach(s=>s.innerHTML='<option value="">Chọn…</option>'+pplOpts);
-$('#rubric tbody').innerHTML=RUBRIC.map((r,i)=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td><select data-k="rb.${i}"><option value="">–</option><option>0</option><option>1</option><option>2</option></select></td><td><input type="text" data-k="rb.${i}.note"></td></tr>`).join('');
+$('#rubric tbody').innerHTML=RUBRIC.map((r,i)=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td><select data-k="rb.${i}"><option value="">–</option><option>0</option><option>10</option><option>20</option></select></td><td><input type="text" data-k="rb.${i}.note"></td></tr>`).join('');
 
 /* ---------------- gắn dữ liệu ---------------- */
 function bind(root){
@@ -842,7 +842,7 @@ function mdLab(){
 | Tiêu chí | Điểm | Ghi chú |
 | --- | --- | --- |
 ${RUBRIC.map((r,i)=>`| ${r[0]} | ${g('rb.'+i)} | ${cell(g('rb.'+i+'.note'))} |`).join('\n')}
-| Tổng | ${total()}/10 | |
+| Tổng | ${total()}/100 | |
 `;
 }
 const EXPORTS=[
@@ -869,7 +869,7 @@ function refresh(){
   setStep('tn',ct.some(c=>c.some(x=>x.lv==='loi'))?'bad':(ct.every(c=>c[0]&&c[0].lv==='dat')?'ok':''));
   setStep('cat',st(cc));setStep('lin',st(cl));setStep('gr',st(cg));setStep('hd',st(ch));
   setStep('nop',RUBRIC.every((_,i)=>g('rb.'+i)!=='')?'ok':'');
-  $('#total').textContent=total()+'/10';
+  $('#total').textContent=total()+'/100';
   EXPORTS.forEach(([id,path,md])=>{$('#path-'+id).textContent=path();$('#md-'+id).textContent=md();});
 }
 
