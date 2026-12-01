@@ -23,7 +23,7 @@ Bốn phần được chấm: **Lab 3 theo nhóm (100 điểm)**, **phiếu ra l
 Quan sát viên ghi điểm vào mục "Phiếu chấm của quan sát viên" trong `ngay-03/lab-catalog.md`; giảng viên rà lại khi chấm.
 
 > [!NOTE]
-> `python3 -m labkit` chỉ soát hình thức: đủ file, không còn chỗ trống, owner không phải custodian, cột dữ liệu cá nhân ghi Có hoặc Không, lineage dùng tên bộ dữ liệu có thật. Giảng viên đánh giá owner, định nghĩa và bằng chứng theo bảng trên. Dùng [checklist nộp bài](SUBMISSION.md#kiểm-tra-trước-khi-nộp) để đối chiếu kết quả checker với yêu cầu của từng mốc.
+> `python3 -m labkit` (cuối buổi) và `python3 -m labkit --ngay-4` (trước Ngày 4) chỉ soát hình thức: đủ file, không còn chỗ trống, owner không phải custodian, cột dữ liệu cá nhân ghi Có hoặc Không, lineage dùng tên bộ dữ liệu có thật. Giảng viên đánh giá owner, định nghĩa và bằng chứng theo bảng trên. Xem [checklist nộp bài](SUBMISSION.md#kiểm-tra-trước-khi-nộp) của từng mốc.
 
 ## Phiếu ra lớp (cá nhân · trên giấy · có chấm)
 

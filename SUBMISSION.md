@@ -13,7 +13,7 @@ Các mốc dưới đây theo lịch lớp, giờ Việt Nam (UTC+7).
 
 1. Một người trong nhóm bấm **Fork** trên GitHub rồi thêm các thành viên còn lại làm collaborator của fork (Settings → Collaborators). Đặt tên fork theo mẫu `K5-L3-Track5-DAY03-TenNhom-MetadataCatalog`, ví dụ `K5-L3-Track5-DAY03-NhomSaoMai-MetadataCatalog`. Tên nhóm viết liền, không dấu, không khoảng trắng. [Quy ước chung về repo và bài nộp](https://docs.google.com/document/d/1B8_fm3z2rF3puF3ehDucY5ZThoDqWEu2QV7tPaaq13g/edit).
 2. Clone **fork của nhóm** về máy và chạy `python3 check_setup.py` (chỉ cần Python 3.9 trở lên, không cài thư viện).
-3. Mảng nghiệp vụ mở `docs/lab/lab-ngay-3.html` bằng trình duyệt, điền và tải sáu tệp Markdown. Lưu vào đúng đường dẫn trong bảng, sau đó bổ sung những ô trang lab chưa xuất được. Mảng kỹ thuật chạy `python3 scripts/chay_pipeline.py` và `python3 scripts/lineage.py --ghi`.
+3. Mảng nghiệp vụ mở `docs/lab/lab-ngay-3.html` bằng trình duyệt, điền và tải sáu tệp Markdown. Lưu vào đúng đường dẫn trong bảng, sau đó đọc lại nội dung trước khi commit. Mảng kỹ thuật chạy `python3 scripts/chay_pipeline.py` và `python3 scripts/lineage.py --ghi`.
 4. Điền [mẫu phân công](TEAM.md), chỉ dùng tên GitHub.
 5. Làm theo [checklist đúng mốc](#kiểm-tra-trước-khi-nộp). Commit và đẩy lên nhánh `main` của fork, rồi mở fork trên GitHub để kiểm tra đủ tệp và đúng nội dung mới nhất.
 
@@ -35,20 +35,24 @@ Các mốc dưới đây theo lịch lớp, giờ Việt Nam (UTC+7).
 **Cuối buổi**
 
 - Kiểm đủ sáu tệp Lab 3 và ba bài kiểm tra nhanh. Glossary có ít nhất hai thuật ngữ.
-- Mở lại catalog vừa xuất và bổ sung mô tả của ba bảng `tai_xe_*`. Kiểm tra owner, steward, custodian, cột dữ liệu cá nhân và cột CDE.
-- Trong bản lineage vẽ tay, điền phép biến đổi cho từng bước và ghi ai cần được báo. Nếu một ô không áp dụng cho bước đó, ghi rõ “Không áp dụng”. Viết kết quả kỹ thuật thành ít nhất một gạch đầu dòng bắt đầu bằng `- `.
-- Chạy tự kiểm từ gốc repo. Checker hiện kiểm cả charter và bảng trưởng thành ở mốc này. Báo Lab Coach nếu các tệp đến hạn đã đủ mà lệnh vẫn báo thiếu phần của mốc sau.
-
-**Trước buổi Ngày 4**
-
-- Tự đếm ít nhất **10 thuật ngữ** và kiểm đủ **11 dòng catalog**. Checker hiện có thể in `Sẵn sàng nộp` kèm cảnh báo nếu mới có 2–9 thuật ngữ.
-- Chạy lại lineage tự động. Ghi ít nhất một khác biệt với bản vẽ tay và lý do. Kiểm lại mục Glossary & catalog của charter và bằng chứng cho dòng Metadata trong bảng trưởng thành.
+- Mở lại catalog vừa xuất, kiểm owner, steward, custodian, cột dữ liệu cá nhân, và điền cột CDE cho những bộ dữ liệu nhóm coi là trọng yếu.
+- Chạy tự kiểm từ gốc repo. Ở mốc này lệnh chỉ kiểm sáu tệp Lab 3:
 
 ```bash
 python3 -m labkit
 ```
 
-Trên Windows, bật UTF-8 theo [phần chuẩn bị](README.md#trước-buổi-học), rồi dùng `py -m labkit` hoặc `python -m labkit`. Lệnh tự kiểm giúp phát hiện lỗi hình thức. Giảng viên chấm nội dung theo [rubric](RUBRIC.md).
+**Trước buổi Ngày 4**
+
+- Glossary có ít nhất **10 thuật ngữ**, catalog đủ **11 dòng**.
+- Chạy lại lineage tự động. Ghi ít nhất một khác biệt với bản vẽ tay và lý do. Điền mục Glossary & catalog của charter và cập nhật dòng Metadata trong bảng trưởng thành theo bằng chứng.
+- Chạy tự kiểm ở mốc Ngày 4. Lệnh kiểm thêm lineage tự động, charter, bảng trưởng thành, và báo lỗi nếu chưa đủ 10 thuật ngữ:
+
+```bash
+python3 -m labkit --ngay-4
+```
+
+Trên Windows, bật UTF-8 theo [phần chuẩn bị](README.md#trước-buổi-học), rồi thay `python3` bằng `py` hoặc `python` (ví dụ `py -m labkit --ngay-4`). Lệnh tự kiểm giúp phát hiện lỗi hình thức. Giảng viên chấm nội dung theo [rubric](RUBRIC.md).
 
 Mỗi thành viên tự gửi **cùng link fork của nhóm** (dạng `https://github.com/<tên-github>/K5-L3-Track5-DAY03-TenNhom-MetadataCatalog`) từ tài khoản LMS của mình ở mục nộp bài do giảng viên hoặc Key Coach thông báo. Repo đề bài là công khai và fork của nhóm cũng hiển thị công khai. Dùng tên GitHub trong `TEAM.md` và chỉ đẩy nội dung của tình huống giả lập. Nếu lớp yêu cầu bài nộp riêng tư, hỏi Key Coach về cách nộp trước khi đưa bài lên GitHub. [Quyền hiển thị của fork](https://docs.github.com/en/pull-requests/reference/forks#visibility-of-forks). Commit đẩy sau mốc không được tính cho mốc đó, trừ khi giảng viên cho phép. [Quy ước nộp bài nhóm](https://docs.google.com/document/d/1B8_fm3z2rF3puF3ehDucY5ZThoDqWEu2QV7tPaaq13g/edit).
 

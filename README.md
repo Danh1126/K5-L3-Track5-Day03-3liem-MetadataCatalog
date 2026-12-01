@@ -109,7 +109,8 @@ Chi tiết: **[`RUBRIC.md`](RUBRIC.md)**.
 Nhóm làm trên **một fork chung** (tên theo mẫu `K5-L3-Track5-DAY03-TenNhom-MetadataCatalog`), đẩy lên nhánh `main` của fork, và mỗi thành viên nộp **link fork** trên LMS. Không mở pull request vào repo đề bài: repo đó là của chương trình. Trước khi đẩy, chạy:
 
 ```bash
-python3 -m labkit
+python3 -m labkit            # mốc cuối buổi
+python3 -m labkit --ngay-4   # mốc trước buổi Ngày 4
 ```
 
 Cuối buổi, nhóm kiểm sáu tệp Lab 3 và ba bài kiểm tra nhanh. Trước buổi Ngày 4, nhóm hoàn thiện catalog, glossary và đối chiếu lineage. Đọc kết quả tự kiểm cùng [checklist của từng mốc](SUBMISSION.md#kiểm-tra-trước-khi-nộp).
@@ -128,7 +129,7 @@ du-lieu/raw/         dữ liệu giả lập, sinh khi chạy pipeline (không �
 ngay-03/             lab-catalog.md và ba file kiểm tra nhanh
 capstone/            thuat-ngu.md, catalog/ (danh mục, lineage, golden record, hợp đồng), van-hanh/
 scripts/             chay_pipeline.py, lineage.py, tao_du_lieu.py
-labkit/              python3 -m labkit: tự kiểm bài trước khi nộp
+labkit/              python3 -m labkit [--ngay-4]: tự kiểm bài trước khi nộp
 ```
 
 <details>
