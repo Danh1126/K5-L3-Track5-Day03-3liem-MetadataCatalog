@@ -23,7 +23,7 @@ Bốn phần được chấm: **Lab 3 theo nhóm (100 điểm)**, **phiếu ra l
 Quan sát viên ghi điểm vào mục "Phiếu chấm của quan sát viên" trong `ngay-03/lab-catalog.md`; giảng viên rà lại khi chấm.
 
 > [!NOTE]
-> `python3 -m labkit` chỉ soát hình thức: đủ file, không còn chỗ trống, owner không phải custodian, cột dữ liệu cá nhân ghi Có hoặc Không, lineage dùng tên bộ dữ liệu có thật. Qua kiểm tra không có nghĩa là owner đúng hay định nghĩa đủ rõ; bài chưa qua kiểm tra thì chưa được chấm.
+> `python3 -m labkit` chỉ soát hình thức: đủ file, không còn chỗ trống, owner không phải custodian, cột dữ liệu cá nhân ghi Có hoặc Không, lineage dùng tên bộ dữ liệu có thật. Giảng viên đánh giá owner, định nghĩa và bằng chứng theo bảng trên. Dùng [checklist nộp bài](SUBMISSION.md#kiểm-tra-trước-khi-nộp) để đối chiếu kết quả checker với yêu cầu của từng mốc.
 
 ## Phiếu ra lớp (cá nhân · trên giấy · có chấm)
 
@@ -45,7 +45,7 @@ Hai câu, 5 phút cuối buổi, nộp giấy tại lớp, không nộp qua repo
 | Việc | Kiểm tra |
 |---|---|
 | `capstone/catalog/README.md` đủ 11 dòng | Owner là chức danh nghiệp vụ; cột dữ liệu cá nhân ghi Có hoặc Không |
-| `capstone/thuat-ngu.md` ít nhất 10 thuật ngữ | Mỗi thuật ngữ có sự kiện, khoảng thời gian, hệ thống nguồn, steward, người duyệt |
+| `capstone/thuat-ngu.md` ít nhất 10 thuật ngữ | Tự đếm số dòng thuật ngữ. Mỗi thuật ngữ có sự kiện, khoảng thời gian, hệ thống nguồn, steward và người duyệt |
 | Chạy `python3 scripts/lineage.py --ghi` và ghi ít nhất một điểm khác giữa lineage tự động và lineage vẽ tay | Ghi ở mục cuối của `lineage-doanh-thu-theo-kenh.md` hoặc mục "So với lineage vẽ tay" của `lineage-tu-dong.md`; công cụ cảnh báo bộ dữ liệu có trong lineage mà chưa có trong catalog |
 
 ## Bài viết cá nhân (LMS · trước buổi Ngày 4)

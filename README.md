@@ -19,7 +19,7 @@ Ngày 2 gán **người ký** cho từng quyết định. Ngày 3 ghi người �
 
 **Hình thức:** ba ca và lab làm theo nhóm. Lab chia hai mảng: **nghiệp vụ** (thuật ngữ, catalog, golden record, hợp đồng) và **kỹ thuật** (chạy pipeline, lineage tự động, tìm lỗi). Phiếu ra lớp và bài viết cá nhân làm một mình.
 
-**Dành cho ai:** mảng nghiệp vụ không cần lập trình, làm trên [trang lab](docs/lab/lab-ngay-3.html) mở bằng trình duyệt. Mảng kỹ thuật chạy hai lệnh Python có sẵn và đọc SQL; chỉ cần Python 3.9 trở lên, **không cần cài thư viện**. [Xem các chặng và điểm tự kiểm](CHECKPOINTS.md).
+**Dành cho ai:** mảng nghiệp vụ không cần lập trình. Sau khi tải repo về máy, mở `docs/lab/lab-ngay-3.html` bằng trình duyệt. Mảng kỹ thuật chạy hai lệnh Python có sẵn và đọc SQL; chỉ cần Python 3.9 trở lên, **không cần cài thư viện**. [Xem các chặng và điểm tự kiểm](CHECKPOINTS.md).
 
 **Sau buổi học bạn làm được:**
 - viết một thuật ngữ đủ **sự kiện, khoảng thời gian, hệ thống nguồn** và cái gì không tính, và chọn người duyệt ở đúng tầng;
@@ -37,7 +37,14 @@ Ngày 2 gán **người ký** cho từng quyết định. Ngày 3 ghi người �
 python3 check_setup.py
 ```
 
-Lệnh kiểm Python, sinh dữ liệu giả lập và chạy pipeline; in `Sẵn sàng` là được. Mang máy tính lên lớp.
+Lệnh kiểm Python, sinh dữ liệu giả lập và chạy pipeline. Khi thấy `Sẵn sàng`, bạn có thể bắt đầu.
+
+Trên Windows, chạy các lệnh Python của lab trong cùng một cửa sổ PowerShell. Bật UTF-8 để các script và tiến trình con in được tiếng Việt. Nếu máy dùng lệnh `python`, thay `py` bằng `python` trong các lệnh bên dưới.
+
+```powershell
+$env:PYTHONUTF8 = "1"
+py check_setup.py
+```
 
 ## Lịch buổi học (3 giờ)
 
@@ -105,7 +112,7 @@ Nhóm làm trên **một fork chung** (tên theo mẫu `K5-L3-Track5-DAY03-TenNh
 python3 -m labkit
 ```
 
-Thấy `Sẵn sàng nộp` là đủ hình thức. Hai mốc: cuối buổi (sáu file của Lab 3) và trước buổi Ngày 4 (catalog, thuật ngữ, lineage tự động). Xem [SUBMISSION.md](SUBMISSION.md).
+Cuối buổi, nhóm kiểm sáu tệp Lab 3 và ba bài kiểm tra nhanh. Trước buổi Ngày 4, nhóm hoàn thiện catalog, glossary và đối chiếu lineage. Đọc kết quả tự kiểm cùng [checklist của từng mốc](SUBMISSION.md#kiểm-tra-trước-khi-nộp).
 
 ## Bản đồ repo
 
@@ -146,4 +153,4 @@ Ba ca có thật: Public Health England (2020), Citigroup (2020–2024), Target 
 
 ## Góp ý bài lab (30 giây)
 
-Chia sẻ phần hướng dẫn còn khó hiểu và đề xuất cải thiện qua [form góp ý K5](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform?usp=publish-editor) và chọn **L3 · Day03**. Form dùng chung cho nhiều lớp, nên bạn có thể ghi **Track 5 · Metadata Catalog** trong góp ý. Form không yêu cầu email, họ tên hoặc MSSV.
+Chia sẻ phần hướng dẫn còn khó hiểu và đề xuất cải thiện qua [form góp ý K5](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform?usp=publish-editor) và chọn **Track 5**, sau đó chọn **L3 · Day03**. Form không yêu cầu email, họ tên hoặc MSSV.

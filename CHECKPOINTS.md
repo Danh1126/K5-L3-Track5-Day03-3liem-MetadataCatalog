@@ -16,10 +16,10 @@
 | Thuật ngữ (10′) | Viết "Chuyến hoàn thành" và "Doanh thu theo kênh"; chọn người duyệt. | Mỗi thuật ngữ có sự kiện, khoảng thời gian, hệ thống nguồn, cái gì không tính. Người duyệt là một chức danh, không phải "hội đồng". |
 | Catalog và lineage (15′) | Nghiệp vụ điền catalog 11 bộ dữ liệu, vẽ lineage tay. Kỹ thuật chạy `lineage.py --tac-dong thanh_toan` và `--ghi`, đọc SQL. | Ít nhất 8 dòng có owner là chức danh nghiệp vụ. Lineage vẽ tay có bước nằm ngoài SQL. Nhóm biết bảng nào phía sau bị ảnh hưởng nếu `thanh_toan` đổi. |
 | Golden record và hợp đồng (12′) | Viết quy tắc chọn giá trị cho tài xế ở ba hệ thống; viết hợp đồng `chuyen_di`. Kỹ thuật tìm vì sao một kênh giảm khoảng 18%. | Mỗi trường của tài xế có nguồn sự thật. Hợp đồng có đơn vị tiền, ngưỡng là con số, số ngày báo trước. Nhóm chỉ ra mức giảm nào là lỗi dữ liệu, mức nào là thật, có bằng chứng. |
-| Chữa (8′) | Quan sát viên chấm theo 5 tiêu chí; xuất file từ trang lab vào repo. | Phiếu chấm có điểm. Chạy `python3 -m labkit`, đẩy lên `main` của fork. |
+| Chữa (8′) | Quan sát viên chấm theo 5 tiêu chí; xuất file từ trang lab vào repo. | Phiếu chấm có điểm. Đã bổ sung các ô còn thiếu sau khi xuất và soát sáu tệp theo [checklist cuối buổi](SUBMISSION.md#kiểm-tra-trước-khi-nộp). |
 
 ## Sau buổi
 
 | Mốc | Kiểm tra |
 |---|---|
-| Trước buổi Ngày 4 | Catalog đủ 11 dòng; ít nhất 10 thuật ngữ; `lineage-tu-dong.md` mới nhất và một khác biệt so với bản vẽ tay; `python3 -m labkit` in `Sẵn sàng nộp`; bài viết cá nhân đã nộp LMS. Xem [SUBMISSION](SUBMISSION.md). |
+| Trước buổi Ngày 4 | Có 11 dòng catalog, ít nhất 10 thuật ngữ, lineage tự động mới nhất và một khác biệt có lý do. Đã cập nhật charter và dòng Metadata trong bảng trưởng thành. Bài viết cá nhân đã nộp LMS. Xem [checklist trước Day 04](SUBMISSION.md#kiểm-tra-trước-khi-nộp). |

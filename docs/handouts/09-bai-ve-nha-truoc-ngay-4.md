@@ -11,7 +11,7 @@ Ngày 3 trả lời "con số nghĩa là gì, từ đâu ra, của ai". Ngày 4 
 - Chạy `python3 scripts/lineage.py --ghi` và ghi ít nhất một khác biệt giữa lineage tự động và lineage vẽ tay, kèm lý do ([handout 04](04-catalog-va-lineage.md)).
 - Nếu cuối buổi nhóm dưới 60 điểm Lab 3: sửa theo góp ý trên cùng fork.
 
-Chạy `python3 -m labkit` trước khi đẩy.
+Chạy `python3 -m labkit` trước khi đẩy rồi đối chiếu [checklist của mốc Ngày 4](../../SUBMISSION.md#kiểm-tra-trước-khi-nộp), gồm mục Glossary & catalog trong charter và dòng Metadata trong bảng trưởng thành.
 
 ## 2. Bài viết cá nhân: nộp trên LMS
 
