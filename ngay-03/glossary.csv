@@ -1,0 +1,16 @@
+term,definition,calculation_formula,owner_role,steward_role,status,linked_columns,source_report,synonyms,not_to_confuse_with,edge_cases,updated_date
+Doanh thu,"Tổng giá cước của các chuyến hoàn thành trong kỳ, tính trước hoàn tiền và trước phần chia cho đối tác.",,,,draft,,BC01,,,,2026-11-15
+Doanh thu,Tổng giá cước chuyến hoàn thành trừ hoàn tiền cho khách; chưa trừ chia sẻ đối tác.,,,,draft,,BC02,,,,2026-11-15
+Khách hàng active,Khách hàng có ít nhất một lần đăng nhập app trong 90 ngày gần nhất.,,,,draft,,BC07,,,,2026-11-15
+Khách hàng active,Khách hàng có ít nhất một giao dịch phát sinh doanh thu trong 30 ngày gần nhất.,,,,draft,,BC08,,,,2026-11-15
+Chuyến hoàn thành,Chuyến có trạng thái completed trong hệ thống điều phối.,,,,draft,,BC03,,,,2026-11-15
+Chuyến hoàn thành,Chuyến có trạng thái completed và đã có thanh toán settled.,,,,draft,,BC09,,,,2026-11-15
+Tỷ lệ huỷ chuyến,Số chuyến cancelled chia tổng chuyến đặt trong cùng kỳ.,,,,draft,,BC03,,,,2026-11-15
+Nợ xấu (NPL),Dư nợ của khoản vay quá hạn từ 30 ngày trở lên chia tổng dư nợ.,,,,draft,,BC05,,,,2026-11-15
+Điểm tín dụng,"Điểm do mô hình chấm cho khách hàng, thang 300 đến 850.",,,,draft,,BC05,,,,2026-11-15
+Hồ sơ vay được duyệt,Hồ sơ xin vay có trạng thái approved tại thời điểm giải ngân.,,,,draft,,BC04,,,,2026-11-15
+CSAT,Điểm hài lòng 1 đến 5 do khách chấm sau khi phiếu hỗ trợ đóng.,,,,draft,,BC06,,,,2026-11-15
+Phiên chatbot được giải quyết,Phiên chatbot khách không chuyển sang nhân viên.,,,,draft,,BC11,,,,2026-11-15
+Sự kiện DMS,"Cảnh báo do camera giám sát tài xế phát ra, gồm buồn ngủ, dùng điện thoại, mất tập trung.",,,,draft,,BC10,,,,2026-11-15
+Giá cước,"Số tiền khách phải trả cho một chuyến, trước khuyến mãi.",,,,draft,,BC03,,,,2026-11-15
+Hoá đơn điều chỉnh,Hoá đơn điện tử thay thế hoặc điều chỉnh hoá đơn đã phát hành.,,,,draft,,BC12,,,,2026-11-15

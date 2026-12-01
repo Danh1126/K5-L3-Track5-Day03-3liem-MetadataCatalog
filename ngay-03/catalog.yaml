@@ -1,0 +1,37 @@
+# catalog.yaml · Nhóm …
+# Mỗi bảng một mục. Điền đúng 20 bảng nhóm chọn ở bang-diem-uu-tien.csv.
+# Mục ref_branches bên dưới là VÍ DỤ đã điền: giữ nguyên làm mẫu hoặc xóa đi, nó không tính vào 20 bảng.
+#
+# owner                : chức danh NGHIỆP VỤ chịu trách nhiệm (cột accountable trong raci_mau_n2 hoặc raci.md của Ngày 2).
+#                        Data Engineering là custodian, không là owner. Steward cũng không là owner.
+# steward              : người lo chất lượng và định nghĩa hằng ngày (cột steward trong raci_mau_n2).
+# classification_label : public | internal | confidential | restricted   (sơ bộ; Ngày 6 chốt lại)
+# glossary_terms       : thuật ngữ trong glossary.csv mà bảng này chứa số liệu cho nó, ví dụ [Doanh thu thuần]
+# description_source   : human | ai_unreviewed | ai_reviewed
+#                        Mô tả do LLM viết mà steward chưa duyệt thì ghi ai_unreviewed, mở đầu mô tả bằng "[AI, chưa duyệt]",
+#                        và KHÔNG tính vào KPI độ phủ.
+# trust_status         : certified | in_review | unverified | deprecated
+# last_updated         : YYYY-MM-DD
+
+tables:
+  - name: ref_branches
+    business_description: Danh mục chi nhánh CaseCo, mỗi dòng một chi nhánh với thành phố và năm mở. Dùng làm danh mục chuẩn khi báo cáo theo chi nhánh.
+    owner: COO
+    steward: OPS-STEWARD
+    classification_label: public
+    glossary_terms: []
+    description_source: human
+    source_system: master_data
+    last_updated: 2026-11-15
+    trust_status: certified
+
+  - name: TEN_BANG
+    business_description: TODO
+    owner: TODO
+    steward: TODO
+    classification_label: TODO
+    glossary_terms: []
+    description_source: human
+    source_system: TODO
+    last_updated: TODO
+    trust_status: unverified

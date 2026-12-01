@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="Track 5 Ngày 3: Metadata, Data Catalog và Business Glossary">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12335f"/><stop offset=".6" stop-color="#2e548a"/><stop offset="1" stop-color="#3f73b3"/></linearGradient><radialGradient id="glow" cx=".75" cy=".5" r=".5"><stop offset="0" stop-color="#9fd3f3" stop-opacity=".35"/><stop offset="1" stop-color="#9fd3f3" stop-opacity="0"/></radialGradient></defs>
+<rect width="1280" height="320" fill="url(#bg)"/><rect width="1280" height="320" fill="url(#glow)"/>
+<rect y="312" width="1280" height="8" fill="#c83538"/>
+<text x="72" y="92" fill="#9fd3f3" font-family="Helvetica, Arial, sans-serif" font-size="22" letter-spacing="3">AI20K · TRACK 5 · NGÀY 3</text>
+<text x="72" y="160" fill="#fff" font-family="Helvetica, Arial, sans-serif" font-size="56" font-weight="700">Metadata &amp; Catalog</text>
+<text x="72" y="218" fill="#fff" font-family="Helvetica, Arial, sans-serif" font-size="40">Bảng nào là doanh thu thật?</text>
+<text x="72" y="268" fill="#cfe0f2" font-family="Helvetica, Arial, sans-serif" font-size="20">Tìm thấy → Hiểu đúng → Tin được</text>
+<g font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#fff">
+<rect x="840" y="70" width="330" height="40" rx="6" fill="#fff" fill-opacity=".10" stroke="#9fd3f3"/><text x="856" y="96">rev_final</text><text x="1150" y="96" text-anchor="end" fill="#cfe0f2">?</text>
+<rect x="840" y="118" width="330" height="40" rx="6" fill="#fff" fill-opacity=".10" stroke="#9fd3f3"/><text x="856" y="144">rev_final_v2</text><text x="1150" y="144" text-anchor="end" fill="#cfe0f2">396 truy vấn</text>
+<rect x="840" y="166" width="330" height="40" rx="6" fill="#fff" fill-opacity=".10" stroke="#9fd3f3"/><text x="856" y="192">revenue_new_DO_NOT_USE</text><text x="1150" y="192" text-anchor="end" fill="#cfe0f2">?</text>
+<rect x="840" y="214" width="330" height="40" rx="6" fill="#c83538"/><text x="856" y="240" font-weight="700">fct_revenue_daily</text><text x="1150" y="240" text-anchor="end">certified?</text>
+</g></svg>

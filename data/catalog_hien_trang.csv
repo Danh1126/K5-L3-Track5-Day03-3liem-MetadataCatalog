@@ -1,0 +1,31 @@
+table_name,owner_role,description,classification_label
+customers,,,restricted
+drivers,,,confidential
+vehicles,,,
+trips,COO,"Mỗi dòng là một chuyến đặt qua app CaseCo hoặc app đối tác, gồm quãng đường và giá cước.",
+payments,CFO-OFFICE,Giao dịch thanh toán cho chuyến đi theo cổng thanh toán.,
+invoices,CFO-OFFICE,Hoá đơn điện tử phát hành cho khách hàng.,internal
+cskh_tickets,CSKH-LEAD,,
+loan_applications,,Hồ sơ xin vay kèm điểm tín dụng tại thời điểm nộp.,
+loans,,Khoản vay đã giải ngân và trạng thái dư nợ.,
+repayments,CRO,,internal
+dms_events,,,confidential
+chatbot_sessions,CSKH-LEAD,Phiên hội thoại với chatbot hỗ trợ khách hàng.,
+stg_trips,,"Bản làm sạch bước đầu của trips, đổi tên cột, thêm thời điểm nạp.",
+stg_payments,DE-LEAD,,confidential
+stg_customers,,,confidential
+dim_customer,BI-01,"Chiều khách hàng cho báo cáo, không giữ định danh trực tiếp.",internal
+dim_driver,,,
+dim_vehicle,BI-01,Chiều xe cho báo cáo vận hành.,
+dim_date,BI-01,,public
+dim_branch,BI-01,Chiều chi nhánh.,
+fct_trips,,,
+fct_revenue_daily,FPA-LEAD,"Doanh thu theo ngày và thành phố, nguồn cho báo cáo điều hành.",
+fct_loan_performance,CRO,,
+credit_score_model_out,RISK-MODEL-OWNER,Điểm tín dụng do mô hình tính cho từng khách hàng.,
+driver_features,RISK-MODEL-OWNER,,
+rev_final,FPA-LEAD,,
+rev_final_v2,FPA-LEAD,,
+revenue_new_DO_NOT_USE,,,
+ref_branches,,,public
+ref_partners,COO,,

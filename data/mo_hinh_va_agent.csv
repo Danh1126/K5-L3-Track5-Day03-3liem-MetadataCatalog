@@ -1,0 +1,5 @@
+system_id,system_name,type,tables_used
+AI01,Mô hình chấm điểm tín dụng,model,customers;loan_applications;repayments;credit_score_model_out;driver_features
+AI02,Mô hình đặc trưng rủi ro tài xế,model,driver_features;trips;dms_events
+AI03,Chatbot hỗ trợ khách hàng,agent,chatbot_sessions;cskh_tickets;customers
+AI04,Agent nhắc nợ,agent,loans;repayments
