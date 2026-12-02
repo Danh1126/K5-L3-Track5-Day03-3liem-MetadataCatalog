@@ -47,3 +47,13 @@ Fork của bài lab hiển thị công khai. Dùng tên GitHub và để trống
 - **Điều tôi học được**: 
 1. Một con số có thể đúng và vẫn sai về nghĩa. Ba khối cùng gọi "chuyến hoàn thành" nhưng đếm ba thứ khác nhau (chuyến, thanh toán, lượt đặt). Cách xử lý là tách tên, không chọn một nghĩa rồi bỏ hai nghĩa kia.
 2. Owner là người chịu trách nhiệm nghiệp vụ, không phải người giữ dữ liệu. Data Engineering là custodian: họ vận hành pipeline nhưng không quyết định ý nghĩa của dữ liệu.
+
+### @ninhtrinhdev
+- **Phần tôi đã đóng góp**: Mảng kỹ thuật. Chạy pipeline, `lineage.py --tac-dong thanh_toan` và `--ghi`. Tìm hai kênh giảm khoảng 18% (doanh_nghiep tuần 16/11 giảm 18,4%; doi_tac tuần 23/11 giảm 18,9%) và phân biệt bằng số chuyến và doanh thu mỗi chuyến. Truy ra lỗi của doi_tac: 67 dòng `don_vi = nghin_VND` trong bảng thanh_toan tuần 23/11, lọt qua bước 02 và bị bước 03 cộng lẫn với VND. Điền bốn câu kỹ thuật trong `ngay-03/lab-catalog.md`.
+- **Điều tôi học được**:
+1. Phân biệt biến động kinh doanh với lỗi dữ liệu. Doanh thu giảm chưa chắc do số chuyến giảm, nên phải phân tích cả số chuyến lẫn doanh thu trung bình mỗi chuyến.
+2. Kiểm tra chất lượng dữ liệu trước khi tổng hợp. Chẳng hạn, 135 VND và 135 nghin_VND không cùng ý nghĩa; cộng trực tiếp hai giá trị này sẽ cho doanh thu sai.
+3. Truy nguyên lỗi theo pipeline. Phát hiện dữ liệu bất thường là chưa đủ, còn phải xác định lỗi xuất hiện ở bước nào: staging (02) hay tổng hợp (03).
+4. Phân biệt các mốc thời gian ghi nhận. thanh_toan_luc và ket_thuc_luc là hai mốc khác nhau, nên chỉ so sánh được kết quả khi đã thống nhất cách chia kỳ.
+
+Bài học quan trọng nhất: một dashboard có thể tính đúng theo SQL nhưng vẫn cho kết quả sai về mặt nghiệp vụ nếu dữ liệu đầu vào chưa được chuẩn hóa. Cần thận trọng: chưa thể khẳng định đó là nguyên nhân duy nhất khi chưa kiểm tra toàn bộ dữ liệu và chưa định lượng ảnh hưởng của 67 dòng bất thường.
