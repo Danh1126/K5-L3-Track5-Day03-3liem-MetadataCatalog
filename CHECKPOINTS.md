@@ -1,14 +1,16 @@
 # Điểm tự kiểm · Track 5 · Day 03
 
-## Ba ca (0:10–1:50)
+## Ba ca (10:30–12:00)
+
+Xem [bảng phân ca và vai bốc thăm](README.md#bảng-phân-ca) trước khi chuẩn bị.
 
 | Ca | Đầu ra | Kiểm tra trước khi sang ca sau |
 |---|---|---|
-| Ca 1 · PHE (0:10–0:40) | `ngay-03/ca-1-thuat-ngu.md` | Bảng A/B/C có đủ sự kiện, khoảng thời gian, nguồn. Nhóm nói được vì sao ba con số "chuyến hoàn thành" của CaseCo khác nhau mà không ai nhập sai. Đã đổi vai. |
-| Ca 2 · Citigroup (0:40–1:10) | `ngay-03/ca-2-lineage.md` | Nhóm phân biệt được câu hỏi của catalog và câu hỏi của lineage. Bảng 5 bước có cột "Đổi con số?" và "Báo cho ai". Đã đổi vai. |
-| Ca 3 · Target Canada (1:20–1:50) | `ngay-03/ca-3-du-lieu-chu.md` | Mỗi lỗi (đơn vị, thứ tự kích thước, tiền tệ, dữ liệu giả) có chỗ lẽ ra phải chặn. Năm cam kết hợp đồng đều có con số hoặc số ngày. |
+| Ca 1 · PHE (10:30–11:00) | `ngay-03/ca-1-thuat-ngu.md` | Bảng A/B/C có đủ sự kiện, khoảng thời gian, nguồn. Nhóm nói được vì sao ba con số "chuyến hoàn thành" của CaseCo khác nhau mà không ai nhập sai. |
+| Ca 2 · Citigroup (11:00–11:30) | `ngay-03/ca-2-lineage.md` | Nhóm phân biệt được câu hỏi của catalog và câu hỏi của lineage. Bảng 5 bước có cột "Đổi con số?" và "Báo cho ai". |
+| Ca 3 · Target Canada (11:30–12:00) | `ngay-03/ca-3-du-lieu-chu.md` | Mỗi lỗi (đơn vị, thứ tự kích thước, tiền tệ, dữ liệu giả) có chỗ lẽ ra phải chặn. Năm cam kết hợp đồng đều có con số hoặc số ngày. |
 
-## Lab 3 (1:50–2:40)
+## Lab 3 (50 phút)
 
 | Chặng | Việc nhóm làm | Kiểm tra trước khi chuyển bước |
 |---|---|---|
