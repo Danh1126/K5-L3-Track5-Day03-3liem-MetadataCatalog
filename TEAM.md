@@ -43,6 +43,7 @@ Fork của bài lab hiển thị công khai. Dùng tên GitHub và để trống
 
 
 ### @mynameduyjob
-- Hoàn thiện ba tài liệu: thuat-ngu.md (10 thuật ngữ, tách "chuyến hoàn thành" thành ba nghĩa), hop-dong-chuyen-di.md (đơn vị tiền, ngưỡng là con số), golden-record-tai-xe.md
-- Một con số có thể đúng và vẫn sai về nghĩa. Ba khối cùng gọi "chuyến hoàn thành" nhưng đếm ba thứ khác nhau (chuyến, thanh toán, lượt đặt). Cách xử lý là tách tên, không chọn một nghĩa rồi bỏ hai nghĩa kia.
-- Owner là người chịu trách nhiệm nghiệp vụ, không phải người giữ dữ liệu. Data Engineering là custodian: họ vận hành pipeline nhưng không quyết định ý nghĩa của dữ liệu.
+- **Phần tôi đã đóng góp**: Hoàn thiện ba tài liệu: thuat-ngu.md (10 thuật ngữ, tách "chuyến hoàn thành" thành ba nghĩa), hop-dong-chuyen-di.md (đơn vị tiền, ngưỡng là con số), golden-record-tai-xe.md
+- **Điều tôi học được**: 
+1. Một con số có thể đúng và vẫn sai về nghĩa. Ba khối cùng gọi "chuyến hoàn thành" nhưng đếm ba thứ khác nhau (chuyến, thanh toán, lượt đặt). Cách xử lý là tách tên, không chọn một nghĩa rồi bỏ hai nghĩa kia.
+2. Owner là người chịu trách nhiệm nghiệp vụ, không phải người giữ dữ liệu. Data Engineering là custodian: họ vận hành pipeline nhưng không quyết định ý nghĩa của dữ liệu.
