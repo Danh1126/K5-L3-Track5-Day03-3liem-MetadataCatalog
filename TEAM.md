@@ -47,3 +47,9 @@ Fork của bài lab hiển thị công khai. Dùng tên GitHub và để trống
 - **Điều tôi học được**: 
 1. Một con số có thể đúng và vẫn sai về nghĩa. Ba khối cùng gọi "chuyến hoàn thành" nhưng đếm ba thứ khác nhau (chuyến, thanh toán, lượt đặt). Cách xử lý là tách tên, không chọn một nghĩa rồi bỏ hai nghĩa kia.
 2. Owner là người chịu trách nhiệm nghiệp vụ, không phải người giữ dữ liệu. Data Engineering là custodian: họ vận hành pipeline nhưng không quyết định ý nghĩa của dữ liệu.
+
+### @ninhtrinhdev
+- **Phần tôi đã đóng góp**: Mảng kỹ thuật. Chạy pipeline, `lineage.py --tac-dong thanh_toan` và `--ghi`. Tìm hai kênh giảm khoảng 18% (doanh_nghiep tuần 16/11 giảm 18,4%; doi_tac tuần 23/11 giảm 18,9%) và phân biệt bằng số chuyến và doanh thu mỗi chuyến. Truy ra lỗi của doi_tac: 67 dòng `don_vi = nghin_VND` trong bảng thanh_toan tuần 23/11, lọt qua bước 02 và bị bước 03 cộng lẫn với VND. Điền bốn câu kỹ thuật trong `ngay-03/lab-catalog.md`.
+- **Điều tôi học được**:
+1. Một mức giảm doanh thu chưa cho biết nguyên nhân. So số chuyến với doanh thu mỗi chuyến mới phân biệt được dao động thật (doanh_nghiep: số chuyến giảm 16,1%, doanh thu mỗi chuyến chỉ giảm 2,7%) với lỗi dữ liệu (doi_tac: số chuyến tăng 5% nhưng doanh thu mỗi chuyến giảm 22,7%).
+2. Pipeline chạy thành công vẫn có thể cho số sai. Bước 02 không chuẩn hóa đơn vị nên bước 03 cộng lẫn nghìn đồng với đồng. Muốn kết luận phải chỉ ra được bảng, cột và bước SQL làm đổi số.
