@@ -11,7 +11,7 @@
 |---:|---|---|---|---|---|
 | 1 | | | | Nghiệp vụ A · quan sát viên giữ phiếu chấm | `capstone/thuat-ngu.md` (2 thuật ngữ cuối buổi, ≥10 trước Ngày 4); `capstone/catalog/hop-dong-chuyen-di.md`; `capstone/catalog/golden-record-tai-xe.md` (trước Ngày 4) |
 | 2 | | | | Nghiệp vụ B | `capstone/catalog/README.md` (catalog 11 bộ dữ liệu); `capstone/catalog/lineage-doanh-thu-theo-kenh.md` (lineage vẽ tay); `capstone/van-hanh/charter-v0.md` và `muc-truong-thanh.md` (trước Ngày 4) |
-| 3 | ninhtrinhdev | | | Kỹ thuật | chạy pipeline, `lineage.py --tac-dong` và `--ghi`; tìm kênh giảm ~18%; `ngay-03/lab-catalog.md` (bốn câu hỏi kỹ thuật); mục "So với lineage vẽ tay" (cùng người 2); chạy `python3 -m labkit` trước khi đẩy |
+| 3 | ninhtrinhdev | Trịnh Ngọc Ninh | 2A202603996 | Kỹ thuật | chạy pipeline, `lineage.py --tac-dong` và `--ghi`; tìm kênh giảm ~18%; `ngay-03/lab-catalog.md` (bốn câu hỏi kỹ thuật); mục "So với lineage vẽ tay" (cùng người 2); chạy `python3 -m labkit` trước khi đẩy |
 
 ## Vai trong ba ca
 
