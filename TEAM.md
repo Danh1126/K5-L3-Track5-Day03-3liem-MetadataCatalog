@@ -19,7 +19,7 @@ Vai đổi sau mỗi ca: **dẫn** (giữ nhịp, giữ câu hỏi), **ghi** (đ
 
 | Ca | Dẫn | Ghi | Trình bày | Phản biện |
 |---|---|---|---|---|
-| Ca 1 · PHE | | | | |
+| Ca 1 · PHE | Duy Anh | Duy Đức | Duy Anh | Ngọc Ninh |
 | Ca 2 · Citigroup | | | | |
 | Ca 3 · Target Canada | | | | |
 
@@ -33,3 +33,8 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 - **Điều tôi học được**
 
 Fork của bài lab hiển thị công khai. Dùng tên GitHub và để trống hai cột họ tên, MSSV trong bản đẩy lên fork. Nếu lớp cần các thông tin này, điền vào bản riêng và gửi qua kênh do giảng viên chỉ định.
+
+
+### @Danh1126
+- Lập danh mục 11 bộ dữ liệu của CaseCo với đầy đủ chức danh Owner – Steward – Custodian, phân loại dữ liệu cá nhân và các cột trọng yếu; đồng thời vẽ sơ đồ lineage dòng chảy doanh thu theo kênh và soạn khung quản trị Glossary & Catalog trong capstone/van-hanh/charter-v0.md.
+- Công cụ quét lineage tự động từ SQL chỉ thấy các bước biến đổi trong CSDL mà bỏ bước ghi dữ liệu từ app, nên bắt buộc phải kết hợp lineage nghiệp vụ vẽ tay, và tách Owner làm chức danh nghiệp vụ
