@@ -51,5 +51,9 @@ Fork của bài lab hiển thị công khai. Dùng tên GitHub và để trống
 ### @ninhtrinhdev
 - **Phần tôi đã đóng góp**: Mảng kỹ thuật. Chạy pipeline, `lineage.py --tac-dong thanh_toan` và `--ghi`. Tìm hai kênh giảm khoảng 18% (doanh_nghiep tuần 16/11 giảm 18,4%; doi_tac tuần 23/11 giảm 18,9%) và phân biệt bằng số chuyến và doanh thu mỗi chuyến. Truy ra lỗi của doi_tac: 67 dòng `don_vi = nghin_VND` trong bảng thanh_toan tuần 23/11, lọt qua bước 02 và bị bước 03 cộng lẫn với VND. Điền bốn câu kỹ thuật trong `ngay-03/lab-catalog.md`.
 - **Điều tôi học được**:
-1. Một mức giảm doanh thu chưa cho biết nguyên nhân. So số chuyến với doanh thu mỗi chuyến mới phân biệt được dao động thật (doanh_nghiep: số chuyến giảm 16,1%, doanh thu mỗi chuyến chỉ giảm 2,7%) với lỗi dữ liệu (doi_tac: số chuyến tăng 5% nhưng doanh thu mỗi chuyến giảm 22,7%).
-2. Pipeline chạy thành công vẫn có thể cho số sai. Bước 02 không chuẩn hóa đơn vị nên bước 03 cộng lẫn nghìn đồng với đồng. Muốn kết luận phải chỉ ra được bảng, cột và bước SQL làm đổi số.
+1. Phân biệt biến động kinh doanh và lỗi dữ liệu. Doanh thu giảm không đồng nghĩa số chuyến giảm. Phải phân tích cả số chuyến và doanh thu trung bình mỗi chuyến.
+2. Kiểm tra chất lượng dữ liệu trước khi tổng hợp. Hai giá trị 135 VND và 135 nghin_VND không có cùng ý nghĩa. Nếu cộng trực tiếp sẽ tạo ra doanh thu sai.
+3. Truy nguyên lỗi theo pipeline. Không chỉ phát hiện dữ liệu bất thường mà phải xác định lỗi xuất hiện ở đâu: staging (02) hay bước tổng hợp (03).
+4. Phân biệt thời điểm ghi nhận dữ liệu. thanh_toan_luc và ket_thuc_luc là hai mốc thời gian khác nhau. Không thể so sánh trực tiếp kết quả nếu chưa thống nhất cách chia kỳ.
+
+Bài học quan trọng nhất: một dashboard có thể tính toán đúng theo SQL nhưng vẫn đưa ra kết quả sai về mặt nghiệp vụ nếu dữ liệu đầu vào không được chuẩn hóa. Cần thận trọng: không nên khẳng định lỗi là nguyên nhân duy nhất nếu chưa kiểm tra toàn bộ dữ liệu và định lượng ảnh hưởng của 67 dòng bất thường.
