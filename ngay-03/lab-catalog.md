@@ -2,15 +2,15 @@
 
 > Ví dụ hư cấu ở CaseCo. Ghi chép của nhóm trong giờ lab, xuất từ trang lab-ngay-3.html.
 
-**Nhóm:** 
-**Ngày:** 
+**Nhóm:** 3liem
+**Ngày:** 2/12/2026
 
 ## Phân công
 
 | Mảng | Người làm |
 | --- | --- |
-| Nghiệp vụ: thuật ngữ, catalog, golden record | |
-| Kỹ thuật: chạy pipeline, lineage tự động, tìm lỗi | |
+| Nghiệp vụ: thuật ngữ, catalog, golden record | mynameduyjob, Danh1126 |
+| Kỹ thuật: chạy pipeline, lineage tự động, tìm lỗi | ninhtrinhdev |
 
 ## Câu hỏi kỹ thuật
 
@@ -25,7 +25,10 @@
    - Bước SQL để lọt lỗi: 02_stg_thanh_toan.sql chỉ lọc trang_thai = 'thanh_cong', giữ nguyên don_vi và so_tien, không chuẩn hóa về VND. 03_doanh_thu_theo_kenh.sql dùng SUM(t.so_tien) nên cộng lẫn hai đơn vị, làm doanh thu tuần 23/11 bị tính thiếu.
    - Hướng khắc phục: chuẩn hóa so_tien về VND ở bước 02_stg_thanh_toan.sql trước khi tổng hợp.
 4. Ba định nghĩa “chuyến hoàn thành” cho ba con số nào?
-   - 
+   - A (tài xế bấm kết thúc chuyến, bảng chuyen_di: trang_thai = 'hoan_thanh' và ket_thuc_luc trong kỳ) cho 5.083.
+   - B (thanh toán thành công, không hoàn tiền trong 7 ngày, bảng thanh_toan) cho 4.894.
+   - C (lượt đặt không bị hủy trong 2 phút đầu, nhật ký su_kien_ung_dung) cho 5.247.
+   - Ba con số khác nhau vì mỗi định nghĩa dùng một tiêu chí nghiệp vụ và một bảng nguồn khác nhau: A dựa trên trạng thái thực tế của chuyến đi, B dựa trên kết quả thanh toán và hoàn tiền, C dựa trên sự kiện đặt chuyến. Chúng không đại diện cho cùng một tập dữ liệu.
 
 ## Phiếu chấm của quan sát viên
 
