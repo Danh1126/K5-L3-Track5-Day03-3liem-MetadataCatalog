@@ -38,3 +38,11 @@ Fork của bài lab hiển thị công khai. Dùng tên GitHub và để trống
 ### @Danh1126
 - Lập danh mục 11 bộ dữ liệu của CaseCo với đầy đủ chức danh Owner – Steward – Custodian, phân loại dữ liệu cá nhân và các cột trọng yếu; đồng thời vẽ sơ đồ lineage dòng chảy doanh thu theo kênh và soạn khung quản trị Glossary & Catalog trong capstone/van-hanh/charter-v0.md.
 - Công cụ quét lineage tự động từ SQL chỉ thấy các bước biến đổi trong CSDL mà bỏ bước ghi dữ liệu từ app, nên bắt buộc phải kết hợp lineage nghiệp vụ vẽ tay, và tách Owner làm chức danh nghiệp vụ
+
+
+
+
+### @mynameduyjob
+- Hoàn thiện ba tài liệu: thuat-ngu.md (10 thuật ngữ, tách "chuyến hoàn thành" thành ba nghĩa), hop-dong-chuyen-di.md (đơn vị tiền, ngưỡng là con số), golden-record-tai-xe.md
+- Một con số có thể đúng và vẫn sai về nghĩa. Ba khối cùng gọi "chuyến hoàn thành" nhưng đếm ba thứ khác nhau (chuyến, thanh toán, lượt đặt). Cách xử lý là tách tên, không chọn một nghĩa rồi bỏ hai nghĩa kia.
+- Owner là người chịu trách nhiệm nghiệp vụ, không phải người giữ dữ liệu. Data Engineering là custodian: họ vận hành pipeline nhưng không quyết định ý nghĩa của dữ liệu.
