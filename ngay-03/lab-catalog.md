@@ -15,7 +15,7 @@
 ## Câu hỏi kỹ thuật
 
 1. Kênh nào có một tuần giảm khoảng 18%? Có mấy kênh như vậy?
-   - 
+   - Có 2 kênh: doanh_nghiep giảm 18,4% ở tuần 16/11; doi_tac giảm 18,9% ở tuần 23/11.
 2. Nếu `thanh_toan` đổi, những bảng nào phía sau bị ảnh hưởng?
    - 
 3. Mức giảm nào là lỗi dữ liệu, mức nào là dao động thật? Bằng chứng:
