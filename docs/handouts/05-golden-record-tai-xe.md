@@ -1,6 +1,6 @@
 # Handout 05 · Golden record cho dữ liệu tài xế
 
-> Dùng ở phần Golden record của Lab 3 (phút 30–42). File của nhóm: `capstone/catalog/golden-record-tai-xe.md`.
+> Làm sau buổi, trước Ngày 4 (không làm trong giờ lab). File của nhóm: `capstone/catalog/golden-record-tai-xe.md`.
 
 ## 1. Dữ liệu chủ và golden record
 

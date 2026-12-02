@@ -10,7 +10,7 @@ Bốn phần được chấm: **Lab 3 theo nhóm (100 điểm)**, **phiếu ra l
 
 ## Lab 3 · Catalog và lineage cho CaseCo (nhóm · 100 điểm)
 
-5 tiêu chí, mỗi tiêu chí 20 điểm, chấm một trong ba mức 0, 10 hoặc 20. Chấm trên sáu file của Lab 3 trên nhánh `main` của fork nhóm. **Dưới 60 điểm:** nhóm sửa trên fork trước buổi sau.
+5 tiêu chí, mỗi tiêu chí 20 điểm, chấm một trong ba mức 0, 10 hoặc 20. Chấm trên năm file của Lab 3 trên nhánh `main` của fork nhóm. **Dưới 60 điểm:** nhóm sửa trên fork trước buổi sau.
 
 | Tiêu chí (20 điểm) | 20 điểm | 10 điểm | 0 điểm |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Quan sát viên ghi điểm vào mục "Phiếu chấm của quan sát viên" tr
 
 ## Phiếu ra lớp (cá nhân · trên giấy · có chấm)
 
-Hai câu, 5 phút cuối buổi, nộp giấy tại lớp, không nộp qua repo. Mỗi câu 0/1/2.
+Hai câu, cuối buổi, nộp giấy tại lớp, không nộp qua repo. Mỗi câu 0/1/2.
 
 > 1. Cơ quan quản lý hỏi con số doanh thu tháng trước của CaseCo từ đâu ra. Hai tài liệu nào trả lời được?
 > 2. "Chuyến hoàn thành là chuyến khách hài lòng." Định nghĩa này thiếu gì?

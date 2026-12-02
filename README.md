@@ -15,7 +15,7 @@
 
 > **Ví dụ hư cấu.** CaseCo (công ty vận hành app đặt xe) và mọi số liệu trong [`du-lieu/`](du-lieu/) là giả lập. Ba ca trong [`docs/ho-so-ca/`](docs/ho-so-ca/) (Public Health England, Citigroup, Target Canada) là sự kiện có thật, có ghi nguồn.
 
-Ngày 2 gán **người ký** cho từng quyết định. Ngày 3 ghi người đó vào **từng thuật ngữ, từng bộ dữ liệu và từng bước của đường đi dữ liệu**. Buổi 3 giờ: ba ca học kiểu thảo luận nhóm (mỗi ca 30 phút), rồi Lab 3 (50 phút) nhóm làm catalog, lineage, golden record và hợp đồng dữ liệu cho pipeline doanh thu của CaseCo, và tìm ra một mức giảm doanh thu là lỗi dữ liệu chứ không phải thị trường.
+Ngày 2 gán **người ký** cho từng quyết định. Ngày 3 ghi người đó vào **từng thuật ngữ, từng bộ dữ liệu và từng bước của đường đi dữ liệu**. Buổi học có ba ca thảo luận nhóm và Lab 3 (12:00–13:00: 45 phút làm, 15 phút cuối demo). Trong lab, nhóm làm thuật ngữ, catalog, lineage và hợp đồng dữ liệu cho pipeline doanh thu của CaseCo, và tìm ra một mức giảm doanh thu là lỗi dữ liệu chứ không phải thị trường.
 
 **Hình thức:** ba ca và lab làm theo nhóm. Lab chia hai mảng: **nghiệp vụ** (thuật ngữ, catalog, golden record, hợp đồng) và **kỹ thuật** (chạy pipeline, lineage tự động, tìm lỗi). Phiếu ra lớp và bài viết cá nhân làm một mình.
 
@@ -46,30 +46,28 @@ $env:PYTHONUTF8 = "1"
 py check_setup.py
 ```
 
-## Lịch buổi học (3 giờ)
+## Lịch buổi học
+
+Ba ca thảo luận theo lịch giảng viên công bố. Lab 3 diễn ra **12:00–13:00**: 45 phút làm, 15 phút cuối demo.
 
 ```mermaid
 flowchart LR
-    O["0:00 Mở đầu<br/>bình chọn 1"] --> C1["Ca 1 · PHE<br/>thuật ngữ"]
-    C1 --> C2["Ca 2 · Citigroup<br/>lineage"]
+    C1["Ca 1 · PHE<br/>thuật ngữ"] --> C2["Ca 2 · Citigroup<br/>lineage"]
     C2 --> C3["Ca 3 · Target Canada<br/>dữ liệu chủ, hợp đồng"]
-    C3 --> L["1:50 Lab 3<br/>catalog + lineage"]
-    L --> P["2:40 Capstone<br/>danh mục CaseCo"]
-    P --> E["2:50 Chốt<br/>bình chọn 2"]
+    C3 --> L["12:00 Lab 3<br/>45 phút làm"]
+    L --> D["12:45 Demo<br/>mỗi nhóm khoảng 2 phút"]
 ```
 
 | Giờ | Phần | Nhóm làm ra |
 |---|---|---|
-| 0:00–0:10 | Mở đầu, bình chọn lần 1 | Tỷ lệ đồng ý |
-| 0:10–0:40 | Ca 1 · Public Health England · Một con số, hai định nghĩa ([hồ sơ](docs/ho-so-ca/phe-dinh-nghia-tu-vong.md)) | Kiểm tra nhanh [`ngay-03/ca-1-thuat-ngu.md`](ngay-03/ca-1-thuat-ngu.md) |
-| 0:40–1:10 | Ca 2 · Citigroup · Không ai thấy đường đi của dữ liệu ([hồ sơ](docs/ho-so-ca/citigroup-lineage.md)) | Kiểm tra nhanh [`ngay-03/ca-2-lineage.md`](ngay-03/ca-2-lineage.md) |
-| 1:10–1:20 | Nghỉ | |
-| 1:20–1:50 | Ca 3 · Target Canada · Dữ liệu chủ và hợp đồng ([hồ sơ](docs/ho-so-ca/target-canada-du-lieu-chu.md)) | Kiểm tra nhanh [`ngay-03/ca-3-du-lieu-chu.md`](ngay-03/ca-3-du-lieu-chu.md) |
-| 1:50–2:40 | Lab 3 · Catalog và lineage cho CaseCo ([trang lab](docs/lab/lab-ngay-3.html)) | Sáu file Markdown, xem [SUBMISSION](SUBMISSION.md) |
-| 2:40–2:50 | Capstone · danh mục dữ liệu CaseCo | Bắt đầu [`capstone/catalog/README.md`](capstone/catalog/README.md) |
-| 2:50–3:00 | Chốt bài, bình chọn lần 2 | Phiếu ra lớp (giấy) |
+| Theo lịch giảng viên | Ca 1 · Public Health England · Một con số, hai định nghĩa ([hồ sơ](docs/ho-so-ca/phe-dinh-nghia-tu-vong.md)) | Kiểm tra nhanh [`ngay-03/ca-1-thuat-ngu.md`](ngay-03/ca-1-thuat-ngu.md) |
+| Theo lịch giảng viên | Ca 2 · Citigroup · Không ai thấy đường đi của dữ liệu ([hồ sơ](docs/ho-so-ca/citigroup-lineage.md)) | Kiểm tra nhanh [`ngay-03/ca-2-lineage.md`](ngay-03/ca-2-lineage.md) |
+| Theo lịch giảng viên | Ca 3 · Target Canada · Dữ liệu chủ và hợp đồng ([hồ sơ](docs/ho-so-ca/target-canada-du-lieu-chu.md)) | Kiểm tra nhanh [`ngay-03/ca-3-du-lieu-chu.md`](ngay-03/ca-3-du-lieu-chu.md) |
+| 12:00–12:45 | Lab 3 · Catalog và lineage cho CaseCo ([trang lab](docs/lab/lab-ngay-3.html)) | Năm file Markdown, xem [SUBMISSION](SUBMISSION.md) |
+| 12:45–13:00 | Demo: mỗi nhóm khoảng 2 phút nêu mức giảm nào là lỗi dữ liệu, bằng chứng truy được và ai phải được báo | Phần trình bày dựa trên file trong fork |
+| Cuối buổi | Phiếu ra lớp | Phiếu giấy |
 
-Mỗi ca 30 phút: giảng viên kể 5 phút, nhóm thảo luận 10 phút, hai nhóm trình bày 5 phút, giảng viên tổng kết 10 phút. Vai trong nhóm (dẫn, ghi, trình bày, phản biện) **đổi sau mỗi ca**; ghi vai vào [TEAM.md](TEAM.md).
+Golden record tài xế không làm trong giờ lab: nhóm hoàn thành trước buổi Ngày 4. Vai trong nhóm (dẫn, ghi, trình bày, phản biện) **đổi sau mỗi ca**; ghi vai vào [TEAM.md](TEAM.md).
 
 ## Lab 3 · hai mảng song song
 
@@ -78,7 +76,7 @@ Mỗi ca 30 phút: giảng viên kể 5 phút, nhóm thảo luận 10 phút, hai
 | Hai thuật ngữ: "Chuyến hoàn thành", "Doanh thu theo kênh" | `python3 scripts/chay_pipeline.py`: dashboard doanh thu theo tuần, phân bổ ngân sách |
 | Catalog 11 bộ dữ liệu: owner, steward, custodian, dữ liệu cá nhân, CDE | `python3 scripts/lineage.py --tac-dong thanh_toan`: bảng nào phía sau bị ảnh hưởng |
 | Lineage vẽ tay, đánh dấu bước làm đổi số | `python3 scripts/lineage.py --ghi`: sinh `lineage-tu-dong.md` để so với bản vẽ tay |
-| Golden record tài xế, hợp đồng dữ liệu `chuyen_di` | Đọc `du-lieu/sql/`, tìm vì sao một kênh giảm khoảng 18% |
+| Hợp đồng dữ liệu `chuyen_di` (golden record tài xế làm sau buổi, trước Ngày 4) | Đọc `du-lieu/sql/`, tìm vì sao một kênh giảm khoảng 18% |
 
 Hai mảng gặp nhau ở câu hỏi: *mức giảm nào là lỗi dữ liệu, mức nào là thị trường thật, và ai phải được báo?*
 
@@ -113,7 +111,7 @@ python3 -m labkit            # mốc cuối buổi
 python3 -m labkit --ngay-4   # mốc trước buổi Ngày 4
 ```
 
-Cuối buổi, nhóm kiểm sáu tệp Lab 3 và ba bài kiểm tra nhanh. Trước buổi Ngày 4, nhóm hoàn thiện catalog, glossary và đối chiếu lineage. Đọc kết quả tự kiểm cùng [checklist của từng mốc](SUBMISSION.md#kiểm-tra-trước-khi-nộp).
+Cuối buổi, nhóm kiểm năm tệp Lab 3 và ba bài kiểm tra nhanh. Trước buổi Ngày 4, nhóm hoàn thiện catalog, glossary, golden record và đối chiếu lineage. Đọc kết quả tự kiểm cùng [checklist của từng mốc](SUBMISSION.md#kiểm-tra-trước-khi-nộp).
 
 ## Bản đồ repo
 

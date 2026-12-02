@@ -22,14 +22,16 @@ CONTRACT = "capstone/catalog/hop-dong-chuyen-di.md"
 LAB = "ngay-03/lab-catalog.md"
 CHARTER = "capstone/van-hanh/charter-v0.md"
 MATURITY = "capstone/van-hanh/muc-truong-thanh.md"
-#: Mốc cuối buổi: sáu file trang lab xuất ra. Mốc Ngày 4 thêm lineage tự động, charter, bảng trưởng thành.
-REQUIRED_LAB = (THUAT_NGU, CATALOG, LINEAGE, GOLDEN, CONTRACT, LAB)
-REQUIRED = REQUIRED_LAB + (LINEAGE_AUTO, CHARTER, MATURITY)
+#: Mốc cuối buổi: năm file làm trong giờ lab. Mốc Ngày 4 thêm golden record, lineage tự động, charter, bảng trưởng thành.
+REQUIRED_LAB = (THUAT_NGU, CATALOG, LINEAGE, CONTRACT, LAB)
+REQUIRED = REQUIRED_LAB + (GOLDEN, LINEAGE_AUTO, CHARTER, MATURITY)
 
 #: Mười một bộ dữ liệu có sẵn trong catalog mẫu; nhóm được thêm dòng, không được bỏ dòng.
 DATASETS = ("su_kien_ung_dung", "chuyen_di", "thanh_toan", "stg_chuyen_di", "stg_thanh_toan",
             "doanh_thu_theo_kenh", "dashboard_doanh_thu", "phan_bo_ngan_sach",
             "tai_xe_ung_dung", "tai_xe_ho_so", "tai_xe_thanh_toan")
+#: Ba bộ dữ liệu tài xế đi cùng golden record nên owner của chúng được kiểm ở mốc Ngày 4.
+DRIVER_DATASETS = ("tai_xe_ung_dung", "tai_xe_ho_so", "tai_xe_thanh_toan")
 AI_TAG = "[AI, chưa duyệt]"
 MIN_TERMS_LAB = 2
 MIN_TERMS_DAY4 = 10
@@ -122,7 +124,7 @@ def _check_owner(where: str, owner: str) -> bool:
     return True
 
 
-def _check_catalog(text: str, warn: list[str]) -> tuple[bool, set[str]]:
+def _check_catalog(text: str, warn: list[str], ngay4: bool = False) -> tuple[bool, set[str]]:
     ok = True
     rows = _table_with(text, "Bộ dữ liệu")
     by_name = {r["Bộ dữ liệu"].strip("` "): r for r in rows if not _blank(r["Bộ dữ liệu"])}
@@ -133,8 +135,12 @@ def _check_catalog(text: str, warn: list[str]) -> tuple[bool, set[str]]:
     n_owner = n_desc = n_pii = n_full = n_ai = 0
     for name, r in by_name.items():
         owner, desc, pii = r.get("Owner", ""), r.get("Mô tả", ""), r.get("Dữ liệu cá nhân", "").strip()
-        good_owner = _check_owner(f"catalog '{name}'", owner)
-        ok &= good_owner
+        if not ngay4 and name in DRIVER_DATASETS and _blank(owner):
+            warn.append(f"catalog '{name}': chưa ghi owner (điền cùng golden record, trước Ngày 4)")
+            good_owner = False
+        else:
+            good_owner = _check_owner(f"catalog '{name}'", owner)
+            ok &= good_owner
         n_owner += good_owner
         if not _blank(owner) and r.get("Custodian", "").strip().lower() == owner.strip().lower():
             print(f"  [LỖI] catalog '{name}': owner và custodian trùng nhau")
@@ -367,14 +373,17 @@ def check_submission(root: str | Path = ".", ngay4: bool = False) -> bool:
         if p.is_file():
             text[rel] = p.read_text(encoding="utf-8")
     for rel, t in text.items():
-        blanks = sum(ln.count("…") for ln in t.splitlines() if not ln.lstrip().startswith(">"))
+        lines = [ln for ln in t.splitlines() if not ln.lstrip().startswith(">")]
+        if rel == CATALOG and not ngay4:  # dòng tài xế được điền cùng golden record, trước Ngày 4
+            lines = [ln for ln in lines if not re.match(r"\|\s*`?(" + "|".join(DRIVER_DATASETS) + r")`?\s*\|", ln)]
+        blanks = sum(ln.count("…") for ln in lines)
         if blanks and rel != CHARTER:  # charter: chỉ mục Glossary & catalog bắt buộc ở Ngày 3
             ok = False
             print(f"  [THIẾU] {rel} còn {blanks} chỗ '…' chưa điền")
 
     known: set[str] = set()
     if CATALOG in text:
-        good, known = _check_catalog(text[CATALOG], warn)
+        good, known = _check_catalog(text[CATALOG], warn, ngay4)
         ok &= good
     checks = [
         (THUAT_NGU, lambda t: _check_terms(t, warn, ngay4)),

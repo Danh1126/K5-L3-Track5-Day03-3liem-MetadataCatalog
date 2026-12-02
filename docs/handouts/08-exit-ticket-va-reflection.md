@@ -6,7 +6,7 @@
 
 Đồng ý hay không đồng ý? Bỏ phiếu lúc mở đầu, rồi bỏ lại lúc kết thúc, sau ba ca và Lab 3. Lần hai, nói một chi tiết làm bạn giữ hoặc đổi ý.
 
-## 2. Phiếu ra lớp (5 phút cuối buổi, trên giấy)
+## 2. Phiếu ra lớp (cuối buổi, trên giấy)
 
 Hai câu, nộp giấy tại lớp. Tiêu chí ở [RUBRIC](../../RUBRIC.md#phiếu-ra-lớp-cá-nhân--trên-giấy--có-chấm).
 

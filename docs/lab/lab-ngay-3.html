@@ -265,8 +265,8 @@ table.gr{min-width:860px}
       <a href="#s7" data-step="nop"><span class="dot"></span>7 Nộp</a>
     </nav>
     <div class="timer" aria-live="polite">
-      <div class="phase" id="phase">Đồng hồ 50 phút</div>
-      <div class="clock" id="clock">50:00</div>
+      <div class="phase" id="phase">Đồng hồ 60 phút</div>
+      <div class="clock" id="clock">60:00</div>
       <button class="btn sm" id="tStart" type="button">Bắt đầu</button>
       <button class="btn sm" id="tReset" type="button">Đặt lại</button>
     </div>
@@ -276,26 +276,27 @@ table.gr{min-width:860px}
 
 <main class="wrap">
 <header class="hero">
-  <p class="eyebrow">Ngày 3 · Lab chuyên sâu · 50 phút · ví dụ hư cấu ở CaseCo</p>
+  <p class="eyebrow">Ngày 3 · Lab chuyên sâu · 12:00–13:00 (45 phút làm, 15 phút demo) · ví dụ hư cấu ở CaseCo</p>
   <h1>Catalog và lineage cho CaseCo</h1>
-  <p class="lead">Dashboard báo doanh thu kênh đối tác giảm gần 19% trong tuần cuối tháng 11, và Marketing sắp chia lại ngân sách theo con số đó. Nhóm viết thuật ngữ, lập catalog, vẽ lineage để tìm xem con số từ đâu ra, đặt quy tắc golden record cho tài xế, rồi viết data contract cho bảng chuyến đi. Trang tự kiểm khi bạn điền và tự lưu nháp trên trình duyệt này. Cuối giờ, chép các khối Markdown vào repo.</p>
+  <p class="lead">Dashboard báo doanh thu kênh đối tác giảm gần 19% trong tuần cuối tháng 11, và Marketing sắp chia lại ngân sách theo con số đó. Nhóm viết thuật ngữ, lập catalog, vẽ lineage để tìm xem con số từ đâu ra, rồi viết data contract cho bảng chuyến đi. Golden record cho tài xế (mục 5) làm sau buổi, trước Ngày 4. Trang tự kiểm khi bạn điền và tự lưu nháp trên trình duyệt này. Cuối giờ, chép các khối Markdown vào repo.</p>
   <div class="meta">
     <label>Nhóm số<input type="text" data-k="nhom" placeholder="ví dụ 3" style="min-width:90px"></label>
     <label>Ngày<input type="text" data-k="ngay" placeholder="YYYY-MM-DD"></label>
     <button class="btn sm noprint" id="clearAll" type="button">Xóa toàn bộ nháp</button>
   </div>
-  <div class="sched" aria-label="Năm chặng" style="margin-top:22px">
-    <div style="flex:5;background:#EFEBE2"><b>0–5′</b>Phân công</div>
-    <div style="flex:10;background:var(--tealsoft)"><b>5–15′</b>Thuật ngữ</div>
-    <div style="flex:15;background:var(--tealsoft)"><b>15–30′</b>Catalog, lineage</div>
-    <div style="flex:12;background:var(--tealsoft)"><b>30–42′</b>Golden record, hợp đồng</div>
-    <div style="flex:8;background:#EFEBE2"><b>42–50′</b>Chữa</div>
+  <div class="sched" aria-label="Sáu chặng" style="margin-top:22px">
+    <div style="flex:3;background:#EFEBE2"><b>0–3′</b>Phân công</div>
+    <div style="flex:9;background:var(--tealsoft)"><b>3–12′</b>Thuật ngữ</div>
+    <div style="flex:15;background:var(--tealsoft)"><b>12–27′</b>Catalog, lineage</div>
+    <div style="flex:12;background:var(--tealsoft)"><b>27–39′</b>Hợp đồng, tìm lỗi</div>
+    <div style="flex:6;background:#EFEBE2"><b>39–45′</b>Xuất file, tự chấm</div>
+    <div style="flex:15;background:#EFEBE2"><b>45–60′</b>Demo</div>
   </div>
 </header>
 
 <!-- 1 -->
 <section class="s" id="s1">
-  <div class="shead"><div class="snum">1</div><div><h2>Phân công hai mảng</h2><p class="sub">Mảng nghiệp vụ làm mục 2, 3, 5, 6 trên trang này. Mảng kỹ thuật chạy dữ liệu giả lập trong repo và trả lời bốn câu bên dưới, rồi cả nhóm ghép ở mục 4.</p><span class="tag">0–5′ · rồi chạy song song</span></div></div>
+  <div class="shead"><div class="snum">1</div><div><h2>Phân công hai mảng</h2><p class="sub">Mảng nghiệp vụ làm mục 2, 3, 6 trên trang này (mục 5 làm sau buổi, trước Ngày 4). Mảng kỹ thuật chạy dữ liệu giả lập trong repo và trả lời bốn câu bên dưới, rồi cả nhóm ghép ở mục 4.</p><span class="tag">0–3′ · rồi chạy song song</span></div></div>
   <div class="sbody">
     <div class="grid2">
       <label class="field"><span>Mảng nghiệp vụ: ai làm</span><input type="text" data-k="pc.nv" placeholder="@ten-github, @ten-github"></label>
@@ -319,14 +320,14 @@ python3 scripts/lineage.py --tac-dong thanh_toan</pre>
 
 <!-- 2 -->
 <section class="s" id="s2">
-  <div class="shead"><div class="snum">2</div><div><h2>Thuật ngữ</h2><p class="sub">Cùng 4 tuần dữ liệu, ba khối đếm “chuyến hoàn thành” ra ba con số: Vận hành <b>5.083</b>, Tài chính <b>4.894</b>, Marketing <b>5.247</b>. Viết định nghĩa cho hai thuật ngữ, thêm thuật ngữ thứ ba nếu nhóm thấy cần tách nghĩa.</p><span class="tag">5–15′ · mảng nghiệp vụ</span></div></div>
+  <div class="shead"><div class="snum">2</div><div><h2>Thuật ngữ</h2><p class="sub">Cùng 4 tuần dữ liệu, ba khối đếm “chuyến hoàn thành” ra ba con số: Vận hành <b>5.083</b>, Tài chính <b>4.894</b>, Marketing <b>5.247</b>. Viết định nghĩa cho hai thuật ngữ, thêm thuật ngữ thứ ba nếu nhóm thấy cần tách nghĩa.</p><span class="tag">3–12′ · mảng nghiệp vụ</span></div></div>
   <div class="sbody" id="terms"></div>
   <div class="sbody"><div class="row noprint"><button class="btn sm" type="button" id="addTerm">Thêm thuật ngữ thứ ba</button></div></div>
 </section>
 
 <!-- 3 -->
 <section class="s" id="s3">
-  <div class="shead"><div class="snum">3</div><div><h2>Catalog</h2><p class="sub">Tám bộ dữ liệu trên đường đi của con số doanh thu. Owner là một chức danh nghiệp vụ; Data Engineering là custodian. CDE: các cột sai thì ảnh hưởng lớn.</p><span class="tag">15–30′ · mảng nghiệp vụ</span></div></div>
+  <div class="shead"><div class="snum">3</div><div><h2>Catalog</h2><p class="sub">Tám bộ dữ liệu trên đường đi của con số doanh thu. Owner là một chức danh nghiệp vụ; Data Engineering là custodian. CDE: các cột sai thì ảnh hưởng lớn.</p><span class="tag">12–27′ · mảng nghiệp vụ</span></div></div>
   <div class="sbody">
     <div class="tscroll"><table class="cat" id="cat"></table></div>
     <div class="checks" id="ck-cat"></div>
@@ -335,7 +336,7 @@ python3 scripts/lineage.py --tac-dong thanh_toan</pre>
 
 <!-- 4 -->
 <section class="s" id="s4">
-  <div class="shead"><div class="snum">4</div><div><h2>Lineage và phân tích tác động</h2><p class="sub">Chọn các cạnh có thật trên đường đi của doanh thu, đánh dấu bước có thể làm con số đổi. Sau đó cả nhóm so với lineage tự động của mảng kỹ thuật.</p><span class="tag">15–30′ · cả nhóm ghép</span></div></div>
+  <div class="shead"><div class="snum">4</div><div><h2>Lineage và phân tích tác động</h2><p class="sub">Chọn các cạnh có thật trên đường đi của doanh thu, đánh dấu bước có thể làm con số đổi. Sau đó cả nhóm so với lineage tự động của mảng kỹ thuật.</p><span class="tag">12–27′ · cả nhóm ghép</span></div></div>
   <div class="sbody">
     <div class="graph" id="graph" aria-label="Sơ đồ lineage nhóm đã chọn"></div>
     <div class="grid2">
@@ -359,7 +360,7 @@ python3 scripts/lineage.py --tac-dong thanh_toan</pre>
 
 <!-- 5 -->
 <section class="s" id="s5">
-  <div class="shead"><div class="snum">5</div><div><h2>Golden record · tài xế</h2><p class="sub">Tài xế TX0023 xuất hiện ở ba hệ thống với ba phiên bản. Chọn nguồn thắng cho từng trường và viết quy tắc khi hai nguồn mâu thuẫn. Bản ghi vàng hiện ra ở cột cuối.</p><span class="tag">30–42′ · mảng nghiệp vụ</span></div></div>
+  <div class="shead"><div class="snum">5</div><div><h2>Golden record · tài xế</h2><p class="sub">Tài xế TX0023 xuất hiện ở ba hệ thống với ba phiên bản. Chọn nguồn thắng cho từng trường và viết quy tắc khi hai nguồn mâu thuẫn. Bản ghi vàng hiện ra ở cột cuối.</p><span class="tag">Trước Ngày 4 · không làm trong giờ lab</span></div></div>
   <div class="sbody">
     <div class="tscroll"><table class="gr" id="gr"></table></div>
     <div class="grid2">
@@ -373,7 +374,7 @@ python3 scripts/lineage.py --tac-dong thanh_toan</pre>
 
 <!-- 6 -->
 <section class="s" id="s6">
-  <div class="shead"><div class="snum">6</div><div><h2>Data contract · bảng dữ liệu chuyến đi</h2><p class="sub">Hợp đồng giữa bên tạo bảng <code>chuyen_di</code> và các bên dùng. Mục tiêu: lần sau ai đó đổi đơn vị tiền, bên dùng được báo trước chứ không phát hiện qua dashboard. Sau giờ học, nhóm có thể dùng cùng mẫu cho bộ dữ liệu nơi lỗi tuần cuối tháng 11 bắt đầu.</p><span class="tag">30–42′ · cả nhóm</span></div></div>
+  <div class="shead"><div class="snum">6</div><div><h2>Data contract · bảng dữ liệu chuyến đi</h2><p class="sub">Hợp đồng giữa bên tạo bảng <code>chuyen_di</code> và các bên dùng. Mục tiêu: lần sau ai đó đổi đơn vị tiền, bên dùng được báo trước chứ không phát hiện qua dashboard. Sau giờ học, nhóm có thể dùng cùng mẫu cho bộ dữ liệu nơi lỗi tuần cuối tháng 11 bắt đầu.</p><span class="tag">27–39′ · cả nhóm</span></div></div>
   <div class="sbody">
     <div class="grid3">
       <label class="field"><span>Bên tạo (owner)</span><select data-k="hd.owner" class="ppl"></select></label>
@@ -396,7 +397,7 @@ python3 scripts/lineage.py --tac-dong thanh_toan</pre>
 
 <!-- rubric -->
 <section class="s" id="s6b">
-  <div class="shead"><div class="snum">✓</div><div><h2>Phiếu chấm của quan sát viên</h2><p class="sub">Mỗi tiêu chí 20 điểm, chấm 0, 10 hoặc 20; tổng 100. Giảng viên chữa ở 8 phút cuối.</p><span class="tag">42–50′ · chữa</span></div></div>
+  <div class="shead"><div class="snum">✓</div><div><h2>Phiếu chấm của quan sát viên</h2><p class="sub">Mỗi tiêu chí 20 điểm, chấm 0, 10 hoặc 20; tổng 100. Chấm xong trước phút 45; 15 phút cuối mỗi nhóm demo khoảng 2 phút.</p><span class="tag">39–45′ · tự chấm</span></div></div>
   <div class="sbody">
     <div class="tscroll"><table class="cat" id="rubric"><thead><tr><th>Tiêu chí</th><th>Đạt khi</th><th>Điểm</th><th>Ghi chú</th></tr></thead><tbody></tbody></table></div>
     <p class="score">Tổng: <b id="total">0/100</b></p>
@@ -405,7 +406,7 @@ python3 scripts/lineage.py --tac-dong thanh_toan</pre>
 
 <!-- 7 -->
 <section class="s" id="s7">
-  <div class="shead"><div class="snum">7</div><div><h2>Nộp vào fork của nhóm</h2><p class="sub">Chép sáu file dưới đây vào fork của nhóm (<code>K5-L3-Track5-DAY03-TenNhom-MetadataCatalog</code>), chạy <code>python3 scripts/lineage.py --ghi</code> và <code>python3 -m labkit</code> để tự kiểm, rồi commit, push và nộp link fork theo <code>SUBMISSION.md</code>. Không mở pull request vào repo gốc. Bộ chấm của giảng viên chạy lại phần lớn các quy tắc trên trang này trên fork.</p><span class="tag">Sau giờ lab</span></div></div>
+  <div class="shead"><div class="snum">7</div><div><h2>Nộp vào fork của nhóm</h2><p class="sub">Chép các file dưới đây vào fork của nhóm (golden record có thể chép sau, trước Ngày 4) (<code>K5-L3-Track5-DAY03-TenNhom-MetadataCatalog</code>), chạy <code>python3 scripts/lineage.py --ghi</code> và <code>python3 -m labkit</code> để tự kiểm, rồi commit, push và nộp link fork theo <code>SUBMISSION.md</code>. Không mở pull request vào repo gốc. Bộ chấm của giảng viên chạy lại phần lớn các quy tắc trên trang này trên fork.</p><span class="tag">Sau giờ lab</span></div></div>
   <div class="sbody" id="exports"></div>
 </section>
 </main>
@@ -476,7 +477,7 @@ const RUBRIC=[
  ['Lineage và lỗi','Đủ cạnh thật, không cạnh sai; chỉ ra mức giảm nào là lỗi dữ liệu, bằng bằng chứng'],
  ['Hợp đồng kiểm tra được','Có đơn vị tiền, ngưỡng là con số, số ngày báo trước']
 ];
-const PHASES=[['Phân công',5],['Thuật ngữ',10],['Catalog, lineage',15],['Golden record, hợp đồng',12],['Chữa',8]];
+const PHASES=[['Phân công',3],['Thuật ngữ',9],['Catalog, lineage',15],['Hợp đồng, tìm lỗi',12],['Xuất file, tự chấm',6],['Demo',15]];
 
 /* ---------------- trạng thái ---------------- */
 let S={};
@@ -849,7 +850,7 @@ const EXPORTS=[
  ['tn',()=>'capstone/thuat-ngu.md',mdThuatNgu,'Thuật ngữ (thay cả file)'],
  ['cat',()=>'capstone/catalog/README.md',mdCatalog,'Catalog (thay cả file)'],
  ['lin',()=>'capstone/catalog/lineage-doanh-thu-theo-kenh.md',mdLineage,'Lineage và phân tích tác động'],
- ['gr',()=>'capstone/catalog/golden-record-tai-xe.md',mdGolden,'Golden record tài xế'],
+ ['gr',()=>'capstone/catalog/golden-record-tai-xe.md',mdGolden,'Golden record tài xế (trước Ngày 4)'],
  ['hd',()=>'capstone/catalog/hop-dong-chuyen-di.md',mdHopDong,'Data contract bảng chuyến đi'],
  ['lab',()=>'ngay-03/lab-catalog.md',mdLab,'Phân công, câu hỏi kỹ thuật, phiếu chấm']
 ];
@@ -890,7 +891,7 @@ let run=null,startAt=0,base=+g('t.el',0);
 function el(){return base+(run?(Date.now()-startAt)/1000:0);}
 function tick(){const e=Math.min(el(),TOTAL);let acc=0,ph='Hết giờ',left=0;
   for(const [n,m] of PHASES){if(e<acc+m*60){ph=n;left=acc+m*60-e;break;}acc+=m*60;}
-  $('#clock').textContent=fmt(TOTAL-e);$('#phase').textContent=e>=TOTAL?'Hết 50 phút':`${ph} · còn ${fmt(left)}`;
+  $('#clock').textContent=fmt(TOTAL-e);$('#phase').textContent=e>=TOTAL?'Hết 60 phút':`${ph} · còn ${fmt(left)}`;
   $('#tfill').style.width=(100*e/TOTAL)+'%';if(e>=TOTAL&&run){stop();}}
 function stop(){base=el();clearInterval(run);run=null;S['t.el']=base;save();$('#tStart').textContent='Tiếp tục';}
 $('#tStart').addEventListener('click',()=>{if(run){stop();}else{startAt=Date.now();run=setInterval(tick,500);$('#tStart').textContent='Tạm dừng';}tick();});
