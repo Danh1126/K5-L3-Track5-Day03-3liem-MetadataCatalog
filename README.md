@@ -15,7 +15,7 @@
 
 > **Ví dụ hư cấu.** CaseCo (công ty vận hành app đặt xe) và mọi số liệu trong [`du-lieu/`](du-lieu/) là giả lập. Ba ca trong [`docs/ho-so-ca/`](docs/ho-so-ca/) (Public Health England, Citigroup, Target Canada) là sự kiện có thật, có ghi nguồn.
 
-Ngày 2 gán **người ký** cho từng quyết định. Ngày 3 ghi người đó vào **từng thuật ngữ, từng bộ dữ liệu và từng bước của đường đi dữ liệu**. Ba ca học thảo luận nhóm chiếm 90 phút, mỗi ca 30 phút. Ở Lab 3 (50 phút), nhóm làm catalog, lineage, golden record và hợp đồng dữ liệu cho pipeline doanh thu của CaseCo, và tìm ra một mức giảm doanh thu là lỗi dữ liệu chứ không phải thị trường.
+Ngày 2 gán **người ký** cho từng quyết định. Ngày 3 ghi người đó vào **từng thuật ngữ, từng bộ dữ liệu và từng bước của đường đi dữ liệu**. Buổi 3 giờ: ba ca học kiểu thảo luận nhóm (mỗi ca 30 phút), rồi Lab 3 (50 phút) nhóm làm catalog, lineage, golden record và hợp đồng dữ liệu cho pipeline doanh thu của CaseCo, và tìm ra một mức giảm doanh thu là lỗi dữ liệu chứ không phải thị trường.
 
 **Hình thức:** ba ca và lab làm theo nhóm. Lab chia hai mảng: **nghiệp vụ** (thuật ngữ, catalog, golden record, hợp đồng) và **kỹ thuật** (chạy pipeline, lineage tự động, tìm lỗi). Phiếu ra lớp và bài viết cá nhân làm một mình.
 
@@ -46,35 +46,30 @@ $env:PYTHONUTF8 = "1"
 py check_setup.py
 ```
 
-## Bảng phân ca
+## Lịch buổi học (3 giờ)
 
-Mỗi học viên đọc đủ ba ca và trả lời câu hỏi chuẩn bị cá nhân. Mỗi nhóm chuẩn bị kỹ ca được phân và tập cả hai vai trình bày, phản biện. Giảng viên bốc thăm vai ngay trên lớp. Riêng Ca 3 có thêm vai đặt câu hỏi.
+```mermaid
+flowchart LR
+    O["0:00 Mở đầu<br/>bình chọn 1"] --> C1["Ca 1 · PHE<br/>thuật ngữ"]
+    C1 --> C2["Ca 2 · Citigroup<br/>lineage"]
+    C2 --> C3["Ca 3 · Target Canada<br/>dữ liệu chủ, hợp đồng"]
+    C3 --> L["1:50 Lab 3<br/>catalog + lineage"]
+    L --> P["2:40 Capstone<br/>danh mục CaseCo"]
+    P --> E["2:50 Chốt<br/>bình chọn 2"]
+```
 
-| Ca | Nhóm tìm hiểu | Vai bốc thăm trên lớp |
+| Giờ | Phần | Nhóm làm ra |
 |---|---|---|
-| Ca 1 · [Public Health England: Một con số, hai định nghĩa](docs/ho-so-ca/phe-dinh-nghia-tu-vong.md) | Nhóm 1, Nhóm 2 | Một nhóm trình bày, nhóm còn lại phản biện. |
-| Ca 2 · [Citigroup: Không ai thấy đường đi của dữ liệu](docs/ho-so-ca/citigroup-lineage.md) | Nhóm 3, Nhóm 4 | Một nhóm trình bày, nhóm còn lại phản biện. |
-| Ca 3 · [Target Canada: 75.000 sản phẩm và một lịch mở cửa](docs/ho-so-ca/target-canada-du-lieu-chu.md) | Nhóm 5, Nhóm 6, Nhóm 7 | Một nhóm trình bày, một nhóm phản biện, nhóm thứ ba đặt câu hỏi. |
+| 0:00–0:10 | Mở đầu, bình chọn lần 1 | Tỷ lệ đồng ý |
+| 0:10–0:40 | Ca 1 · Public Health England · Một con số, hai định nghĩa ([hồ sơ](docs/ho-so-ca/phe-dinh-nghia-tu-vong.md)) | Kiểm tra nhanh [`ngay-03/ca-1-thuat-ngu.md`](ngay-03/ca-1-thuat-ngu.md) |
+| 0:40–1:10 | Ca 2 · Citigroup · Không ai thấy đường đi của dữ liệu ([hồ sơ](docs/ho-so-ca/citigroup-lineage.md)) | Kiểm tra nhanh [`ngay-03/ca-2-lineage.md`](ngay-03/ca-2-lineage.md) |
+| 1:10–1:20 | Nghỉ | |
+| 1:20–1:50 | Ca 3 · Target Canada · Dữ liệu chủ và hợp đồng ([hồ sơ](docs/ho-so-ca/target-canada-du-lieu-chu.md)) | Kiểm tra nhanh [`ngay-03/ca-3-du-lieu-chu.md`](ngay-03/ca-3-du-lieu-chu.md) |
+| 1:50–2:40 | Lab 3 · Catalog và lineage cho CaseCo ([trang lab](docs/lab/lab-ngay-3.html)) | Sáu file Markdown, xem [SUBMISSION](SUBMISSION.md) |
+| 2:40–2:50 | Capstone · danh mục dữ liệu CaseCo | Bắt đầu [`capstone/catalog/README.md`](capstone/catalog/README.md) |
+| 2:50–3:00 | Chốt bài, bình chọn lần 2 | Phiếu ra lớp (giấy) |
 
-### Trình bày và phản biện từ 10:30 đến 12:00
-
-Ba ca diễn ra liên tiếp, mỗi ca 30 phút.
-
-| Giờ | Ca | Thứ tự trong 30 phút |
-|---|---|---|
-| 10:30–11:00 | Ca 1 · Public Health England | Trình bày 12 phút → phản biện 8 phút → nhóm trình bày đáp lời 5 phút → cả lớp hỏi và bỏ phiếu 5 phút. |
-| 11:00–11:30 | Ca 2 · Citigroup | Trình bày 12 phút → phản biện 8 phút → nhóm trình bày đáp lời 5 phút → cả lớp hỏi và bỏ phiếu 5 phút. |
-| 11:30–12:00 | Ca 3 · Target Canada | Trình bày 10 phút → phản biện 8 phút → nhóm thứ ba đặt câu hỏi 3 phút → nhóm trình bày đáp lời 5 phút → cả lớp hỏi và bỏ phiếu 4 phút. |
-
-### Các chặng của buổi học
-
-| Chặng | Nhóm làm ra |
-|---|---|
-| Mở đầu và bình chọn lần 1 | Tỷ lệ đồng ý |
-| Ba ca học | Hoàn thành [ba phiếu kiểm tra nhanh](CHECKPOINTS.md#ba-ca-10301200). |
-| Lab 3 · Catalog và lineage cho CaseCo (50 phút) | Sáu tệp Markdown theo [hướng dẫn nộp bài](SUBMISSION.md). |
-| Capstone · Danh mục dữ liệu CaseCo | Bắt đầu [danh mục dữ liệu](capstone/catalog/README.md). |
-| Chốt bài và bình chọn lần 2 | Phiếu ra lớp trên giấy |
+Mỗi ca 30 phút: giảng viên kể 5 phút, nhóm thảo luận 10 phút, hai nhóm trình bày 5 phút, giảng viên tổng kết 10 phút. Vai trong nhóm (dẫn, ghi, trình bày, phản biện) **đổi sau mỗi ca**; ghi vai vào [TEAM.md](TEAM.md).
 
 ## Lab 3 · hai mảng song song
 

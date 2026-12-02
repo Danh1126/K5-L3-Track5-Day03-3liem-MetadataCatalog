@@ -14,15 +14,13 @@
 
 ## Vai trong ba ca
 
-Xem [bảng phân ca](README.md#bảng-phân-ca) để biết ca nhóm chuẩn bị. Đây là bảng phân công nội bộ. Sau khi giảng viên bốc thăm, ghi người phụ trách vai được giao. Nếu nhóm nhận vai đặt câu hỏi ở Ca 3, ghi tên người đặt câu hỏi bên dưới bảng.
+Vai đổi sau mỗi ca: **dẫn** (giữ nhịp, giữ câu hỏi), **ghi** (điền file kiểm tra nhanh), **trình bày** (nói thay nhóm), **phản biện** (tìm chỗ yếu trong lập luận).
 
 | Ca | Dẫn | Ghi | Trình bày | Phản biện |
 |---|---|---|---|---|
 | Ca 1 · PHE | | | | |
 | Ca 2 · Citigroup | | | | |
 | Ca 3 · Target Canada | | | | |
-
-**Người đặt câu hỏi ở Ca 3 (nếu nhóm bốc trúng vai)**
 
 ## INDIVIDUAL
 
